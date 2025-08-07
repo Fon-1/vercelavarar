@@ -84,9 +84,8 @@ export const HeaderSection = memo(({ header }: Props) => {
 				>
 					<div className="flex items-center gap-10">
 						<div className="--headerRight">
-						   
-
-							{path.includes("/cungvietnamvuonminh") ? (
+							{path.includes("/cungvietnamvuonminh")
+? (
 								<Link
 									href={staticData.vr360_link}
 									className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
@@ -107,7 +106,8 @@ export const HeaderSection = memo(({ header }: Props) => {
 										{header?.title_btn_back}
 									</div>
 								</Link>
-							) : (
+							)
+: (
 								<button
 									type="button"
 									className="--tabBar relative h-11 w-max cursor-pointer rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 uppercase"
@@ -232,7 +232,7 @@ export const HeaderSection = memo(({ header }: Props) => {
 						<div className="w-[56%] hidden md:block">
 							<img
 								className="w-full h-auto object-cover"
-								src='/assets/images/img-header.png'
+								src="/assets/images/img-header.png"
 								alt="Logo Website"
 							/>
 						</div>

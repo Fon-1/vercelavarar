@@ -25,12 +25,12 @@ export const CTASection = () => {
       // Bạn có thể điều chỉnh giá trị này tùy theo chiều cao thực tế của banner
       const bannerHeight = window.innerHeight;
       const scrollPosition = window.scrollY;
-      
+
       setIsScrolledPastBanner(scrollPosition > bannerHeight);
     };
 
     window.addEventListener('scroll', handleScroll);
-    
+
     // Kiểm tra vị trí scroll ban đầu
     handleScroll();
 
@@ -63,7 +63,7 @@ export const CTASection = () => {
           <img src="/assets/images/img-star.png" alt="" className="h-10 w-10 object-contain" />
           <div>
             A80
-            <br/>
+            <br />
             đẹp lắm
           </div>
         </div>

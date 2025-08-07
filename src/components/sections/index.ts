@@ -1,0 +1,14 @@
+export { HeaderSection } from "./HeaderSection";
+export { BannerSection } from "./BannerSection";
+export { StorySection } from "./StorySection";
+export { OverviewSection } from "./OverviewSection";
+export { IntroductionSection } from "./IntroductionSection";
+export { UtilytySection } from "./UtilytySection";
+export { InvestorSection } from "./InvestorSection";
+export { SloganSection } from "./SloganSection";
+export { PartnerSection } from "./PartnerSection";
+export { BlockSection } from "./BlockSection";
+export { LocationSection } from "./LocationSection";
+export { GiftSection } from "./GiftSection";
+export { CTASection } from "./CTASection";
+export { FooterSection } from "./FooterSection";

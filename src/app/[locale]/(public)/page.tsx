@@ -28,7 +28,6 @@ export async function generateMetadata(props: IIndexProps): Promise<Metadata> {
 	});
 
 	return {
-
 		title: t("meta_title"),
 
 		description: t("meta_description"),
@@ -39,18 +38,18 @@ export default async function Index(props: IIndexProps) {
 	const { locale } = await props.params;
 	setRequestLocale(locale);
 
-	const data = await getHomePage();
-	console.log("data :", data);
+	const home = await getHomePage(locale);
+	console.log("data :", home);
 
 	return (
 		<>
 			<ClientWrapper>
-				<BannerSection />
-				<StorySection />
-				<OverviewSection />
-				<IntroductionSection />
-				<UtilytySection />
-				<InvestorSection />
+				<BannerSection home={home} />
+				<StorySection home={home} />
+				<OverviewSection home={home} />
+				<IntroductionSection home={home} />
+				<UtilytySection home={home} />
+				<InvestorSection home={home} />
 				<SloganSection />
 				<PartnerSection />
 			</ClientWrapper>

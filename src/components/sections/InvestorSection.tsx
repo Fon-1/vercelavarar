@@ -1,45 +1,23 @@
+/* eslint-disable react-dom/no-dangerously-set-innerhtml */
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
 
 import type { Swiper as SwiperType } from "swiper";
-import React, { useRef } from "react";
+import React, { memo, useRef } from "react";
 import { EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-export const InvestorSection = () => {
+type Props = {
+	home?: any;
+};
+
+export const InvestorSection = memo(({ home }: Props) => {
+	console.log("home :", home);
 	const leftSwiperRef = useRef<SwiperType | null>(null);
 	const rightSwiperRef = useRef<SwiperType | null>(null);
-
-  // Investor slides data
-  const investorSlides = [
-    {
-      id: 1,
-      image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
-      quote:
-        "Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
-      name: "JULIAN WYATT1",
-      position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
-    },
-    {
-      id: 2,
-      image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
-      quote:
-        "Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
-      name: "JULIAN WYATT2",
-      position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
-    },
-    {
-      id: 3,
-      image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
-      quote:
-        "Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
-      name: "JULIAN WYATT3",
-      position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
-    },
-  ];
 
 	const handleNext = () => {
 		leftSwiperRef.current?.slideNext();
@@ -59,11 +37,12 @@ export const InvestorSection = () => {
 			{/* Investor section content will go here */}
 			<div className="py-16 md:py-24">
 				<div className="container_frame  relative z-3">
-					<div className="mb-6 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:mb-13 md:text-left md:text-5xl">
-						Văn hoá tập Đoàn trong
-						<br />
-						kỷ nguyên vươn mình
-					</div>
+					<div
+						className="mb-6 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:mb-13 md:text-left md:text-5xl"
+						dangerouslySetInnerHTML={{
+							__html: home?.operations_team?.title || "",
+						}}
+					/>
 				</div>
 
 				<div className="p-right-section relative z-3">
@@ -87,13 +66,13 @@ export const InvestorSection = () => {
 									}}
 									className="swiper-wrapper"
 								>
-									{investorSlides.map(slide => (
+									{home?.operations_team?.list_item?.map((slide: any) => (
 										<SwiperSlide key={slide.id} className="swiper-slide">
 											<div className="group">
 												<div className="relative md:aspect-[4/5]">
 													<img
 														className="gradient-investor h-full w-full object-cover"
-														src={slide.image}
+														src={slide?.image?.url}
 														alt=""
 													/>
 												</div>
@@ -128,21 +107,19 @@ export const InvestorSection = () => {
 									}}
 									className="swiper-wrapper"
 								>
-									{investorSlides.map(slide => (
+									{home?.operations_team?.list_item?.map((slide: any) => (
 										<SwiperSlide key={slide.id} className="swiper-slide">
 											<div className="flex gap-15">
 												<div className="hidden aspect-[40/53] w-5/10 md:block">
 													<img
 														className="gradient-investor h-full w-full object-cover"
-														src={slide.image}
+														src={slide.image?.url}
 														alt=""
 													/>
 												</div>
 												<div className="flex-1">
 													<div className="mb-8 text-justify text-sm leading-[1.44] text-primary md:text-left md:text-base">
-														"
-{slide.quote}
-"
+														{slide.short_introduction}
 													</div>
 													<div className="mb-2 text-2xl font-bold text-primary uppercase">
 														{slide.name}
@@ -227,4 +204,4 @@ export const InvestorSection = () => {
 			</div>
 		</section>
 	);
-};
+});

@@ -2,34 +2,28 @@
 "use client";
 
 import type { Swiper as SwiperType } from "swiper";
-import React, { useRef } from "react";
+import React, { memo, useRef } from "react";
 import { EffectFade, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-
-// Import Swiper styles
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-export const BannerSection = () => {
+type Props = {
+	home: any;
+};
+
+export const BannerSection = memo(({ home }: Props) => {
 	const swiperRef = useRef<SwiperType | null>(null);
 
 	// Sample images - replace with your actual image data
-	const bannerImages = [
-		{
-			url: "/assets/images/img-example.jpg",
-			alt: "Masteri Trinity Square - Image 1",
-		},
-		{
-			url: "/assets/images/nextjs-boilerplate-sign-in.png",
-			alt: "Masteri Trinity Square - Image 2",
-		},
-		{
-			url: "/assets/images/nextjs-starter-banner.png",
-			alt: "Masteri Trinity Square - Image 3",
-		},
-	];
+	const bannerImages = home?.slider_banner?.map((item: any) => ({
+		id: item?.id,
+		logo: item?.logo?.url,
+		url: item?.image?.url,
+		alt: item?.title,
+	}));
 
 	return (
 		<section className="banner-section relative  w-full overflow-hidden bg-black">
@@ -52,8 +46,8 @@ export const BannerSection = () => {
 					}}
 					className="swiper-wrapper"
 				>
-					{bannerImages.map(image => (
-						<SwiperSlide key={image.url} className="swiper-slide">
+					{bannerImages.map((image: any) => (
+						<SwiperSlide key={image.id} className="swiper-slide">
 							<div className=" banner-slide  w-full">
 								<img
 									src={image.url}
@@ -125,17 +119,18 @@ export const BannerSection = () => {
 			{/* Custom Pagination */}
 			<div className="banner-pagination absolute !bottom-4 !left-8 z-3 !w-max md:!bottom-8 md:!left-21"></div>
 
-			{/* Title container */}
-			<div className="absolute top-1/2  left-1/2 z-10 flex w-8/10 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-8 text-center md:w-full">
-				<img
-					src="/assets/images/img-logo.png"
-					alt=""
-					className="h-auto w-20 md:w-30"
-				/>
-				<p className=" text-3xl leading-[1.2] font-medium text-white  uppercase md:text-5xl">
-					Kiến tạo tương lai bền vững
-				</p>
-			</div>
+			{bannerImages.length && (
+				<div className="absolute top-1/2  left-1/2 z-10 flex w-8/10 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-8 text-center md:w-full">
+					<img
+						src={bannerImages[0]?.logo}
+						alt=""
+						className="h-auto w-20 md:w-30"
+					/>
+					<p className=" text-3xl leading-[1.2] font-medium text-white  uppercase md:text-5xl">
+						{bannerImages[0]?.alt}
+					</p>
+				</div>
+			)}
 
 			{/* Overlay */}
 			<div className="pointer-events-none absolute bottom-0 left-0 z-2 h-1/5 w-full bg-[linear-gradient(0deg,_rgba(0,0,0,0.6)_0%,_rgba(0,0,0,0)_100%)]"></div>
@@ -149,4 +144,4 @@ export const BannerSection = () => {
 			</div>
 		</section>
 	);
-};
+});

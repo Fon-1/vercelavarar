@@ -1,36 +1,36 @@
-// import Link from "next/link";
-// import { getTranslations, setRequestLocale } from "next-intl/server";
-// import { LocaleSwitcher } from "@/components/LocaleSwitcher";
-// import { BaseTemplate } from "@/templates/BaseTemplate";
+import dynamic from "next/dynamic";
 import { ClientWrapper } from "@/components/ClientWrapper";
-import {
-	CTASection,
-	FooterSection,
-	HeaderSection,
-} from "@/components/sections";
 import { getFooter, getHeader } from "@/libs/data";
+
+const HeaderSection = dynamic(() =>
+	import("@/components/sections/HeaderSection").then(
+		(module) => module.HeaderSection
+	)
+);
+const CTASection = dynamic(() =>
+	import("@/components/sections/CTASection").then((module) => module.CTASection)
+);
+const FooterSection = dynamic(() =>
+	import("@/components/sections/FooterSection").then(
+		(module) => module.FooterSection
+	)
+);
 
 export default async function Layout(props: {
 	children: React.ReactNode;
 	params: Promise<{ locale: string }>;
 }) {
 	const { locale: _locale } = await props.params;
-	// setRequestLocale(locale);
-	// const t = await getTranslations({
-	//   locale,
-	//   namespace: "RootLayout",
-	// });
 
-	const header = await getHeader();
-	const footer = await getFooter();
-	console.log("footer :", footer);
+	const header = await getHeader(_locale);
+	const footer = await getFooter(_locale);
 
 	return (
 		<ClientWrapper>
 			<HeaderSection header={header} />
 			{props.children}
 			<CTASection />
-			<FooterSection />
+			<FooterSection footer={footer} />
 		</ClientWrapper>
 	);
 }

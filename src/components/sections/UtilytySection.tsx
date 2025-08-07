@@ -1,19 +1,24 @@
+/* eslint-disable react-dom/no-dangerously-set-innerhtml */
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from "react";
+import React, { memo, useState } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 
-export const UtilytySection = () => {
+type Props = {
+	home?: any;
+};
+
+export const UtilytySection = memo(({ home }: Props) => {
 	const [visibleSlides, setVisibleSlides] = useState<Record<string, boolean>>(
 		{}
 	);
 
 	const handleToggleVisibility = (slideId: string) => {
-		setVisibleSlides(prev => ({
+		setVisibleSlides((prev) => ({
 			...prev,
 			[slideId]: !prev[slideId],
 		}));
@@ -22,42 +27,15 @@ export const UtilytySection = () => {
 	const handleSlideClick = (slideId: string) => {
 		// Chỉ ẩn các phần tử nếu chúng đang hiển thị
 		if (visibleSlides[slideId]) {
-			setVisibleSlides(prev => ({
+			setVisibleSlides((prev) => ({
 				...prev,
 				[slideId]: false,
 			}));
 		}
 	};
 
-	const utilitySlides = [
-		{
-			id: "1",
-			image: "/assets/images/img-example.jpg",
-			title: "Masterise Homes",
-			subtitle: "Bất động sản hàng hiệu đẳng cấp quốc tế",
-			description:
-				"Sở hữu danh mục bất động sản hàng hiệu lớn nhất Đông Nam Á, Masterise Homes khẳng định năng lực quốc tế thông qua hợp tác chiến lược với bậc thầy nghệ thuật Haute Couture ELIE SAAB và Marriott",
-		},
-		{
-			id: "2",
-			image: "/assets/images/img-example.jpg",
-			title: "Masterise Hospitality",
-			subtitle: "Dịch vụ khách sạn và nghỉ dưỡng cao cấp",
-			description:
-				"Mang đến những trải nghiệm nghỉ dưỡng đẳng cấp quốc tế với các thương hiệu khách sạn uy tín, tạo nên những kỷ niệm đáng nhớ cho mọi du khách",
-		},
-		{
-			id: "3",
-			image: "/assets/images/img-example.jpg",
-			title: "Masterise Healthcare",
-			subtitle: "Hệ thống chăm sóc sức khỏe toàn diện",
-			description:
-				"Cung cấp dịch vụ y tế chất lượng cao với công nghệ hiện đại và đội ngũ chuyên gia giàu kinh nghiệm, đảm bảo sức khỏe tốt nhất cho cộng đồng",
-		},
-	];
-
 	return (
-		<section id="util" className="utility-section bg-accent pt-16 md:pt-24">
+		<section id="util" className="utility-section bg-accent pt-16 md:pt-24 user-select-none">
 			{/* Utility section content will go here */}
 
 			<div className="container_frame !mb-14 relative">
@@ -67,18 +45,15 @@ export const UtilytySection = () => {
 					className="pointer-events-none absolute top-0 left-1/2 z-20 h-auto w-[45%] -translate-x-1/2 object-contain"
 				/>
 				<div className="flex flex-col justify-between md:flex-row md:items-end">
-					<div className="mb-6 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:mb-0 md:text-left md:text-5xl">
-						Các lĩnh vực
-						<br />
-						hoạt động
-					</div>
+					<div
+						className="mb-6 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:mb-0 md:text-left md:text-5xl"
+						dangerouslySetInnerHTML={{
+							__html: home?.field_of_activity?.title || "",
+						}}
+					/>
 
 					<div className="w-full text-justify leading-[1.42] text-primary md:w-[32%] md:text-left">
-						Với mong muốn đem đến cho người dùng những sản phẩm - dịch vụ theo
-						tiêu chuẩn quốc tế tốt nhất ở mọi phân khúc và những trải nghiệm
-						sống xứng tầm nhất, ở bất cứ lĩnh vực nào Masterise Group cũng chứng
-						tỏ vai trò tiên phong kiến tạo, dẫn dắt sự thay đổi xu hướng thị
-						trường.
+						{home?.field_of_activity?.description}
 					</div>
 				</div>
 			</div>
@@ -100,7 +75,7 @@ export const UtilytySection = () => {
 						},
 					}}
 				>
-					{utilitySlides.map((slide: any) => (
+					{home?.field_of_activity?.list_item?.map((slide: any) => (
 						<SwiperSlide key={slide.id}>
 							<div
 								className="group relative aspect-[469/560] cursor-pointer"
@@ -114,7 +89,7 @@ export const UtilytySection = () => {
 								tabIndex={0}
 							>
 								<img
-									src={slide.image}
+									src={slide.image?.url}
 									alt={slide.title}
 									className="h-full w-full object-cover"
 								/>
@@ -126,12 +101,12 @@ export const UtilytySection = () => {
 									<div
 										className={`mb-8 leading-[1.5] text-white/80 transition-opacity duration-500 ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
 									>
-										{slide.description}
+										{slide.hidden_content}
 									</div>
 									<div
 										className={`flex h-11 w-max items-center gap-2.5 border border-[rgba(238,246,231,0.2)] px-5 text-sm text-white uppercase backdrop-blur-[24px] ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
 									>
-										xem chi tiết
+										{slide.title_btn_show_more}
 										<svg
 											width="20"
 											height="8"
@@ -235,4 +210,4 @@ export const UtilytySection = () => {
       </div> */}
 		</section>
 	);
-};
+});

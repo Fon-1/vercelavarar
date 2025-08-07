@@ -1,12 +1,17 @@
+/* eslint-disable react-dom/no-dangerously-set-innerhtml */
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { memo, useEffect, useRef } from "react";
 import { EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-export const IntroductionSection = () => {
+type Props = {
+	home?: any;
+};
+
+export const IntroductionSection = memo(({ home }: Props) => {
 	const swiperLeftRef = useRef<any>(null);
 	const swiperRightRef = useRef<any>(null);
 	const isUpdatingRef = useRef(false);
@@ -104,34 +109,6 @@ export const IntroductionSection = () => {
 		}
 	};
 
-	const slideData = [
-		{
-			year: "2025",
-			content:
-				"Lorem Ipsum chỉ đơn giản là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem Ipsum đã được sử dụng như một văn bản chuẩn cho ngành công nghiệp in ấn từ những năm 1500",
-		},
-		{
-			year: "2026",
-			content:
-				"Lorem Ipsum chỉ đơn giản là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem Ipsum đã được sử dụng như một văn bản chuẩn cho ngành công nghiệp in ấn từ những năm 1500",
-		},
-		{
-			year: "2027",
-			content:
-				"Lorem Ipsum chỉ đơn giản là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem Ipsum đã được sử dụng như một văn bản chuẩn cho ngành công nghiệp in ấn từ những năm 1500",
-		},
-		{
-			year: "2028",
-			content:
-				"Lorem Ipsum chỉ đơn giản là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem Ipsum đã được sử dụng như một văn bản chuẩn cho ngành công nghiệp in ấn từ những năm 1500",
-		},
-		{
-			year: "2029",
-			content:
-				"Lorem Ipsum chỉ đơn giản là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem Ipsum đã được sử dụng như một văn bản chuẩn cho ngành công nghiệp in ấn từ những năm 1500",
-		},
-	];
-
 	return (
 		<section
 			className="introduction-section relative bg-primary"
@@ -144,11 +121,12 @@ export const IntroductionSection = () => {
 				<div className="h-full w-full">
 					<div className="inset-0 z-4 flex h-full w-full flex-col md:absolute md:flex-row">
 						<div className="!flex h-full w-full flex-col justify-between px-4 pt-16 pb-11 md:w-[43%] md:bg-primary/20 md:px-15 md:pt-19 md:backdrop-blur-[8px]">
-							<div className="text-center text-3xl leading-[1.3] font-bold text-white uppercase md:text-left md:text-5xl">
-								Hành trình
-								<br />
-								phát triển
-							</div>
+							<div
+								className="text-center text-3xl leading-[1.3] font-bold text-white uppercase md:text-left md:text-5xl"
+								dangerouslySetInnerHTML={{
+									__html: home?.development_journey?.title || "",
+								}}
+							/>
 							<div>
 								<Swiper
 									className="swiper-left-intro w-full"
@@ -165,15 +143,28 @@ export const IntroductionSection = () => {
 									}}
 									modules={[EffectFade]}
 								>
-									{slideData.map(slide => (
-										<SwiperSlide key={`left-${slide.year}`}>
+									{home?.development_journey?.list_item?.map((slide: any) => (
+										<SwiperSlide key={`left-${slide.title}`}>
 											<div>
 												<div className="mb-2.5 text-center text-4xl leading-[1.3] font-medium text-white uppercase md:text-left md:text-6xl">
-													{slide.year}
+													{slide.title}
 												</div>
-												<article className="text-justify leading-[1.5] text-white md:text-left">
-													{slide.content}
-												</article>
+												<article
+													className="text-justify leading-[1.5] text-white md:text-left"
+													dangerouslySetInnerHTML={{
+														__html: slide.content.reduce(
+															(result: string, child: any) => {
+																return (
+																	result +
+																	child.children
+																		.map((item: any) => item.text)
+																		.join(" ")
+																);
+															},
+															""
+														),
+													}}
+												/>
 											</div>
 										</SwiperSlide>
 									))}
@@ -185,7 +176,7 @@ export const IntroductionSection = () => {
 										role="button"
 										aria-label="Previous slide"
 										onClick={handlePrevClick}
-										onKeyDown={e => handleKeyDown(e, "prev")}
+										onKeyDown={(e) => handleKeyDown(e, "prev")}
 									>
 										<svg
 											className="h-4 w-4 md:h-6 md:w-6"
@@ -207,7 +198,7 @@ export const IntroductionSection = () => {
 										role="button"
 										aria-label="Next slide"
 										onClick={handleNextClick}
-										onKeyDown={e => handleKeyDown(e, "next")}
+										onKeyDown={(e) => handleKeyDown(e, "next")}
 									>
 										<svg
 											className="h-4 w-4 md:h-6 md:w-6"
@@ -246,26 +237,31 @@ export const IntroductionSection = () => {
 										},
 									}}
 								>
-									{slideData.map((slide, index) => (
-										<SwiperSlide
-											key={`right-${slide.year}`}
-											onClick={() => handleSlideClick(index)}
-										>
-											<div className="relative flex h-full w-full cursor-pointer items-center justify-center gap-8 py-7.5">
-												<div className="txt_intro text-5xl font-medium text-white/40 uppercase">
-													{slide.year}
+									{home?.development_journey?.list_item?.map(
+										(slide: any, index: number) => (
+											<SwiperSlide
+												key={`right-${slide.title}`}
+												onClick={() => handleSlideClick(index)}
+											>
+												<div className="relative flex h-full w-full cursor-pointer items-center justify-center gap-8 py-7.5">
+													<div className="txt_intro text-5xl font-medium text-white/40 uppercase">
+														{slide.title}
+													</div>
+													<div className="circle-dot absolute top-1/2 right-[-5px] h-[10px] w-[10px] -translate-y-1/2 rounded-full bg-white/40"></div>
 												</div>
-												<div className="circle-dot absolute top-1/2 right-[-5px] h-[10px] w-[10px] -translate-y-1/2 rounded-full bg-white/40"></div>
-											</div>
-										</SwiperSlide>
-									))}
+											</SwiperSlide>
+										)
+									)}
 								</Swiper>
 							</div>
 						</div>
 					</div>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img
-						src="/assets/images/img-example.jpg"
+						src={
+							home?.development_journey?.image?.url ||
+							"/assets/images/img-example.jpg"
+						}
 						alt=""
 						className="h-auto w-full object-cover"
 					/>
@@ -273,4 +269,4 @@ export const IntroductionSection = () => {
 			</div>
 		</section>
 	);
-};
+});

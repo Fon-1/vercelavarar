@@ -1,14 +1,17 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React, { memo, useEffect, useState } from "react";
+import { LocaleSwitcher } from "../LocaleSwitcher";
 
 type Props = {
 	header: any;
 };
 
-export const HeaderSection = ({ header }: Props) => {
-	console.log("header :", header);
+export const HeaderSection = memo(({ header }: Props) => {
+	const path = usePathname();
 
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isHeaderHidden, setIsHeaderHidden] = useState(false);
@@ -16,11 +19,9 @@ export const HeaderSection = ({ header }: Props) => {
 
 	// Static data to replace PHP variables
 	const staticData = {
-		vr360_link: "#vr360",
-		vr360_text: "VR 360",
-		wpml_current_lang: "en", // or "vi"
+		vr360_link: "/",
 		website_logo: {
-			url: "/assets/images/img-logo.png",
+			url: header?.logo?.url || "",
 			alt: "Logo Website",
 		},
 		theme: {
@@ -115,31 +116,37 @@ export const HeaderSection = ({ header }: Props) => {
 								</div>
 							</button>
 
-							<a
-								href={staticData.vr360_link}
-								target="_blank"
-								className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
-							>
-								<svg
-									width="21"
-									height="8"
-									viewBox="0 0 21 8"
-									fill="none"
-									xmlns="http://www.w3.org/2000/svg"
+							{path === "/cungvietnamvuonminh" && (
+								<Link
+									href={staticData.vr360_link}
+									className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
 								>
-									<path
-										d="M0.645664 4.35355C0.450403 4.15829 0.450403 3.84171 0.645664 3.64645L3.82764 0.464466C4.02291 0.269204 4.33949 0.269204 4.53475 0.464466C4.73001 0.659728 4.73001 0.976311 4.53475 1.17157L1.70633 4L4.53475 6.82843C4.73001 7.02369 4.73001 7.34027 4.53475 7.53553C4.33949 7.7308 4.02291 7.7308 3.82764 7.53553L0.645664 4.35355ZM20.1992 4L20.1992 4.5L0.999218 4.5L0.999218 4L0.999218 3.5L20.1992 3.5L20.1992 4Z"
-										fill="white"
-									/>
-								</svg>
-								<div className="hidden md:block">Trở lại Masterise Group</div>
-							</a>
+									<svg
+										width="21"
+										height="8"
+										viewBox="0 0 21 8"
+										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<path
+											d="M0.645664 4.35355C0.450403 4.15829 0.450403 3.84171 0.645664 3.64645L3.82764 0.464466C4.02291 0.269204 4.33949 0.269204 4.53475 0.464466C4.73001 0.659728 4.73001 0.976311 4.53475 1.17157L1.70633 4L4.53475 6.82843C4.73001 7.02369 4.73001 7.34027 4.53475 7.53553C4.33949 7.7308 4.02291 7.7308 3.82764 7.53553L0.645664 4.35355ZM20.1992 4L20.1992 4.5L0.999218 4.5L0.999218 4L0.999218 3.5L20.1992 3.5L20.1992 4Z"
+											fill="white"
+										/>
+									</svg>
+									<div className="hidden md:block">
+										{header?.title_btn_back}
+									</div>
+								</Link>
+							)}
 						</div>
 					</div>
 
 					<div className="--headerLeft items-center gap-4 flex">
 						<div className="flex items-center gap-2.5 text-accent">
-							<div className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[rgba(238,246,231,0.2)]">
+							<a
+								href={`tel:${header?.phone}`}
+								className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[rgba(238,246,231,0.2)]"
+							>
 								<svg
 									width="16"
 									height="16"
@@ -152,12 +159,9 @@ export const HeaderSection = ({ header }: Props) => {
 										fill="#EEF6E7"
 									/>
 								</svg>
-							</div>
+							</a>
 						</div>
-						<select className="select h-11 select-ghost border-accent/20 text-white">
-							<option>Vi</option>
-							<option>En</option>
-						</select>
+						<LocaleSwitcher />
 					</div>
 				</div>
 
@@ -201,7 +205,10 @@ export const HeaderSection = ({ header }: Props) => {
 
 						<div className="--headerLeft flex gap-8 items-center">
 							<div className="flex gap-2.5 text-accent items-center">
-								<div className="w-11 h-11 border border-[rgba(238,246,231,0.2)]  flex items-center justify-center">
+								<a
+									href={`tel:${header?.phone}`}
+									className="w-11 h-11 border border-[rgba(238,246,231,0.2)]  flex items-center justify-center"
+								>
 									<svg
 										width="16"
 										height="16"
@@ -214,7 +221,7 @@ export const HeaderSection = ({ header }: Props) => {
 											fill="#EEF6E7"
 										/>
 									</svg>
-								</div>
+								</a>
 							</div>
 						</div>
 					</div>
@@ -223,107 +230,28 @@ export const HeaderSection = ({ header }: Props) => {
 						<div className="w-[56%] hidden md:block">
 							<img
 								className="w-full h-auto object-cover"
-								src="/assets/images/img-header.png"
+								src={header?.logo?.url}
 								alt="Logo Website"
 							/>
 						</div>
 
 						<ul className="--menu gap-4 list-unstyled m-0">
-							<li className="pb-2 h-12 flex items-center border-b border-white/10">
-								<div className="flex items-center">
-									<button
-										type="button"
-										onClick={() => scrollToSection("story")}
-										className="itemMenu text-xl link cursor-pointer uppercase"
-									>
-										{staticData.wpml_current_lang === "en"
-											? "about"
-											: "giới thiệu"}
-									</button>
-								</div>
-							</li>
-
-							<li className="pb-2 h-12 flex items-center border-b border-white/10">
-								<div className="flex items-center">
-									<button
-										type="button"
-										onClick={() => scrollToSection("overview")}
-										className="itemMenu text-xl link cursor-pointer uppercase"
-									>
-										{staticData.wpml_current_lang === "en"
-											? "location"
-											: "vị trí dự án"}
-									</button>
-								</div>
-							</li>
-
-							<li className="pb-2 h-12 flex items-center border-b border-white/10">
-								<div className="flex items-center">
-									<button
-										type="button"
-										onClick={() => scrollToSection("introduction")}
-										className="itemMenu text-xl link cursor-pointer uppercase"
-									>
-										{staticData.wpml_current_lang === "en"
-											? "master plan"
-											: "tổng mặt bằng"}
-									</button>
-								</div>
-							</li>
-
-							<li className="pb-2 h-12 flex items-center border-b border-white/10">
-								<div className="flex items-center">
-									<button
-										type="button"
-										onClick={() => scrollToSection("util")}
-										className="itemMenu text-xl link cursor-pointer uppercase"
-									>
-										{staticData.wpml_current_lang === "en"
-											? "amenities"
-											: "tiện ích"}
-									</button>
-								</div>
-							</li>
-
-							<li className="pb-2 h-12 flex items-center border-b border-white/10">
-								<div className="flex items-center">
-									<button
-										type="button"
-										onClick={() => scrollToSection("gallery")}
-										className="itemMenu text-xl link cursor-pointer uppercase"
-									>
-										{staticData.wpml_current_lang === "en"
-											? "library"
-											: "thư viện"}
-									</button>
-								</div>
-							</li>
-
-							<li className="pb-2 h-12 flex items-center border-b border-white/10">
-								<div className="flex items-center">
-									<button
-										type="button"
-										onClick={() => scrollToSection("slogan")}
-										className="itemMenu text-xl link cursor-pointer uppercase"
-									>
-										{staticData.wpml_current_lang === "en" ? "news" : "tin tức"}
-									</button>
-								</div>
-							</li>
-
-							<li className="pb-2 h-12 flex items-center">
-								<div className="flex items-center">
-									<button
-										type="button"
-										onClick={() => scrollToSection("partner")}
-										className="itemMenu text-xl link cursor-pointer uppercase"
-									>
-										{staticData.wpml_current_lang === "en"
-											? "contact"
-											: "liên hệ"}
-									</button>
-								</div>
-							</li>
+							{header?.menu?.map((item: any) => (
+								<li
+									key={item.id}
+									className="pb-2 h-12 flex items-center border-b border-white/10"
+								>
+									<div className="flex items-center">
+										<button
+											type="button"
+											onClick={() => scrollToSection(item.link)}
+											className="itemMenu text-xl link cursor-pointer uppercase"
+										>
+											{item.title}
+										</button>
+									</div>
+								</li>
+							))}
 						</ul>
 					</div>
 					<img
@@ -349,4 +277,4 @@ export const HeaderSection = ({ header }: Props) => {
 			</header>
 		</div>
 	);
-};
+});

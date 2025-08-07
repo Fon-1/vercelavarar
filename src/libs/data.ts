@@ -1,15 +1,17 @@
 import { BaseXHR } from "@/utils/Axios";
 
-export async function getHeader() {
+export async function getHeader(locale: string) {
 	const { data } = await BaseXHR.$get(
-		"/api/header?locale=vi&populate[logo]=1&populate[menu][populate]=*&populate[cta][populate]=*"
+		"/api/header?populate[logo]=1&populate[menu][populate]=*&populate[cta][populate]=*",
+		{ locale }
 	);
 	return data.data;
 }
 
-export async function getFooter() {
+export async function getFooter(locale: string) {
 	const { data } = await BaseXHR.$get(
-		"/api/footer?locale=vi&populate[logo]=1&populate[headquarters][populate]=*&populate[list_social][populate]=*"
+		"/api/footer?populate[logo]=1&populate[headquarters][populate]=*&populate[list_social][populate]=*",
+		{ locale }
 	);
 	return data.data;
 }
@@ -19,9 +21,10 @@ export async function getListLanguages() {
 	return data.data;
 }
 
-export async function getHomePage() {
+export async function getHomePage(locale: string) {
 	const { data } = await BaseXHR.$get(
-		"/api/home?locale=vi&populate[slider_banner][populate]=*&populate[introduce][populate]=image&populate[vision_and_mission]=1&populate[core_values][populate][list_item][populate]=image&populate[development_journey][populate][list_item]=*&populate[field_of_activity][populate][list_item][populate]=image&populate[operations_team][populate][list_item][populate]=image&populate[masterise_info][populate]=image&populate[partner][populate][list_logo_partner][populate]=logo"
+		"/api/home?populate[slider_banner][populate]=*&populate[introduce][populate]=image&populate[vision_and_mission]=1&populate[core_values][populate][list_item][populate]=image&populate[development_journey][populate][list_item]=*&populate[field_of_activity][populate][list_item][populate]=image&populate[operations_team][populate][list_item][populate]=image&populate[masterise_info][populate]=image&populate[partner][populate][list_logo_partner][populate]=logo",
+		{ locale }
 	);
 	return data.data;
 }

@@ -62,6 +62,8 @@ export default antfu(
 			"jsx-a11y/click-events-have-key-events": "off",
 			"react-hooks-extra/no-direct-set-state-in-use-effect": "off",
 			"react/no-array-index-key": "off",
+			"style/arrow-parens": "off",
+			"style/operator-linebreak": "off",
 		},
 	}
 );

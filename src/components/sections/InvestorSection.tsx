@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+
 import type { Swiper as SwiperType } from "swiper";
 import React, { useRef } from "react";
 import { EffectFade } from "swiper/modules";
@@ -12,33 +13,33 @@ export const InvestorSection = () => {
 	const leftSwiperRef = useRef<SwiperType | null>(null);
 	const rightSwiperRef = useRef<SwiperType | null>(null);
 
-	// Investor slides data
-	const investorSlides = [
-		{
-			id: 1,
-			image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
-			quote:
-				"Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
-			name: "JULIAN WYATT1",
-			position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
-		},
-		{
-			id: 2,
-			image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
-			quote:
-				"Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
-			name: "JULIAN WYATT2",
-			position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
-		},
-		{
-			id: 3,
-			image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
-			quote:
-				"Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
-			name: "JULIAN WYATT3",
-			position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
-		},
-	];
+  // Investor slides data
+  const investorSlides = [
+    {
+      id: 1,
+      image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
+      quote:
+        "Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
+      name: "JULIAN WYATT1",
+      position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
+    },
+    {
+      id: 2,
+      image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
+      quote:
+        "Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
+      name: "JULIAN WYATT2",
+      position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
+    },
+    {
+      id: 3,
+      image: "/wp-content/uploads/2025/08/Frame-1984078810.png",
+      quote:
+        "Khi Masterise Group chuyển mình, chúng tôi cũng chuyển mình. Từ một đội ngũ bán hàng gắn liền với các dự án nhà ở cao cấp, chúng tôi nay đảm nhận vai trò kết nối chiến lược toàn diện – từ chính sách đến quản trị hoạt động. Áp lực lớn hơn, nhưng cũng là cơ hội để thể hiện bản lĩnh và tinh thần tiên phong. Với niềm tin chung và sự đồng lòng, tôi tin rằng chúng tôi không chỉ chinh phục mục tiêu, mà còn góp phần thiết lập chuẩn mực vận hành mới cho một hệ sinh thái bất động sản, hạ tầng và dịch vụ bền vững, mang tầm vóc quốc gia.",
+      name: "JULIAN WYATT3",
+      position: "GIÁM ĐỐC KHỐI QUẢN LÝ BẤT ĐỘNG SẢN",
+    },
+  ];
 
 	const handleNext = () => {
 		leftSwiperRef.current?.slideNext();
@@ -88,12 +89,22 @@ export const InvestorSection = () => {
 								>
 									{investorSlides.map(slide => (
 										<SwiperSlide key={slide.id} className="swiper-slide">
-											<div className="md:aspect-[4/5]">
-												<img
-													className="gradient-investor h-full w-full object-cover"
-													src={slide.image}
-													alt=""
-												/>
+											<div className="group">
+												<div className="relative md:aspect-[4/5]">
+													<img
+														className="gradient-investor h-full w-full object-cover"
+														src={slide.image}
+														alt=""
+													/>
+												</div>
+												<div className="mt-4 h-16 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+													<div className="text-lg text-primary font-bold text-center">
+														{slide.name}
+													</div>
+													<div className="text-xs text-center text-primary uppercase">
+														{slide.position}
+													</div>
+												</div>
 											</div>
 										</SwiperSlide>
 									))}
@@ -101,7 +112,7 @@ export const InvestorSection = () => {
 							</div>
 						</div>
 						{/* Right */}
-						<div className="relative w-full md:w-[65%]">
+						<div className="relative mb-20 w-full md:w-[65%]">
 							<div className="swiper investor-swiper-right w-full">
 								<Swiper
 									modules={[EffectFade]}

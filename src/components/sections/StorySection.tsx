@@ -37,7 +37,7 @@ export const StorySection = memo(({ home }: Props) => {
 						{home?.introduce?.subtitle}
 					</div>
 					<article
-						className="mx-auto mb-6 w-full text-justify leading-[1.42] text-primary md:w-[60%]"
+						className="mx-auto mb-6 line-clamp-11 w-full text-justify leading-[1.42] text-primary md:w-[60%]"
 						dangerouslySetInnerHTML={{
 							__html: home?.introduce?.content.reduce(
 								(result: string, item: any) => {

@@ -29,7 +29,7 @@ export default async function Layout(props: {
 		<ClientWrapper>
 			<HeaderSection header={header} />
 			{props.children}
-			<CTASection />
+			<CTASection header={header} />
 			<FooterSection footer={footer} />
 		</ClientWrapper>
 	);

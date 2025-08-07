@@ -54,6 +54,7 @@ export const StorySection = memo(({ home }: Props) => {
 					/>
 
 					<button
+						type="button"
 						onClick={openModal}
 						className="group flex mx-auto cursor-pointer items-center justify-center gap-2 font-bold text-primary hover:text-primary/80 transition-colors"
 					>
@@ -75,7 +76,22 @@ export const StorySection = memo(({ home }: Props) => {
 				</div>
 			</div>
 			<img className="h-auto w-full" src={home?.introduce?.image?.url} alt="" />
-			<ModalStory isOpen={isModalOpen} onRequestClose={closeModal} />
+			<ModalStory
+				isOpen={isModalOpen}
+				title={home?.introduce?.title}
+				subtitle={home?.introduce?.subtitle}
+				description={home?.introduce?.content.reduce(
+					(result: string, item: any) => {
+						const data = item.children.reduce(
+							(res: string, child: any) => res + child.text,
+							""
+						);
+						return result + data;
+					},
+					""
+				)}
+				onRequestClose={closeModal}
+			/>
 		</section>
 	);
 });

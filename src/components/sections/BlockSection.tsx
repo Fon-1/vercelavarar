@@ -4,6 +4,7 @@ type Props = {
 };
 
 export const BlockSection = ({ home }: Props) => {
+	console.log("home :", home);
 	return (
 		<section className="blocks-section">
 			<div className="relative  w-full">
@@ -12,23 +13,23 @@ export const BlockSection = ({ home }: Props) => {
 						<div className="flex h-full flex-col items-center justify-center">
 							<img
 								className="mb-6 h-auto md:w-28 w-18"
-								src={home?.info_banner?.banner?.url}
+								src={home?.info_banner?.logo?.url}
 								alt=""
 							/>
-							<div className="mb-6 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase">
-								{home?.info_banner?.title}
-							</div>
-							<div className="mb-6 text-center text-sm md:text-lg leading-[1.4] text-white uppercase">
-								Masterise Group đồng hành cùng chiến dịch
-								<br />
-								quốc gia "Fandom Yêu nước – A80"
-							</div>
+							<div className="mb-6 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase" dangerouslySetInnerHTML={{
+									__html: home?.info_banner?.title || "",
+								}}/>
+						
+							<div className="mb-6 text-center text-sm md:text-lg leading-[1.4] text-white uppercase" dangerouslySetInnerHTML={{
+									__html: home?.info_banner?.subtitle || "",
+								}}/>
+							
 						</div>
 					</div>
 				</div>
 				<img
 					className="h-auto w-full object-cover"
-					src="/assets/images/img-block.jpg"
+					src={home?.info_banner?.banner?.url}
 					alt=""
 				/>
 			</div>

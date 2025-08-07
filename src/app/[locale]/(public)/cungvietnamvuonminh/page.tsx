@@ -29,14 +29,14 @@ export default async function About(props: IAboutProps) {
   //   namespace: 'About',
   // });
   const home = await getHomePage2(locale);
-  console.log("data :", home);
+  // console.log("data :", home);
 
   return (
     <>
       <div className="emagazine-section">
-        <BlockSection />
-        <LocationSection />
-        <GiftSection />
+        <BlockSection home={home} />
+        <LocationSection home={home} />
+        <GiftSection home={home} />
       </div>
     </>
   );

@@ -211,6 +211,8 @@ export const IntroductionSection = () => {
             </div>
 
             <div className="relative h-full flex-1">
+              {/* Overlay */}
+              <div className="absolute bottom-0 left-0 h-[33%] w-full bg-gradient-to-b from-[rgba(0,0,0,0)] to-[rgba(0,0,0,0.6)]"></div>
               <div className="bottom-0 left-0 w-full pr-4 pl-4 md:absolute md:pr-0 md:pl-8">
                 <Swiper
                   className="swiper-right-intro"

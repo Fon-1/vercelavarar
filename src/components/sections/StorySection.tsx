@@ -34,9 +34,10 @@ export const StorySection = () => {
             trội, trải nghiệm sống đẳng cấp và giá trị bền vững.
           </article>
 
-          <div className="flex items-center justify-center gap-2 font-bold text-primary">
+          <div className="group flex cursor-pointer items-center justify-center gap-2 font-bold text-primary">
             Xem thêm
             <svg
+              className="transition-transform duration-300 group-hover:translate-x-1"
               width="21"
               height="8"
               viewBox="0 0 21 8"

@@ -607,9 +607,9 @@
       height: 100% !important;
       width: auto !important;
     }
-    header .--headerLeft {
+    /* header .--headerLeft {
       display: none;
-    }
+    } */
     header .--listMenu {
       /* width: 80vw; */
     }
@@ -1001,3 +1001,5 @@
   .gradient-investor {
     background: linear-gradient(180deg, #765c3b 0%, #dfd0bd 100%);
   }/*# sourceMappingURL=style.css.map */
+
+

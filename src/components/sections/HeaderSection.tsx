@@ -128,12 +128,12 @@ export const HeaderSection = () => {
                     fill="white"
                   />
                 </svg>
-                Trở lại Masterise Group
+                <div className="hidden md:block">Trở lại Masterise Group</div>
               </a>
             </div>
           </div>
 
-          <div className="--headerLeft items-center gap-4 md:flex">
+          <div className="--headerLeft items-center gap-4 flex">
             <div className="flex items-center gap-2.5 text-accent">
               <div className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[rgba(238,246,231,0.2)]">
                 <svg
@@ -150,7 +150,7 @@ export const HeaderSection = () => {
                 </svg>
               </div>
             </div>
-            <select className="select select-ghost">
+            <select className="select select-ghost border-accent/20 text-white">
               <option>Vi</option>
               <option>En</option>
             </select>

@@ -69,7 +69,7 @@ export const BannerSection = () => {
       </div>
       {/* Navigation */}
       <div
-        className="top-1/2 left-0 z-10 z-100 flex w-full -translate-y-1/2 justify-between gap-3 px-6 md:absolute"
+        className="top-1/2 left-0 z-10 z-100 flex w-full -translate-y-1/2 justify-between gap-3 px-6 md:absolute hidden md:flex"
       >
         <div
           // eslint-disable-next-line tailwindcss/classnames-order

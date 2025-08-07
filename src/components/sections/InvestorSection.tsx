@@ -15,18 +15,61 @@ type Props = {
 };
 
 export const InvestorSection = memo(({ home }: Props) => {
-	console.log("home :", home);
 	const leftSwiperRef = useRef<SwiperType | null>(null);
 	const rightSwiperRef = useRef<SwiperType | null>(null);
+	const isUpdatingRef = useRef(false);
 
 	const handleNext = () => {
 		leftSwiperRef.current?.slideNext();
-		rightSwiperRef.current?.slideNext();
 	};
 
 	const handlePrev = () => {
 		leftSwiperRef.current?.slidePrev();
-		rightSwiperRef.current?.slidePrev();
+	};
+
+	const handleLeftSlideChange = () => {
+		if (
+			!leftSwiperRef.current ||
+			!rightSwiperRef.current ||
+			isUpdatingRef.current
+		) {
+ return;
+}
+
+		const totalSlides = leftSwiperRef.current.slides.length;
+		const leftIndex = leftSwiperRef.current.realIndex;
+
+		const rightIndex = (leftIndex + 3) % totalSlides;
+
+		isUpdatingRef.current = true;
+
+		rightSwiperRef.current.slideTo(rightIndex, 300);
+
+		setTimeout(() => {
+			isUpdatingRef.current = false;
+		}, 350);
+	};
+
+	const handleRightSlideChange = () => {
+		if (
+			!leftSwiperRef.current ||
+			!rightSwiperRef.current ||
+			isUpdatingRef.current
+		) {
+ return;
+}
+
+		const totalSlides = home?.operations_team?.list_item?.length || 0;
+		const rightIndex = rightSwiperRef.current.realIndex;
+		const leftIndex = (rightIndex - 3 + totalSlides) % totalSlides;
+
+		isUpdatingRef.current = true;
+
+		leftSwiperRef.current.slideToLoop(leftIndex, 300);
+
+		setTimeout(() => {
+			isUpdatingRef.current = false;
+		}, 350);
 	};
 
 	return (
@@ -55,7 +98,8 @@ export const InvestorSection = memo(({ home }: Props) => {
 									slidesPerGroup={1}
 									spaceBetween={32}
 									loop={true}
-									initialSlide={1}
+									initialSlide={0}
+									onSlideChange={handleLeftSlideChange}
 									breakpoints={{
 										768: {
 											slidesPerView: 2,
@@ -97,8 +141,12 @@ export const InvestorSection = memo(({ home }: Props) => {
 									modules={[EffectFade]}
 									slidesPerView={1}
 									spaceBetween={0}
+									onSlideChange={handleRightSlideChange}
 									loop={true}
 									effect="fade"
+									initialSlide={
+										(0 + 2) % home?.operations_team?.list_item?.length
+									}
 									fadeEffect={{
 										crossFade: true,
 									}}

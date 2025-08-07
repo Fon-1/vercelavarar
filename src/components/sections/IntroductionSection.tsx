@@ -144,7 +144,7 @@ export const IntroductionSection = memo(({ home }: Props) => {
 									modules={[EffectFade]}
 								>
 									{home?.development_journey?.list_item?.map((slide: any) => (
-										<SwiperSlide key={`left-${slide.title}`}>
+										<SwiperSlide key={slide.id}>
 											<div>
 												<div className="mb-2.5 text-center text-4xl leading-[1.3] font-medium text-white uppercase md:text-left md:text-6xl">
 													{slide.title}
@@ -240,7 +240,7 @@ export const IntroductionSection = memo(({ home }: Props) => {
 									{home?.development_journey?.list_item?.map(
 										(slide: any, index: number) => (
 											<SwiperSlide
-												key={`right-${slide.title}`}
+												key={slide.id}
 												onClick={() => handleSlideClick(index)}
 											>
 												<div className="relative flex h-full w-full cursor-pointer items-center justify-center gap-8 py-7.5">

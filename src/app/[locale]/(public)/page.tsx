@@ -39,7 +39,6 @@ export default async function Index(props: IIndexProps) {
 	setRequestLocale(locale);
 
 	const home = await getHomePage(locale);
-	console.log("data :", home);
 
 	return (
 		<>

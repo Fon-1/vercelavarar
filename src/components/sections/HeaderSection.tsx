@@ -84,37 +84,39 @@ export const HeaderSection = memo(({ header }: Props) => {
 				>
 					<div className="flex items-center gap-10">
 						<div className="--headerRight">
-							<button
-								type="button"
-								className="--tabBar relative h-11 w-max cursor-pointer rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 uppercase"
-								onClick={toggleMenu}
-							>
-								<div className="flex items-center justify-center gap-[10px]">
-									<div className="--tab">
-										<svg
-											width="21"
-											height="12"
-											viewBox="0 0 21 12"
-											fill="none"
-											xmlns="http://www.w3.org/2000/svg"
-										>
-											<path
-												d="M20.4285 12.0003H1.22768C0.912936 12.0003 0.65625 11.7436 0.65625 11.4289C0.65625 11.1141 0.912947 10.8574 1.22768 10.8574H20.4274C20.7421 10.8574 20.9988 11.1141 20.9988 11.4289C20.9999 11.7436 20.7422 12.0003 20.4285 12.0003Z"
-												fill="#EEF6E7"
-											/>
-											<path
-												d="M20.4285 1.14286H1.22768C0.912936 1.14286 0.65625 0.88616 0.65625 0.571429C0.65625 0.256697 0.912947 0 1.22768 0H20.4274C20.7421 0 20.9988 0.256697 20.9988 0.571429C20.9999 0.886171 20.7422 1.14286 20.4285 1.14286Z"
-												fill="#EEF6E7"
-											/>
-											<path
-												d="M20.4291 6.57059H5.28627C4.97153 6.57059 4.71484 6.31389 4.71484 5.99916C4.71484 5.68443 4.97154 5.42773 5.28627 5.42773H20.4291C20.7439 5.42773 21.0006 5.68443 21.0006 5.99916C21.0006 6.31389 20.7427 6.57059 20.4291 6.57059Z"
-												fill="#EEF6E7"
-											/>
-										</svg>
+						    {path === "/" && (
+								<button
+									type="button"
+									className="--tabBar relative h-11 w-max cursor-pointer rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 uppercase"
+									onClick={toggleMenu}
+								>
+									<div className="flex items-center justify-center gap-[10px]">
+										<div className="--tab">
+											<svg
+												width="21"
+												height="12"
+												viewBox="0 0 21 12"
+												fill="none"
+												xmlns="http://www.w3.org/2000/svg"
+											>
+												<path
+													d="M20.4285 12.0003H1.22768C0.912936 12.0003 0.65625 11.7436 0.65625 11.4289C0.65625 11.1141 0.912947 10.8574 1.22768 10.8574H20.4274C20.7421 10.8574 20.9988 11.1141 20.9988 11.4289C20.9999 11.7436 20.7422 12.0003 20.4285 12.0003Z"
+													fill="#EEF6E7"
+												/>
+												<path
+													d="M20.4285 1.14286H1.22768C0.912936 1.14286 0.65625 0.88616 0.65625 0.571429C0.65625 0.256697 0.912947 0 1.22768 0H20.4274C20.7421 0 20.9988 0.256697 20.9988 0.571429C20.9999 0.886171 20.7422 1.14286 20.4285 1.14286Z"
+													fill="#EEF6E7"
+												/>
+												<path
+													d="M20.4291 6.57059H5.28627C4.97153 6.57059 4.71484 6.31389 4.71484 5.99916C4.71484 5.68443 4.97154 5.42773 5.28627 5.42773H20.4291C20.7439 5.42773 21.0006 5.68443 21.0006 5.99916C21.0006 6.31389 20.7427 6.57059 20.4291 6.57059Z"
+													fill="#EEF6E7"
+												/>
+											</svg>
+										</div>
+										<span>Menu</span>
 									</div>
-									<span>Menu</span>
-								</div>
-							</button>
+								</button>
+							)}
 
 							{path === "/cungvietnamvuonminh" && (
 								<Link

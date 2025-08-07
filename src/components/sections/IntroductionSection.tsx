@@ -260,7 +260,7 @@ export const IntroductionSection = memo(({ home }: Props) => {
 					<img
 						src={
 							home?.development_journey?.image?.url ||
-							"/assets/images/img-example.jpg"
+							"/assets/images/introduce.jpg"
 						}
 						alt=""
 						className="h-auto w-full object-cover"

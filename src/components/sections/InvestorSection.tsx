@@ -49,7 +49,7 @@ export const InvestorSection = () => {
   };
 
   return (
-    <section className="investor-section relative bg-gradient-to-b from-[#F4EFE8] to-[#C6B299]">
+    <section id="gallery" className="investor-section relative bg-gradient-to-b from-[#F4EFE8] to-[#C6B299]">
       {/* Investor section content will go here */}
       <div className="py-16 md:py-24">
         <div className="container_frame  relative z-3">

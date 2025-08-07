@@ -4,7 +4,7 @@ import React from 'react';
 
 export const StorySection = () => {
   return (
-    <section className="story-section relative bg-accent">
+    <section id="story" className="story-section relative bg-accent">
       {/* Story section content will go here */}
       <div className="container_frame inset-0 py-16 md:absolute md:py-24">
         <img src="/assets/images/pattern-story.png" alt="" className="pointer-events-none absolute top-0 left-1/2 z-20 h-auto w-[45%] -translate-x-1/2 object-contain" />

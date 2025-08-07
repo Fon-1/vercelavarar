@@ -68,7 +68,7 @@ export const OverviewSection = () => {
 
   return (
     // eslint-disable-next-line tailwindcss/no-custom-classname
-    <section className="overview-section bg-[#876C47] py-16 md:py-24">
+    <section id="overview" className="overview-section bg-[#876C47] py-16 md:py-24">
       {/* Overview section content will go here */}
       <div className="container_frame relative">
         <img src="/assets/images/pattern-story.png" alt="" className="pointer-events-none absolute top-0 left-1/2 z-20 h-auto w-[50%] -translate-x-1/2 object-contain" />

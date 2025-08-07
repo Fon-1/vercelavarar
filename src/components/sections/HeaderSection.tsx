@@ -243,7 +243,7 @@ export const HeaderSection = () => {
                 <div className="flex items-center">
                   <button
                     type="button"
-                    onClick={() => scrollToSection("map")}
+                    onClick={() => scrollToSection("overview")}
                     className="itemMenu text-xl link cursor-pointer uppercase"
                   >
                     {staticData.wpml_current_lang === "en"
@@ -257,7 +257,7 @@ export const HeaderSection = () => {
                 <div className="flex items-center">
                   <button
                     type="button"
-                    onClick={() => scrollToSection("location")}
+                    onClick={() => scrollToSection("introduction")}
                     className="itemMenu text-xl link cursor-pointer uppercase"
                   >
                     {staticData.wpml_current_lang === "en"
@@ -299,7 +299,7 @@ export const HeaderSection = () => {
                 <div className="flex items-center">
                   <button
                     type="button"
-                    onClick={() => scrollToSection("news-section")}
+                    onClick={() => scrollToSection("slogan")}
                     className="itemMenu text-xl link cursor-pointer uppercase"
                   >
                     {staticData.wpml_current_lang === "en" ? "news" : "tin tức"}
@@ -311,7 +311,7 @@ export const HeaderSection = () => {
                 <div className="flex items-center">
                   <button
                     type="button"
-                    onClick={() => scrollToSection("footer")}
+                    onClick={() => scrollToSection("partner")}
                     className="itemMenu text-xl link cursor-pointer uppercase"
                   >
                     {staticData.wpml_current_lang === "en"

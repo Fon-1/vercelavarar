@@ -117,6 +117,7 @@ export const IntroductionSection = () => {
       // eslint-disable-next-line tailwindcss/no-custom-classname
       className="introduction-section relative bg-primary"
       x-data="{ activeTab: '2024' }"
+      id="introduction"
     >
       {/* Introduction section content will go here */}
 

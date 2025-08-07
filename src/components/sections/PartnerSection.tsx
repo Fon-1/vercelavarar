@@ -70,7 +70,7 @@ export const PartnerSection = () => {
   ];
 
   return (
-    <section className="partner-section bg-accent py-16 md:py-24">
+    <section id="partner" className="partner-section bg-accent py-16 md:py-24">
       <div className="container_frame">
         <div className="mb-6 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:text-5xl">
           Đối tác

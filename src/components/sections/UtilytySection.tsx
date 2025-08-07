@@ -58,7 +58,7 @@ export const UtilytySection = () => {
 
   return (
     // eslint-disable-next-line tailwindcss/no-custom-classname
-    <section className="utility-section bg-accent pt-16 md:pt-24">
+    <section id="util" className="utility-section bg-accent pt-16 md:pt-24">
       {/* Utility section content will go here */}
  
       <div className="container_frame !mb-14 relative">

@@ -1,4 +1,3 @@
-/* eslint-disable react-dom/no-dangerously-set-innerhtml */
 "use client";
 
 import React, { memo, useEffect, useRef } from "react";

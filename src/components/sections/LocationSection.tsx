@@ -35,20 +35,20 @@ export const LocationSection = ({ home }: Props) => {
 		title: item?.title,
 		episode: item?.episode,
 		podcart_category: item?.podcart_category?.name,
-		podcast_category_array: item?.podcart_category?.podcarts?.map((podcart: any) => ({
-			image: podcart?.image[0]?.url,
-			title: podcart?.name,
-			episode: podcart?.episode,
-			release_date: podcart?.release_date,
-			released: podcart?.released,
-			podcast_name: podcart?.podcast_name,
-			duration: podcart?.duration,
-		})),
+		podcast_category_array: item?.podcart_category?.podcarts?.map(
+			(podcart: any) => ({
+				image: podcart?.image[0]?.url,
+				title: podcart?.name,
+				episode: podcart?.episode,
+				release_date: podcart?.release_date,
+				released: podcart?.released,
+				podcast_name: podcart?.podcast_name,
+				duration: podcart?.duration,
+			})
+		),
 	}));
 
 	// Podcast data
-	
-	
 
 	const handleSlideChange = (swiper: any) => {
 		// Get the real index (considering loop)
@@ -165,38 +165,42 @@ export const LocationSection = ({ home }: Props) => {
 							{slide?.podcart_category}
 						</div>
 						<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-							{slide.podcast_category_array?.map((episode: any, episodeIndex: number) => (
-								<div key={episodeIndex} className="flex gap-6">
-									<div className="aspect-square w-4/10">
-										<a
-											href={episode.videoUrl || "#"}
-											data-fancybox="gallery"
-											data-caption={`${episode.podcast_name} - ${episode.episode}: ${episode.title}`}
-										>
-											<img
-												className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-												src={episode.image}
-												alt=""
-											/>
-										</a>
-									</div>
-									<div>
-										<div className="mb-1 flex items-center gap-2">
-											<div className="text-xs uppercase text-white/60">
-												{episode.released ? slide?.podcart_category : 'Coming Soon'}
+							{slide.podcast_category_array?.map(
+								(episode: any, episodeIndex: number) => (
+									<div key={episodeIndex} className="flex gap-6">
+										<div className="aspect-square w-4/10">
+											<a
+												href={episode.videoUrl || "#"}
+												data-fancybox="gallery"
+												data-caption={`${episode.podcast_name} - ${episode.episode}: ${episode.title}`}
+											>
+												<img
+													className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
+													src={episode.image}
+													alt=""
+												/>
+											</a>
+										</div>
+										<div>
+											<div className="mb-1 flex items-center gap-2">
+												<div className="text-xs uppercase text-white/60">
+													{episode.released
+														? slide?.podcart_category
+														: "Coming Soon"}
+												</div>
+												<div className="h-1 w-1 bg-[rgba(217,217,217,0.6)]"></div>
+												<div className="text-xs uppercase text-white/60">
+													{episode.episode}
+												</div>
 											</div>
-											<div className="h-1 w-1 bg-[rgba(217,217,217,0.6)]"></div>
-											<div className="text-xs uppercase text-white/60">
-												{episode.episode}
+											<div className="mb-4 text-white">{episode.title}</div>
+											<div className="text-xs text-white/60">
+												{episode.release_date}
 											</div>
 										</div>
-										<div className="mb-4 text-white">{episode.title}</div>
-										<div className="text-xs text-white/60">
-											{episode.release_date}
-										</div>
 									</div>
-								</div>
-							))}
+								)
+							)}
 						</div>
 					</div>
 				))}

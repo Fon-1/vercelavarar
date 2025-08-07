@@ -64,6 +64,8 @@ export default antfu(
 			"react/no-array-index-key": "off",
 			"style/arrow-parens": "off",
 			"style/operator-linebreak": "off",
+			"react-dom/no-dangerously-set-innerhtml": "off",
+			"style/no-mixed-spaces-and-tabs": "off",
 		},
 	}
 );

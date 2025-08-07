@@ -1,4 +1,3 @@
-/* eslint-disable react-dom/no-dangerously-set-innerhtml */
 /* eslint-disable @next/next/no-img-element */
 import React, { memo } from "react";
 

@@ -1,8 +1,8 @@
-import { detectBot } from "@arcjet/next";
 import type { NextFetchEvent, NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { detectBot } from "@arcjet/next";
 // import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 import createMiddleware from "next-intl/middleware";
+import { NextResponse } from "next/server";
 import arcjet from "@/libs/Arcjet";
 import { routing } from "./libs/I18nRouting";
 
@@ -36,7 +36,7 @@ const aj = arcjet.withRule(
 
 export default async function middleware(
 	request: NextRequest,
-	event: NextFetchEvent,
+	_event: NextFetchEvent,
 ) {
 	// Verify the request with Arcjet
 	// Use `process.env` instead of Env to reduce bundle size in middleware

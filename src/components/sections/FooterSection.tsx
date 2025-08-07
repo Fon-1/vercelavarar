@@ -1,13 +1,10 @@
-/* eslint-disable tailwindcss/no-custom-classname */
-/* eslint-disable style/quotes */
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable tailwindcss/no-custom-classNamename */
 "use client";
 
 import React from "react";
 
 export const FooterSection = () => {
-  const currentYear = new Date().getFullYear();
+  // const currentYear = new Date().getFullYear();
 
   return (
     <footer id="footer" className="bg-primary pt-16 md:pt-24 relative">

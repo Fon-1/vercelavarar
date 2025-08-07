@@ -1,15 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable tailwindcss/no-custom-classname */
-"use client";
+'use client';
 
 import type { Swiper as SwiperType } from 'swiper';
-import React, { useRef } from "react";
-import { Navigation } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
+import React, { useRef } from 'react';
+import { Navigation } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 // Import Swiper styles
-import "swiper/css";
-import "swiper/css/navigation";
+import 'swiper/css';
+import 'swiper/css/navigation';
 
 export const GiftSection = () => {
   const swiperRef = useRef<SwiperType | null>(null);
@@ -18,33 +17,33 @@ export const GiftSection = () => {
   const gifts = [
     {
       id: 1,
-      image: "/wp-content/uploads/2025/07/Rectangle-34624296-1.png",
-      name: "cờ ban công",
-      category: "quà tặng"
+      image: '/wp-content/uploads/2025/07/Rectangle-34624296-1.png',
+      name: 'cờ ban công',
+      category: 'quà tặng',
     },
     {
       id: 2,
-      image: "/wp-content/uploads/2025/07/Rectangle-34624296-1.png",
-      name: "cờ ban công",
-      category: "quà tặng"
+      image: '/wp-content/uploads/2025/07/Rectangle-34624296-1.png',
+      name: 'cờ ban công',
+      category: 'quà tặng',
     },
     {
       id: 3,
-      image: "/wp-content/uploads/2025/07/Rectangle-34624296-1.png",
-      name: "cờ ban công",
-      category: "quà tặng"
+      image: '/wp-content/uploads/2025/07/Rectangle-34624296-1.png',
+      name: 'cờ ban công',
+      category: 'quà tặng',
     },
     {
       id: 4,
-      image: "/wp-content/uploads/2025/07/Rectangle-34624296-1.png",
-      name: "cờ ban công",
-      category: "quà tặng"
+      image: '/wp-content/uploads/2025/07/Rectangle-34624296-1.png',
+      name: 'cờ ban công',
+      category: 'quà tặng',
     },
     {
       id: 5,
-      image: "/wp-content/uploads/2025/07/Rectangle-34624296-1.png",
-      name: "cờ ban công",
-      category: "quà tặng"
+      image: '/wp-content/uploads/2025/07/Rectangle-34624296-1.png',
+      name: 'cờ ban công',
+      category: 'quà tặng',
     },
   ];
 
@@ -85,7 +84,7 @@ export const GiftSection = () => {
             }}
             className="swiper-wrapper"
           >
-            {gifts.map((gift) => (
+            {gifts.map(gift => (
               <SwiperSlide key={gift.id} className="swiper-slide">
                 <div className="relative mb-8 aspect-[3/2] md:aspect-[293/447] bg-[#EBE7DB]">
                   <img

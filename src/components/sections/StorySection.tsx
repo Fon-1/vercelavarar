@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable tailwindcss/no-custom-classname */
 import React from 'react';
 
 export const StorySection = () => {

@@ -1,0 +1,27 @@
+import { BaseXHR } from "@/utils/Axios";
+
+export async function getHeader() {
+	const { data } = await BaseXHR.$get(
+		"/api/header?locale=vi&populate[logo]=1&populate[menu][populate]=*&populate[cta][populate]=*"
+	);
+	return data.data;
+}
+
+export async function getFooter() {
+	const { data } = await BaseXHR.$get(
+		"/api/footer?locale=vi&populate[logo]=1&populate[headquarters][populate]=*&populate[list_social][populate]=*"
+	);
+	return data.data;
+}
+
+export async function getListLanguages() {
+	const { data } = await BaseXHR.$get("/api/i18n/locales");
+	return data.data;
+}
+
+export async function getHomePage() {
+	const { data } = await BaseXHR.$get(
+		"/api/home?locale=vi&populate[slider_banner][populate]=*&populate[introduce][populate]=image&populate[vision_and_mission]=1&populate[core_values][populate][list_item][populate]=image&populate[development_journey][populate][list_item]=*&populate[field_of_activity][populate][list_item][populate]=image&populate[operations_team][populate][list_item][populate]=image&populate[masterise_info][populate]=image&populate[partner][populate][list_logo_partner][populate]=logo"
+	);
+	return data.data;
+}

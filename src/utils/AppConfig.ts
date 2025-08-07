@@ -4,8 +4,8 @@ const localePrefix: LocalePrefixMode = "as-needed";
 
 // FIXME: Update this configuration file based on your project information
 export const AppConfig = {
-	name: "Solar",
-	locales: ["en"],
-	defaultLocale: "en",
+	name: "Mag",
+	locales: ["vi", "en"],
+	defaultLocale: "vi",
 	localePrefix,
 };

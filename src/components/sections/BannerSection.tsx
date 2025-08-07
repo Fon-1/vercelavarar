@@ -1,6 +1,4 @@
-/* eslint-disable style/quotes */
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable tailwindcss/no-custom-classname */
 "use client";
 
 import type { Swiper as SwiperType } from 'swiper';

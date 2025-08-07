@@ -1,11 +1,13 @@
-/* eslint-disable tailwindcss/no-custom-classname */
-/* eslint-disable style/quotes */
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useEffect, useState } from "react";
 
-export const HeaderSection = () => {
+type Props = {
+	header: any;
+};
+
+export const HeaderSection = ({ header }: Props) => {v
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const [lastScrollTop, setLastScrollTop] = useState(0);

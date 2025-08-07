@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { BlockSection, LocationSection, GiftSection } from '@/components/sections';
+import { BlockSection, GiftSection, LocationSection } from '@/components/sections';
 
 type IAboutProps = {
   params: Promise<{ locale: string }>;
@@ -23,10 +23,10 @@ export async function generateMetadata(props: IAboutProps): Promise<Metadata> {
 export default async function About(props: IAboutProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const t = await getTranslations({
-    locale,
-    namespace: 'About',
-  });
+  // const t = await getTranslations({
+  //   locale,
+  //   namespace: 'About',
+  // });
 
   return (
     <>

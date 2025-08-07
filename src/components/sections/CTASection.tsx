@@ -1,9 +1,7 @@
-/* eslint-disable style/quotes */
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable tailwindcss/no-custom-classname */
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 export const CTASection = () => {
   const [currentText, setCurrentText] = useState(0);
@@ -15,7 +13,7 @@ export const CTASection = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentText((prev) => (prev + 1) % texts.length);
+      setCurrentText(prev => (prev + 1) % texts.length);
     }, 2000); // Chuyển đổi mỗi 2 giây
 
     return () => clearInterval(interval);

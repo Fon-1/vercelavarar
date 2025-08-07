@@ -1,12 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable tailwindcss/no-custom-classname */
 'use client';
 
 import type { Swiper as SwiperType } from 'swiper';
-import { useRef, useEffect } from 'react';
+import { Fancybox } from '@fancyapps/ui';
+import { useEffect, useRef } from 'react';
 import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Fancybox } from '@fancyapps/ui';
 import '@fancyapps/ui/dist/fancybox/fancybox.css';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -248,6 +247,7 @@ export const LocationSection = () => {
           id: 1,
           image: "/assets/images/img-example.jpg",
           podcastName: "Podcast 4",
+          videoUrl: '',
           episode: "Tập 1",
           title: "Âm vang tự hào: Khi âm nhạc truyền cảm hứng kiến tạo",
           duration: "12 phút"
@@ -400,7 +400,7 @@ export const LocationSection = () => {
               swiperRef.current = swiper;
             }}
           >
-            {locationSlides.map((slide) => (
+            {locationSlides.map(slide => (
               <SwiperSlide key={slide.id}>
                 <div className="img_location relative aspect-[292/246]">
                   <img
@@ -454,14 +454,14 @@ export const LocationSection = () => {
 
         {/* Podcast Sections - Rendered from Array */}
         {podcastData.map((podcast, index) => (
-          <div 
-            key={podcast.id} 
-            className={`podcast-section ${index === 0 ? '' : 'hidden'}`} 
+          <div
+            key={podcast.id}
+            className={`podcast-section ${index === 0 ? '' : 'hidden'}`}
             data-podcast={index}
           >
             <div className="mb-3 text-2xl font-bold text-white">{podcast.title}</div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {podcast.episodes.map((episode) => (
+              {podcast.episodes.map(episode => (
                 <div key={episode.id} className="flex gap-6">
                   <div className="aspect-square w-4/10">
                     <a

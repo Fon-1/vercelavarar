@@ -150,7 +150,7 @@ export const HeaderSection = () => {
                 </svg>
               </div>
             </div>
-            <select className="select select-ghost border-accent/20 text-white">
+            <select className="select h-11 select-ghost border-accent/20 text-white">
               <option>Vi</option>
               <option>En</option>
             </select>

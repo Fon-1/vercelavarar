@@ -121,7 +121,16 @@ export const FooterSection = () => {
           </div>
         </div>
       </div>
-      <img src="/assets/images/pattern-footer.png" alt="" className="pointer-events-none absolute bottom-0 left-0 z-2 h-auto w-[30%]  object-contain" />
+      <img
+        src="/assets/images/pattern-footer.png"
+        alt=""
+        className="pointer-events-none absolute bottom-0 left-0 z-2 h-auto w-[30%]  object-contain"
+      />
+      <img
+        className="w-[26%] max-w-[360px] z-3 absolute top-0 right-0 h-auto"
+        src="/assets/images/img-header-2.png"
+        alt=""
+      />
     </footer>
   );
 };

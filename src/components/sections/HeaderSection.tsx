@@ -84,7 +84,30 @@ export const HeaderSection = memo(({ header }: Props) => {
 				>
 					<div className="flex items-center gap-10">
 						<div className="--headerRight">
-						    {path === "/" && (
+						   
+
+							{path.includes("/cungvietnamvuonminh") ? (
+								<Link
+									href={staticData.vr360_link}
+									className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
+								>
+									<svg
+										width="21"
+										height="8"
+										viewBox="0 0 21 8"
+										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<path
+											d="M0.645664 4.35355C0.450403 4.15829 0.450403 3.84171 0.645664 3.64645L3.82764 0.464466C4.02291 0.269204 4.33949 0.269204 4.53475 0.464466C4.73001 0.659728 4.73001 0.976311 4.53475 1.17157L1.70633 4L4.53475 6.82843C4.73001 7.02369 4.73001 7.34027 4.53475 7.53553C4.33949 7.7308 4.02291 7.7308 3.82764 7.53553L0.645664 4.35355ZM20.1992 4L20.1992 4.5L0.999218 4.5L0.999218 4L0.999218 3.5L20.1992 3.5L20.1992 4Z"
+											fill="white"
+										/>
+									</svg>
+									<div className="hidden md:block">
+										{header?.title_btn_back}
+									</div>
+								</Link>
+							) : (
 								<button
 									type="button"
 									className="--tabBar relative h-11 w-max cursor-pointer rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 uppercase"
@@ -116,29 +139,6 @@ export const HeaderSection = memo(({ header }: Props) => {
 										<span>Menu</span>
 									</div>
 								</button>
-							)}
-
-							{path === "/cungvietnamvuonminh" && (
-								<Link
-									href={staticData.vr360_link}
-									className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
-								>
-									<svg
-										width="21"
-										height="8"
-										viewBox="0 0 21 8"
-										fill="none"
-										xmlns="http://www.w3.org/2000/svg"
-									>
-										<path
-											d="M0.645664 4.35355C0.450403 4.15829 0.450403 3.84171 0.645664 3.64645L3.82764 0.464466C4.02291 0.269204 4.33949 0.269204 4.53475 0.464466C4.73001 0.659728 4.73001 0.976311 4.53475 1.17157L1.70633 4L4.53475 6.82843C4.73001 7.02369 4.73001 7.34027 4.53475 7.53553C4.33949 7.7308 4.02291 7.7308 3.82764 7.53553L0.645664 4.35355ZM20.1992 4L20.1992 4.5L0.999218 4.5L0.999218 4L0.999218 3.5L20.1992 3.5L20.1992 4Z"
-											fill="white"
-										/>
-									</svg>
-									<div className="hidden md:block">
-										{header?.title_btn_back}
-									</div>
-								</Link>
 							)}
 						</div>
 					</div>
@@ -232,7 +232,7 @@ export const HeaderSection = memo(({ header }: Props) => {
 						<div className="w-[56%] hidden md:block">
 							<img
 								className="w-full h-auto object-cover"
-								src={header?.logo?.url}
+								src='/assets/images/img-header.png'
 								alt="Logo Website"
 							/>
 						</div>

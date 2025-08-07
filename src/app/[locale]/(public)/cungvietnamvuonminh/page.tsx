@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BlockSection, GiftSection, LocationSection } from '@/components/sections';
+import { getHomePage2 } from '@/libs/data';
 
 type IAboutProps = {
   params: Promise<{ locale: string }>;
@@ -27,6 +28,8 @@ export default async function About(props: IAboutProps) {
   //   locale,
   //   namespace: 'About',
   // });
+  const home = await getHomePage2(locale);
+  console.log("data :", home);
 
   return (
     <>

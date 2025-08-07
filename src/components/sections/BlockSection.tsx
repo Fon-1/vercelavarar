@@ -1,5 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
-export const BlockSection = () => {
+type Props = {
+	home: any;
+};
+
+export const BlockSection = ({ home }: Props) => {
 	return (
 		<section className="blocks-section">
 			<div className="relative  w-full">
@@ -8,15 +12,11 @@ export const BlockSection = () => {
 						<div className="flex h-full flex-col items-center justify-center">
 							<img
 								className="mb-6 h-auto md:w-28 w-18"
-								src="/assets/images/img-logo.png"
+								src={home?.info_banner?.banner?.url}
 								alt=""
 							/>
 							<div className="mb-6 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase">
-								Kiến tạo tương lai
-								<br />
-								Tiến vào kỷ nguyên
-								<br />
-								Vươn mình
+								{home?.info_banner?.title}
 							</div>
 							<div className="mb-6 text-center text-sm md:text-lg leading-[1.4] text-white uppercase">
 								Masterise Group đồng hành cùng chiến dịch

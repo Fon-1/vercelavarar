@@ -1,7 +1,7 @@
 /* eslint-disable react-dom/no-dangerously-set-innerhtml */
 /* eslint-disable @next/next/no-img-element */
-import React, { memo } from "react";
-import { ModalStory } from '../ModalStory';
+import React, { memo, useState } from "react";
+import { ModalStory } from "../ModalStory";
 
 type Props = {
 	home?: any;
@@ -11,12 +11,12 @@ export const StorySection = memo(({ home }: Props) => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
 	const openModal = () => {
-		console.log('Opening modal...'); // Debug log
+		console.log("Opening modal..."); // Debug log
 		setIsModalOpen(true);
 	};
 
 	const closeModal = () => {
-		console.log('Closing modal...'); // Debug log
+		console.log("Closing modal..."); // Debug log
 		setIsModalOpen(false);
 	};
 
@@ -53,31 +53,28 @@ export const StorySection = memo(({ home }: Props) => {
 					/>
 
 					<button
-			            onClick={openModal}
-			            className="group flex mx-auto cursor-pointer items-center justify-center gap-2 font-bold text-primary hover:text-primary/80 transition-colors"
-			        >
-			            Xem thêm
-			            <svg
-			              className="transition-transform duration-300 group-hover:translate-x-1"
-			              width="21"
-			              height="8"
-			              viewBox="0 0 21 8"
-			              fill="none"
-			              xmlns="http://www.w3.org/2000/svg"
-			            >
-			              <path
-			                d="M19.952 3.64645C20.1473 3.84171 20.1473 4.15829 19.952 4.35355L16.77 7.53553C16.5747 7.7308 16.2582 7.7308 16.0629 7.53553C15.8676 7.34027 15.8676 7.02369 16.0629 6.82843L18.8913 4L16.0629 1.17157C15.8676 0.976311 15.8676 0.659728 16.0629 0.464466C16.2582 0.269204 16.5747 0.269204 16.77 0.464466L19.952 3.64645ZM0.398438 4L0.398438 3.5L19.5984 3.5V4V4.5L0.398437 4.5L0.398438 4Z"
-			                fill="currentColor"
-			              />
-		            	</svg>
-		        	</button>
+						onClick={openModal}
+						className="group flex mx-auto cursor-pointer items-center justify-center gap-2 font-bold text-primary hover:text-primary/80 transition-colors"
+					>
+						Xem thêm
+						<svg
+							className="transition-transform duration-300 group-hover:translate-x-1"
+							width="21"
+							height="8"
+							viewBox="0 0 21 8"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M19.952 3.64645C20.1473 3.84171 20.1473 4.15829 19.952 4.35355L16.77 7.53553C16.5747 7.7308 16.2582 7.7308 16.0629 7.53553C15.8676 7.34027 15.8676 7.02369 16.0629 6.82843L18.8913 4L16.0629 1.17157C15.8676 0.976311 15.8676 0.659728 16.0629 0.464466C16.2582 0.269204 16.5747 0.269204 16.77 0.464466L19.952 3.64645ZM0.398438 4L0.398438 3.5L19.5984 3.5V4V4.5L0.398437 4.5L0.398438 4Z"
+								fill="currentColor"
+							/>
+						</svg>
+					</button>
 				</div>
 			</div>
 			<img className="h-auto w-full" src={home?.introduce?.image?.url} alt="" />
-			<ModalStory
-		        isOpen={isModalOpen}
-		        onRequestClose={closeModal}
-		    />
+			<ModalStory isOpen={isModalOpen} onRequestClose={closeModal} />
 		</section>
 	);
 });

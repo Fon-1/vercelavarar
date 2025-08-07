@@ -26,7 +26,7 @@ export const StorySection = () => {
             Về masterise Group
           </div>
           <div className="mb-6 text-center text-3xl font-medium text-primary uppercase">HỆ SINH THÁI BẤT ĐỘNG SẢN QUỐC TẾ</div>
-          <article className="mx-auto mb-6 w-full text-justify leading-[1.42] text-primary md:w-[60%]">
+          <article className="mx-auto mb-6 w-full text-justify leading-[1.42] text-primary md:w-[60%] line-clamp-11">
             Masterise Group là tập đoàn phát triển bất động sản quốc tế, tiên
             phong kiến tạo hệ sinh thái toàn diện – từ bất động sản nhà ở đến
             các lĩnh vực chiến lược như hạ tầng, khách sạn và logistics. Khởi

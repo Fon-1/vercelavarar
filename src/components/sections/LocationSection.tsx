@@ -3,10 +3,10 @@
 
 import type { Swiper as SwiperType } from "swiper";
 import { Fancybox } from "@fancyapps/ui";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Link } from "@/libs/I18nNavigation";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import "swiper/css";
 import "swiper/css/navigation";

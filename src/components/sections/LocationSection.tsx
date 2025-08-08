@@ -98,8 +98,8 @@ export const LocationSection = ({ home }: Props) => {
                         slide?.released === null || slide?.released === false
                           ? slide?.image_comming?.url
                           : slide?.image[0]?.url?.length > 0
-                          ? slide?.image[0]?.url
-                          : slide?.image_comming?.url
+                            ? slide?.image[0]?.url
+                            : slide?.image_comming?.url
                       }
                       alt=""
                       className="h-full w-full object-cover"
@@ -153,13 +153,13 @@ export const LocationSection = ({ home }: Props) => {
         <div className="mb-3 text-2xl font-bold text-white">Tin tức</div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {listNews?.map((item: any, index: number) => (
-            <a href={item?.link} key={index} className="flex gap-6">
+            <a href={item?.documentId} key={index} className="flex gap-6">
               <div className="aspect-square w-4/10">
-                  <img
-                    className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-                    src={item?.image?.url}
-                    alt=""
-                  />
+                <img
+                  className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
+                  src={item?.image?.url}
+                  alt=""
+                />
               </div>
               <div>
                 {/* <div className="mb-1 flex items-center gap-2">

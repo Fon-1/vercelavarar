@@ -16,7 +16,7 @@ export const BlockSection = ({ home }: Props) => {
 								alt=""
 							/>
 							<div
-								className="mb-6 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase"
+								className="mb-6 text-center text-3xl md:text-4xl leading-[1.3] font-bold text-white uppercase"
 								dangerouslySetInnerHTML={{
 									__html: home?.info_banner?.title || "",
 								}}

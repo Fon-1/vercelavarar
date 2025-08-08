@@ -2,7 +2,7 @@
 "use client";
 
 import type { Swiper as SwiperType } from "swiper";
-import React, { memo, useRef } from "react";
+import React, { memo, useRef, useState } from "react";
 import { EffectFade, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -14,17 +14,86 @@ type Props = {
 	home: any;
 };
 
+// Component để render media (ảnh hoặc video)
+const MediaElement = memo(({ item }: { item: any }) => {
+	const [hasError, setHasError] = useState(false);
+	const [isLoading, setIsLoading] = useState(true);
+
+	const handleError = () => {
+		setHasError(true);
+		setIsLoading(false);
+	};
+
+	const handleLoad = () => {
+		setIsLoading(false);
+	};
+
+	if (hasError) {
+		return (
+			<div className="h-screen w-full bg-gray-800 flex items-center justify-center">
+				<p className="text-white">Không thể tải media</p>
+			</div>
+		);
+	}
+
+	return (
+		<>
+			{isLoading && (
+				<div className="absolute inset-0 bg-gray-800 flex items-center justify-center z-10">
+					<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+				</div>
+			)}
+			{item.type === 'video'
+				? (
+					<video
+						src={item.url}
+						className="h-screen w-full object-cover"
+						autoPlay
+						muted
+						loop
+						playsInline
+						preload="metadata"
+						onError={handleError}
+						onLoadedData={handleLoad}
+					/>
+				)
+				: (
+					<img
+						src={item.url}
+						alt={item.alt}
+						className="h-screen w-full object-cover"
+						onError={handleError}
+						onLoad={handleLoad}
+					/>
+				)}
+		</>
+	);
+});
+
+MediaElement.displayName = 'MediaElement';
+
 export const BannerSection = memo(({ home }: Props) => {
 	const swiperRef = useRef<SwiperType | null>(null);
 
-	// Sample images - replace with your actual image data
-	const bannerImages = home?.slider_banner?.map((item: any) => ({
+	// Helper function to detect media type
+	const getMediaType = (url: string): 'image' | 'video' => {
+		if (!url) {
+			return 'image';
+		}
+		const videoExtensions = ['.mp4', '.webm', '.ogg', '.avi', '.mov', '.wmv', '.flv', '.mkv'];
+		const urlLower = url.toLowerCase();
+		return videoExtensions.some(ext => urlLower.includes(ext)) ? 'video' : 'image';
+	};
+
+	// Sample media - can be images or videos
+	const bannerItems = home?.slider_banner?.map((item: any) => ({
 		id: item?.id,
 		logo: item?.logo?.url,
 		url: item?.image?.url,
 		alt: item?.title,
+		type: getMediaType(item?.image?.url),
 	}));
-	console.log("bannerImages", bannerImages);
+	console.log("bannerItems", bannerItems);
 
 	return (
 		<section className="banner-section relative  w-full overflow-hidden bg-black">
@@ -47,14 +116,10 @@ export const BannerSection = memo(({ home }: Props) => {
 					}}
 					className="swiper-wrapper"
 				>
-					{bannerImages.map((image: any) => (
-						<SwiperSlide key={image.id} className="swiper-slide">
-							<div className=" banner-slide  w-full">
-								<img
-									src={image.url}
-									alt={image.alt}
-									className="h-screen w-full object-cover"
-								/>
+					{bannerItems.map((item: any) => (
+						<SwiperSlide key={item.id} className="swiper-slide">
+							<div className="banner-slide w-full relative">
+								<MediaElement item={item} />
 							</div>
 						</SwiperSlide>
 					))}
@@ -120,15 +185,15 @@ export const BannerSection = memo(({ home }: Props) => {
 			{/* Custom Pagination */}
 			<div className="banner-pagination absolute !bottom-4 !left-8 z-3 !w-max md:!bottom-8 md:!left-21"></div>
 
-			{bannerImages.length && (
+			{bannerItems.length && (
 				<div className="absolute top-1/2  left-1/2 z-10 flex w-8/10 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-8 text-center md:w-full">
 					<img
-						src={bannerImages[0]?.logo}
+						src={bannerItems[0]?.logo}
 						alt=""
 						className="h-auto w-20 md:w-30"
 					/>
 					<p className=" text-3xl leading-[1.2] font-medium text-white  uppercase md:text-5xl">
-						{bannerImages[0]?.alt}
+						{bannerItems[0]?.alt}
 					</p>
 				</div>
 			)}

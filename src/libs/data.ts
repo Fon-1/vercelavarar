@@ -23,7 +23,7 @@ export async function getListLanguages() {
 
 export async function getHomePage(locale: string) {
   const { data } = await BaseXHR.$get(
-    "/api/home?populate[slider_banner][populate]=*&populate[introduce][populate]=image&populate[vision_and_mission]=1&populate[core_values][populate][list_item][populate]=image&populate[development_journey][populate][list_item]=*&populate[field_of_activity][populate][list_item][populate]=image&populate[operations_team][populate][list_item][populate]=image&populate[masterise_info][populate]=image&populate[partner][populate][list_logo_partner][populate]=logo",
+    "/api/home?populate[slider_banner][populate]=*&populate[introduce][populate]=image&populate[vision_and_mission]=1&populate[core_values][populate][list_item][populate]=image&populate[development_journey][populate][list_item][sort]=title:desc&populate[field_of_activity][populate][list_item][populate]=image&populate[operations_team][populate][list_item][populate]=image&populate[masterise_info][populate]=image&populate[partner][populate][list_logo_partner][populate]=logo",
     { locale }
   );
   return data.data;
@@ -34,5 +34,12 @@ export async function getHomePage2(locale2: string) {
     "/api/home-detail?populate[community_activities][populate]=images&populate[gift][populate][list_item][populate]=*&populate[podcards][populate][podcarts][populate]=*&populate[news][populate][posts][populate][image]=true&populate[info_banner][populate]=*&locale=vi",
     { locale2 }
   );
+  return data.data;
+}
+
+export async function getNewsDetail(locale: string, id: string) {
+  const { data } = await BaseXHR.$get(`/api/posts/${id}?populate=*`, {
+    locale,
+  });
   return data.data;
 }

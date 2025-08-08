@@ -54,7 +54,7 @@ export const FooterSection = memo(({ footer }: Props) => {
 									target="_blank"
 								>
 									<i
-										className={`h-3 w-3 object-contain md:h-4 md:w-4 ${item.icon}`}
+										className={`h-3 w-3 text-white object-contain md:h-4 md:w-4 ${item.icon}`}
 									/>
 								</a>
 							))}

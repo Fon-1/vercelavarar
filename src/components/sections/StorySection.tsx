@@ -45,7 +45,7 @@ export const StorySection = memo(({ home }: Props) => {
 										(res: string, child: any) => res + child.text,
 										""
 									);
-									return result + data;
+									return result + data + "<br/> <br/>";
 								},
 								""
 							),
@@ -85,7 +85,7 @@ export const StorySection = memo(({ home }: Props) => {
 							(res: string, child: any) => res + child.text,
 							""
 						);
-						return result + data;
+						return result + data + "<br/>";
 					},
 					""
 				)}

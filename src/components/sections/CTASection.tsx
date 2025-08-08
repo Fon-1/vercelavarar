@@ -1,84 +1,104 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
+/* eslint-disable style/multiline-ternary */
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { memo, useEffect, useState } from "react";
 
 type Props = {
-	header?: any;
+  header?: any;
 };
 
 export const CTASection = memo(({ header }: Props) => {
-	const [currentText, setCurrentText] = useState(0);
-	const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
+  const path = usePathname();
+  const [currentText, setCurrentText] = useState(0);
+  const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
 
-	const texts = [header?.cta?.title, header?.cta?.title_2];
+  const texts = [header?.cta?.title, header?.cta?.title_2];
 
-	useEffect(() => {
-		const interval = setInterval(() => {
-			setCurrentText((prev) => (prev + 1) % texts.length);
-		}, 2000); // Chuyển đổi mỗi 2 giây
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentText((prev) => (prev + 1) % texts.length);
+    }, 2000); // Chuyển đổi mỗi 2 giây
 
-		return () => clearInterval(interval);
-	}, [texts.length]);
+    return () => clearInterval(interval);
+  }, [texts.length]);
 
-	useEffect(() => {
-		const handleScroll = () => {
-			// Giả sử banner có chiều cao khoảng 100vh (viewport height)
-			// Bạn có thể điều chỉnh giá trị này tùy theo chiều cao thực tế của banner
-			const bannerHeight = window.innerHeight;
-			const scrollPosition = window.scrollY;
+  useEffect(() => {
+    const handleScroll = () => {
+      // Giả sử banner có chiều cao khoảng 100vh (viewport height)
+      // Bạn có thể điều chỉnh giá trị này tùy theo chiều cao thực tế của banner
+      const bannerHeight = window.innerHeight;
+      const scrollPosition = window.scrollY;
 
-			setIsScrolledPastBanner(scrollPosition > bannerHeight);
-		};
+      setIsScrolledPastBanner(scrollPosition > bannerHeight);
+    };
 
-		window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
-		// Kiểm tra vị trí scroll ban đầu
-		handleScroll();
+    // Kiểm tra vị trí scroll ban đầu
+    handleScroll();
 
-		return () => {
-			window.removeEventListener("scroll", handleScroll);
-		};
-	}, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
-	return (
-		<div className="group fixed right-5   bottom-10 z-50">
-			{/* 1 */}
-			<Link
-				href="/cungvietnamvuonminh"
-				className={`relative z-2 transition-opacity duration-300 group-hover:opacity-100 max-md:opacity-0 ${isScrolledPastBanner ? "opacity-0" : "opacity-100"}`}
-			>
-				<img
-					className="h-[80px] w-auto object-cover"
-					src="/assets/images/img-cta.png"
-					alt=""
-				/>
-				<div className="absolute right-0 bottom-[8px] w-6/10  font-bold text-white uppercase transition-opacity duration-300">
-					{texts[currentText]}
-				</div>
-			</Link>
-			{/* 2 */}
-			<Link
-				href="/cungvietnamvuonminh"
-				className="absolute right-0 bottom-0 block w-max"
-			>
-				<img
-					className="ml-auto h-[56px] w-auto object-cover"
-					src="/assets/images/img-cta-2.png"
-					alt=""
-				/>
-				<div className="absolute top-0 right-0 left-0 flex h-full w-full items-center justify-center gap-2 px-3 py-2   font-bold text-white uppercase transition-opacity duration-300">
-					<img
-						src="/assets/images/img-star.png"
-						alt=""
-						className="h-10 w-10 object-contain"
-					/>
-					<div
-						dangerouslySetInnerHTML={{ __html: header?.cta?.short_title || "" }}
-					/>
-				</div>
-			</Link>
-		</div>
-	);
+  return (
+    <>
+      {path.includes("/cungvietnamvuonminh") ? (
+        <a href="/" className="fixed right-5 cursor-pointer bottom-14 z-50">
+          <div className="h-18 w-18 rounded-full bg-primary flex items-center justify-center">
+            <img
+              className="h-10 w-10 object-contain"
+              src="/assets/images/img-cta.png"
+              alt=""
+            />
+          </div>
+        </a>
+      ) : (
+        <div className="group fixed right-5   bottom-10 z-50">
+          {/* 1 */}
+          <Link
+            href="/cungvietnamvuonminh"
+            className={`relative z-2 transition-opacity duration-300 group-hover:opacity-100 max-md:opacity-0 ${isScrolledPastBanner ? "opacity-0" : "opacity-100"}`}
+          >
+            <img
+              className="h-[80px] w-auto object-cover"
+              src="/assets/images/img-cta.png"
+              alt=""
+            />
+            <div className="absolute right-0 bottom-[8px] w-6/10  font-bold text-white uppercase transition-opacity duration-300">
+              {texts[currentText]}
+            </div>
+          </Link>
+          {/* 2 */}
+          <Link
+            href="/cungvietnamvuonminh"
+            className="absolute right-0 bottom-0 block w-max"
+          >
+            <img
+              className="ml-auto h-[56px] w-auto object-cover"
+              src="/assets/images/img-cta-2.png"
+              alt=""
+            />
+            <div className="absolute top-0 right-0 left-0 flex h-full w-full items-center justify-center gap-2 px-3 py-2   font-bold text-white uppercase transition-opacity duration-300">
+              <img
+                src="/assets/images/img-star.png"
+                alt=""
+                className="h-10 w-10 object-contain"
+              />
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: header?.cta?.short_title || "",
+                }}
+              />
+            </div>
+          </Link>
+        </div>
+      )}
+    </>
+  );
 });

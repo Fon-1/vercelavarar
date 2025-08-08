@@ -3,7 +3,7 @@
 "use client";
 
 import type { Swiper as SwiperType } from "swiper";
-import React, { memo, useRef, useState } from "react";
+import React, { memo, useRef } from "react";
 import { EffectFade, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -17,56 +17,56 @@ type Props = {
 
 // Component để render media (ảnh hoặc video)
 const MediaElement = memo(({ item }: { item: any }) => {
-  const [hasError, setHasError] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+	// const [hasError, setHasError] = useState(false);
+	// const [isLoading, setIsLoading] = useState(true);
 
-  const handleError = () => {
-    setHasError(true);
-    setIsLoading(false);
-  };
+	// const handleError = () => {
+	// 	setHasError(true);
+	// 	setIsLoading(false);
+	// };
 
-  const handleLoad = () => {
-    setIsLoading(false);
-  };
+	// const handleLoad = () => {
+	// 	setIsLoading(false);
+	// };
 
-  if (hasError) {
-    return (
-      <div className="h-screen w-full bg-gray-800 flex items-center justify-center">
-        <p className="text-white">Không thể tải media</p>
-      </div>
-    );
-  }
+	// if (hasError) {
+	// 	return (
+	// 		<div className="h-screen w-full bg-gray-800 flex items-center justify-center">
+	// 			<p className="text-white">Không thể tải media</p>
+	// 		</div>
+	// 	);
+	// }
 
-  return (
-    <>
-      {isLoading && (
-        <div className="absolute inset-0 bg-gray-800 flex items-center justify-center z-10">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
-        </div>
-      )}
-      {item.type === "video" ? (
-        <video
-          src={item.url}
-          className="h-screen w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onError={handleError}
-          onLoadedData={handleLoad}
-        />
-      ) : (
-        <img
-          src={item.url}
-          alt={item.alt}
-          className="h-screen w-full object-cover"
-          onError={handleError}
-          onLoad={handleLoad}
-        />
-      )}
-    </>
-  );
+	return (
+		<>
+			{/* {isLoading && (
+				<div className="absolute inset-0 bg-gray-800 flex items-center justify-center z-10">
+					<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+				</div>
+			)} */}
+			{item.type === "video" ? (
+				<video
+					src={item.url}
+					className="h-screen w-full object-cover"
+					autoPlay
+					muted
+					loop
+					playsInline
+					preload="metadata"
+					// onError={handleError}
+					// onLoadedData={handleLoad}
+				/>
+			) : (
+				<img
+					src={item.url}
+					alt={item.alt}
+					className="h-screen w-full object-cover"
+					// onError={handleError}
+					// onLoad={handleLoad}
+				/>
+			)}
+		</>
+	);
 });
 
 MediaElement.displayName = "MediaElement";

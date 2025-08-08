@@ -24,6 +24,7 @@ export const BannerSection = memo(({ home }: Props) => {
 		url: item?.image?.url,
 		alt: item?.title,
 	}));
+	console.log("bannerImages", bannerImages);
 
 	return (
 		<section className="banner-section relative  w-full overflow-hidden bg-black">

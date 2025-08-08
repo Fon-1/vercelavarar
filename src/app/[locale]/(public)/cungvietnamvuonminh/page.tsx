@@ -29,7 +29,7 @@ export default async function About(props: IAboutProps) {
   //   namespace: 'About',
   // });
   const home = await getHomePage2(locale);
-  // console.log("data :", home);
+  console.log("data :", home);
 
   return (
     <>

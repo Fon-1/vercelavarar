@@ -78,7 +78,7 @@ export const GiftSection = ({ home }: Props) => {
 									</div>
 									<div className="txt_gift">
 										<div className="name mb-3 text-sm md:text-base text-white uppercase">
-											{home?.gift?.title_cate}
+											{gift?.title_cate}
 										</div>
 										<div className="text-sm md:text-2xl leading-[1.3] font-medium text-white uppercase">
 											{gift.title}

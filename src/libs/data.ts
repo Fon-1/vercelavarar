@@ -31,7 +31,7 @@ export async function getHomePage(locale: string) {
 
 export async function getHomePage2(locale2: string) {
   const { data } = await BaseXHR.$get(
-    "/api/home-detail?populate[community_activities][populate]=images&populate[gift][populate][list_item][populate]=*&populate[podcards][populate][list_item][populate][podcart_category][populate][podcarts][populate]=image&populate[podcards][populate][list_item][populate]=image&populate[info_banner][populate]=*&locale=vi",
+    "/api/home-detail?populate[community_activities][populate]=images&populate[gift][populate][list_item][populate]=*&populate[podcards][populate][podcarts][populate]=*&populate[news][populate][posts][populate][image]=true&populate[info_banner][populate]=*&locale=vi",
     { locale2 }
   );
   return data.data;

@@ -50,10 +50,10 @@ export const CTASection = memo(({ header }: Props) => {
     <>
       {path.includes("/cungvietnamvuonminh") ? (
         <a href="/" className="fixed right-5 cursor-pointer bottom-14 z-50">
-          <div className="h-18 w-18 rounded-full bg-primary flex items-center justify-center">
+          <div className="h-18 w-18 rounded-full bg-white flex items-center justify-center">
             <img
               className="h-10 w-10 object-contain"
-              src="/assets/images/img-cta.png"
+              src="/assets/images/logo-sm.svg"
               alt=""
             />
           </div>

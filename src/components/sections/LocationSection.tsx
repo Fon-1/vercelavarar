@@ -29,24 +29,11 @@ export const LocationSection = ({ home }: Props) => {
 
   // Location slides data
 
-  const locationSlides = home?.podcards?.list_item?.map((item: any) => ({
-    id: item?.id,
-    image: item?.image?.url,
-    title: item?.title,
-    episode: item?.episode,
-    podcart_category: item?.podcart_category?.name,
-    podcast_category_array: item?.podcart_category?.podcarts?.map(
-      (podcart: any) => ({
-        image: podcart?.image[0]?.url,
-        title: podcart?.name,
-        episode: podcart?.episode,
-        release_date: podcart?.release_date,
-        released: podcart?.released,
-        podcast_name: podcart?.podcast_name,
-        duration: podcart?.duration,
-      })
-    ),
-  }));
+  const locationSlides = home?.podcards?.podcarts;
+  console.log("locationSlides", locationSlides);
+
+  const listNews = home?.news?.posts;
+  console.log("listNews", listNews);
 
   // Podcast data
 
@@ -102,25 +89,29 @@ export const LocationSection = ({ home }: Props) => {
               swiperRef.current = swiper;
             }}
           >
-            {locationSlides.map((slide: any) => (
+            {locationSlides?.map((slide: any) => (
               <SwiperSlide key={slide.id}>
-				<a href={slide.image} data-fancybox="gallery" data-caption={slide.title}>
-					<div className="img_location relative aspect-[292/246]">
-					<img
-						src={slide.image}
-						alt={`${slide.title} - ${slide.episode}`}
-						className="h-full w-full object-cover"
-					/>
-					</div>
-					<div className="txt_location w-full px-5 py-6">
-					<div className="name mb-3 text-xs text-white uppercase">
-						{slide.podcart_category}
-					</div>
-					<div className="text-base leading-[1.3] font-medium text-white uppercase">
-						{slide.title}
-					</div>
-					</div>
-				</a>
+                <a href={slide?.link} data-fancybox="gallery">
+                  <div className="img_location relative aspect-[292/246]">
+                    <img
+                      src={
+                        slide?.released === null || slide?.released === false
+                          ? slide?.image_comming?.url
+                          : slide?.image[0]?.url
+                      }
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="txt_location w-full px-5 py-6">
+                    <div className="name mb-3 text-xs text-white uppercase">
+                      {slide?.title_cate}
+                    </div>
+                    <div className="text-base leading-[1.3] font-medium text-white uppercase">
+                      {slide?.name}
+                    </div>
+                  </div>
+                </a>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -159,26 +150,26 @@ export const LocationSection = ({ home }: Props) => {
         {/* Podcast Sections - Rendered from Array */}
         <div className="mb-3 text-2xl font-bold text-white">Tin tức</div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="flex gap-6">
-            <div className="aspect-square w-4/10">
+          {listNews?.map((item: any, index: number) => (
+            <a href={item?.link} key={index} className="flex gap-6">
+              <div className="aspect-square w-4/10">
+                  <img
+                    className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
+                    src={item?.image?.url}
+                    alt=""
+                  />
+              </div>
               <div>
-                <img
-                  className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-                  src="/assets/images/img-example.jpg"
-                  alt=""
-                />
+                {/* <div className="mb-1 flex items-center gap-2">
+                  <div className="text-xs uppercase text-white/60">hhh</div>
+                  <div className="h-1 w-1 bg-[rgba(217,217,217,0.6)]"></div>
+                  <div className="text-xs uppercase text-white/60">hhh</div>
+                </div> */}
+                <div className="mb-4 text-white">{item?.name}</div>
+                <div className="text-xs text-white/60">{item?.date}</div>
               </div>
-            </div>
-            <div>
-              <div className="mb-1 flex items-center gap-2">
-                <div className="text-xs uppercase text-white/60">hhh</div>
-                <div className="h-1 w-1 bg-[rgba(217,217,217,0.6)]"></div>
-                <div className="text-xs uppercase text-white/60">hhh</div>
-              </div>
-              <div className="mb-4 text-white">jjj</div>
-              <div className="text-xs text-white/60">hhh</div>
-            </div>
-          </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>

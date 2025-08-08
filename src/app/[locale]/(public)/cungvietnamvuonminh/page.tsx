@@ -45,5 +45,3 @@ export default async function About(props: IAboutProps) {
 		</>
 	);
 }
-
-export const revalidate = 60;

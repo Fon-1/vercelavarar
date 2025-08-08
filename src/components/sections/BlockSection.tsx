@@ -8,7 +8,7 @@ export const BlockSection = ({ home }: Props) => {
 		<section className="blocks-section">
 			<div className="relative  w-full">
 				<div className="md:absolute pt-10 md:pt-0 top-27 right-15 w-full md:w-5/10  ">
-					<div className="container_frame h-full">
+					<div className="h-full">
 						<div className="flex h-full flex-col items-center justify-center">
 							<img
 								className="mb-6 h-auto md:w-28 w-18"

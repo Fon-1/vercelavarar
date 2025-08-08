@@ -97,7 +97,9 @@ export const LocationSection = ({ home }: Props) => {
                       src={
                         slide?.released === null || slide?.released === false
                           ? slide?.image_comming?.url
-                          : slide?.image[0]?.url
+                          : slide?.image[0]?.url?.length > 0
+                          ? slide?.image[0]?.url
+                          : slide?.image_comming?.url
                       }
                       alt=""
                       className="h-full w-full object-cover"

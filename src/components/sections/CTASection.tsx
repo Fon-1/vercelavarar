@@ -40,7 +40,6 @@ export const CTASection = memo(({ header }: Props) => {
 
     // Kiểm tra vị trí scroll ban đầu
     handleScroll();
-
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
@@ -48,17 +47,7 @@ export const CTASection = memo(({ header }: Props) => {
 
   return (
     <>
-      {path.includes("/cungvietnamvuonminh") ? (
-        <a href="/" className="fixed right-5 cursor-pointer bottom-14 z-50">
-          <div className="h-18 w-18 rounded-full bg-white flex items-center justify-center">
-            <img
-              className="h-10 w-10 object-contain"
-              src="/assets/images/logo-sm.svg"
-              alt=""
-            />
-          </div>
-        </a>
-      ) : (
+      {path === "/" || path === "/en" ? (
         <div className="group fixed right-5   bottom-10 z-50">
           {/* 1 */}
           <Link
@@ -98,6 +87,16 @@ export const CTASection = memo(({ header }: Props) => {
             </div>
           </Link>
         </div>
+      ) : (
+        <a href="/" className="fixed right-5 cursor-pointer bottom-14 z-50">
+          <div className="h-18 w-18 rounded-full bg-white flex items-center justify-center">
+            <img
+              className="h-10 w-10 object-contain"
+              src="/assets/images/logo-sm.svg"
+              alt=""
+            />
+          </div>
+        </a>
       )}
     </>
   );

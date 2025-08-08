@@ -1,3 +1,4 @@
+/* eslint-disable react/no-missing-key */
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 
@@ -47,7 +48,12 @@ export default async function Index(
             </div>
           </div>
           <div className="text-2xl font-bold">{news?.name}</div>
-          <article className="mt-8">{news?.content}</article>
+          {news?.content.map((item: any) => (
+            <article
+              className="mt-8"
+              dangerouslySetInnerHTML={{ __html: item?.children[0]?.text }}
+            />
+          ))}
         </div>
       </div>
     </>

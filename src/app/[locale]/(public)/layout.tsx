@@ -29,9 +29,9 @@ export default async function Layout(props: {
 
 	return (
 		<ClientWrapper>
-			<HeaderSection header={header} />
+			<HeaderSection header={header} locale={_locale} />
 			{props.children}
-			<CTASection header={header} />
+			<CTASection header={header} locale={_locale} />
 			<FooterSection footer={footer} />
 		</ClientWrapper>
 	);

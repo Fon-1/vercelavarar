@@ -1,3 +1,4 @@
+/* eslint-disable style/multiline-ternary */
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
@@ -7,11 +8,12 @@ import React, { memo, useEffect, useState } from "react";
 import { LocaleSwitcher } from "../LocaleSwitcher";
 
 type Props = {
-  header: any;
+	header: any;
+	locale: string;
 };
 
-export const HeaderSection = memo(({ header }: Props) => {
-  const path = usePathname();
+export const HeaderSection = memo(({ header, locale }: Props) => {
+	const path = usePathname();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
@@ -118,6 +120,7 @@ export const HeaderSection = memo(({ header }: Props) => {
                 </button>
               ) : (
                 <Link
+                  locale={locale}
                   href={staticData.vr360_link}
                   className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
                 >

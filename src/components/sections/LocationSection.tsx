@@ -3,6 +3,7 @@
 
 import type { Swiper as SwiperType } from "swiper";
 import { Fancybox } from "@fancyapps/ui";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -12,9 +13,10 @@ import "swiper/css/navigation";
 
 type Props = {
   home: any;
+  locale: string;
 };
 
-export const LocationSection = ({ home }: Props) => {
+export const LocationSection = ({ home, locale }: Props) => {
   const swiperRef = useRef<SwiperType | null>(null);
 
   useEffect(() => {
@@ -153,7 +155,7 @@ export const LocationSection = ({ home }: Props) => {
         <div className="mb-3 text-2xl font-bold text-white">Tin tức</div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {listNews?.map((item: any, index: number) => (
-            <a href={item?.documentId} key={index} className="flex gap-6">
+            <Link href={item?.documentId} locale={locale} key={index} className="flex gap-6">
               <div className="aspect-square w-4/10">
                 <img
                   className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
@@ -170,7 +172,7 @@ export const LocationSection = ({ home }: Props) => {
                 <div className="mb-4 text-white">{item?.name}</div>
                 <div className="text-xs text-white/60">{item?.date}</div>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

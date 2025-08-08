@@ -2,8 +2,6 @@ import dynamic from "next/dynamic";
 import { ClientWrapper } from "@/components/ClientWrapper";
 import { getFooter, getHeader } from "@/libs/data";
 
-export const revalidate = true;
-
 const HeaderSection = dynamic(() =>
 	import("@/components/sections/HeaderSection").then(
 		(module) => module.HeaderSection

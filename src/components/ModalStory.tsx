@@ -45,7 +45,7 @@ export const ModalStory: React.FC<ModalStoryProps> = ({
           bottom: "auto",
           border: "none",
           borderRadius: "10px",
-          maxWidth: "600px",
+          maxWidth: "800px",
           maxHeight: "80vh",
           overflow: "hidden",
           boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",

@@ -5,34 +5,34 @@ import { getFooter, getHeader } from "@/libs/data";
 export const revalidate = 0;
 
 const HeaderSection = dynamic(() =>
-	import("@/components/sections/HeaderSection").then(
-		(module) => module.HeaderSection
-	)
+  import("@/components/sections/HeaderSection").then(
+    (module) => module.HeaderSection
+  )
 );
-const CTASection = dynamic(() =>
-	import("@/components/sections/CTASection").then((module) => module.CTASection)
-);
+// const CTASection = dynamic(() =>
+// 	import("@/components/sections/CTASection").then((module) => module.CTASection)
+// );
 const FooterSection = dynamic(() =>
-	import("@/components/sections/FooterSection").then(
-		(module) => module.FooterSection
-	)
+  import("@/components/sections/FooterSection").then(
+    (module) => module.FooterSection
+  )
 );
 
 export default async function Layout(props: {
-	children: React.ReactNode;
-	params: Promise<{ locale: string }>;
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-	const { locale: _locale } = await props.params;
+  const { locale: _locale } = await props.params;
 
-	const header = await getHeader(_locale);
-	const footer = await getFooter(_locale);
+  const header = await getHeader(_locale);
+  const footer = await getFooter(_locale);
 
-	return (
-		<ClientWrapper>
-			<HeaderSection header={header} locale={_locale} />
-			{props.children}
-			<CTASection header={header} locale={_locale} />
-			<FooterSection footer={footer} />
-		</ClientWrapper>
-	);
+  return (
+    <ClientWrapper>
+      <HeaderSection header={header} locale={_locale} />
+      {props.children}
+      {/* <CTASection header={header} locale={_locale} /> */}
+      <FooterSection footer={footer} />
+    </ClientWrapper>
+  );
 }

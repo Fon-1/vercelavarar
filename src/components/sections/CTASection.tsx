@@ -49,11 +49,11 @@ export const CTASection = memo(({ header, locale }: Props) => {
   return (
     <>
       {path === "/" || path === "/en" ? (
-        <div className="group fixed right-5   bottom-10 z-50">
+        <div className="group fixed right-0   bottom-10 z-50">
           {/* 1 */}
           <Link
             locale={locale}
-            href="/cungvietnamvuonminh"
+            href="/cungvietnamkientaotuonglaibenvung"
             className={`relative z-2 transition-opacity duration-300 group-hover:opacity-100 max-md:opacity-0 ${isScrolledPastBanner ? "opacity-0" : "opacity-100"}`}
           >
             <img
@@ -68,7 +68,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
           {/* 2 */}
           <Link
             locale={locale}
-            href="/cungvietnamvuonminh"
+            href="/cungvietnamkientaotuonglaibenvung"
             className="absolute right-0 bottom-0 block w-max"
           >
             <img
@@ -76,14 +76,14 @@ export const CTASection = memo(({ header, locale }: Props) => {
               src="/assets/images/img-cta-2.png"
               alt=""
             />
-            <div className="absolute top-0 right-0 left-0 flex h-full w-full items-center justify-center gap-2 px-3 py-2   font-bold text-white uppercase transition-opacity duration-300">
+            <div className="absolute top-0 right-0 left-0 flex h-full w-full items-center justify-center gap-2 px-2 py-2   font-bold text-white uppercase transition-opacity duration-300">
               <img
                 src="/assets/images/img-star.png"
                 alt=""
-                className="h-10 w-10 object-contain"
+                className="h-7 w-7 object-contain"
               />
               <div
-                className="text-[10px]"
+                className="text-[9px]"
                 dangerouslySetInnerHTML={{
                   __html: header?.cta?.short_title || "",
                 }}

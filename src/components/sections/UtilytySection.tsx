@@ -8,161 +8,164 @@ import "swiper/css";
 import "swiper/css/navigation";
 
 type Props = {
-	home?: any;
+  home?: any;
 };
 
 export const UtilytySection = memo(({ home }: Props) => {
-	const [visibleSlides, setVisibleSlides] = useState<Record<string, boolean>>(
-		{}
-	);
+  const [visibleSlides, setVisibleSlides] = useState<Record<string, boolean>>(
+    {}
+  );
 
-	const handleToggleVisibility = (slideId: string) => {
-		setVisibleSlides((prev) => ({
-			...prev,
-			[slideId]: !prev[slideId],
-		}));
-	};
+  const handleToggleVisibility = (slideId: string) => {
+    setVisibleSlides((prev) => ({
+      ...prev,
+      [slideId]: !prev[slideId],
+    }));
+  };
 
-	const handleSlideClick = (slideId: string) => {
-		// Chỉ ẩn các phần tử nếu chúng đang hiển thị
-		if (visibleSlides[slideId]) {
-			setVisibleSlides((prev) => ({
-				...prev,
-				[slideId]: false,
-			}));
-		}
-	};
+  const handleSlideClick = (slideId: string) => {
+    // Chỉ ẩn các phần tử nếu chúng đang hiển thị
+    if (visibleSlides[slideId]) {
+      setVisibleSlides((prev) => ({
+        ...prev,
+        [slideId]: false,
+      }));
+    }
+  };
 
-	return (
-		<section id="util" className="utility-section bg-accent pt-16 md:pt-24 user-select-none">
-			{/* Utility section content will go here */}
+  return (
+    <section
+      id="util"
+      className="utility-section bg-accent pt-16 md:pt-24 user-select-none"
+    >
+      {/* Utility section content will go here */}
 
-			<div className="container_frame !mb-14 relative">
-				<img
-					src="/assets/images/pattern-story.png"
-					alt=""
-					className="pointer-events-none absolute top-0 left-1/2 z-20 h-auto w-[45%] -translate-x-1/2 object-contain"
-				/>
-				<div className="flex flex-col justify-between md:flex-row md:items-end">
-					<div
-						className="mb-6 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:mb-0 md:text-left md:text-5xl"
-						dangerouslySetInnerHTML={{
-							__html: home?.field_of_activity?.title || "",
-						}}
-					/>
+      <div className="container_frame !mb-14 relative">
+        <img
+          src="/assets/images/pattern-story.png"
+          alt=""
+          className="pointer-events-none absolute top-0 left-1/2 z-20 h-auto w-[45%] -translate-x-1/2 object-contain"
+        />
+        <div className="flex flex-col justify-between md:flex-row md:items-end">
+          <div
+            className="mb-6 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:mb-0 md:text-left md:text-5xl"
+            dangerouslySetInnerHTML={{
+              __html: home?.field_of_activity?.title || "",
+            }}
+          />
 
-					<div className="w-full text-justify leading-[1.42] text-primary md:w-[32%] md:text-left">
-						{home?.field_of_activity?.description}
-					</div>
-				</div>
-			</div>
+          <div className="w-full text-justify leading-[1.42] text-primary md:w-[32%] md:text-left">
+            {home?.field_of_activity?.description}
+          </div>
+        </div>
+      </div>
 
-			<div className="">
-				<Swiper
-					className="utility-swiper"
-					slidesPerView={1.2}
-					spaceBetween={16}
-					loop={true}
-					modules={[Navigation]}
-					navigation={{
-						nextEl: ".utility-next-btn",
-						prevEl: ".utility-prev-btn",
-					}}
-					breakpoints={{
-						768: {
-							slidesPerView: 3,
-						},
-					}}
-				>
-					{home?.field_of_activity?.list_item?.map((slide: any) => (
-						<SwiperSlide key={slide.id}>
-							<div
-								className="group relative aspect-[469/560] cursor-pointer"
-								onClick={() => handleSlideClick(slide.id)}
-								onKeyDown={(e) => {
-									if (e.key === "Enter" || e.key === " ") {
-										handleSlideClick(slide.id);
-									}
-								}}
-								role="button"
-								tabIndex={0}
-							>
-								<img
-									src={slide.image?.url}
-									alt={slide.title}
-									className="h-full w-full object-cover"
-								/>
-								{/* Overlay gradient */}
-								<div className="pointer-events-none absolute bottom-0 left-0 z-1 h-[43%] w-full bg-[linear-gradient(0deg,_rgba(0,0,0,0.7)_0%,_rgba(0,0,0,0)_100%)]"></div>
-								{/* Content overlay - hiển thị khi click */}
-								<div className="absolute top-4 left-0 z-1 w-full p-8">
-									{/* Description */}
-									<div
-										className={`mb-8 leading-[1.5] text-white/80 transition-opacity duration-500 ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
-									>
-										{slide.hidden_content}
-									</div>
-									<div
-										className={`flex h-11 w-max items-center gap-2.5 border border-[rgba(238,246,231,0.2)] px-5 text-sm text-white uppercase backdrop-blur-[24px] ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
-									>
-										{slide.title_btn_show_more}
-										<svg
-											width="20"
-											height="8"
-											viewBox="0 0 20 8"
-											fill="none"
-											xmlns="http://www.w3.org/2000/svg"
-										>
-											<path
-												d="M19.5536 4.35355C19.7488 4.15829 19.7488 3.84171 19.5536 3.64645L16.3716 0.464466C16.1763 0.269204 15.8597 0.269204 15.6645 0.464466C15.4692 0.659728 15.4692 0.976311 15.6645 1.17157L18.4929 4L15.6645 6.82843C15.4692 7.02369 15.4692 7.34027 15.6645 7.53553C15.8597 7.7308 16.1763 7.7308 16.3716 7.53553L19.5536 4.35355ZM0 4L0 4.5L19.2 4.5L19.2 4L19.2 3.5L0 3.5L0 4Z"
-												fill="white"
-											/>
-										</svg>
-									</div>
-								</div>
+      <div className="">
+        <Swiper
+          className="utility-swiper"
+          slidesPerView={1.2}
+          spaceBetween={16}
+          loop={true}
+          modules={[Navigation]}
+          navigation={{
+            nextEl: ".utility-next-btn",
+            prevEl: ".utility-prev-btn",
+          }}
+          breakpoints={{
+            768: {
+              slidesPerView: 3,
+            },
+          }}
+        >
+          {home?.field_of_activity?.list_item?.map((slide: any) => (
+            <SwiperSlide key={slide.id}>
+              <div
+                className="group relative aspect-[469/560] cursor-pointer overflow-hidden"
+                onClick={() => handleSlideClick(slide.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    handleSlideClick(slide.id);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+              >
+                <img
+                  src={slide.image?.url}
+                  alt={slide.title}
+                  className="h-full w-full object-cover transition-transform duration-2000 ease-in-out group-hover:scale-140"
+                />
+                {/* Overlay gradient */}
+                <div className="pointer-events-none absolute bottom-0 left-0 z-1 h-[43%] w-full bg-[linear-gradient(0deg,_rgba(0,0,0,0.7)_0%,_rgba(0,0,0,0)_100%)]"></div>
+                {/* Content overlay - hiển thị khi click */}
+                <div className="absolute top-4 left-0 z-1 w-full p-8">
+                  {/* Description */}
+                  <div
+                    className={`mb-8 leading-[1.5] text-white/80 transition-opacity duration-500 ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
+                  >
+                    {slide.hidden_content}
+                  </div>
+                  <div
+                    className={`flex h-11 w-max items-center gap-2.5 border border-[rgba(238,246,231,0.2)] px-5 text-sm text-white uppercase backdrop-blur-[24px] ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
+                  >
+                    {slide.title_btn_show_more}
+                    <svg
+                      width="20"
+                      height="8"
+                      viewBox="0 0 20 8"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M19.5536 4.35355C19.7488 4.15829 19.7488 3.84171 19.5536 3.64645L16.3716 0.464466C16.1763 0.269204 15.8597 0.269204 15.6645 0.464466C15.4692 0.659728 15.4692 0.976311 15.6645 1.17157L18.4929 4L15.6645 6.82843C15.4692 7.02369 15.4692 7.34027 15.6645 7.53553C15.8597 7.7308 16.1763 7.7308 16.3716 7.53553L19.5536 4.35355ZM0 4L0 4.5L19.2 4.5L19.2 4L19.2 3.5L0 3.5L0 4Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </div>
+                </div>
 
-								{/* Title - luôn hiển thị */}
-								<div className="absolute bottom-0 left-0 z-1 w-full px-4 pb-4 text-center text-lg font-bold text-white uppercase md:px-8 md:pb-8 md:text-2xl">
-									{slide.title}
-								</div>
+                {/* Title - luôn hiển thị */}
+                <div className="absolute bottom-0 left-0 z-1 w-full px-4 pb-4 text-center text-lg font-bold text-white uppercase md:px-8 md:pb-8 md:text-2xl">
+                  {slide.title}
+                </div>
 
-								{/* Background overlay khi content hiển thị */}
-								<div
-									className={`absolute inset-0 bg-primary/90 transition-opacity duration-500 ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
-								/>
-								{/* Toggle button */}
-								<button
-									type="button"
-									className={`absolute top-1/2 left-1/2 z-10 flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/20 transition-opacity duration-300 ${visibleSlides[slide.id] ? "opacity-0" : "opacity-0 group-hover:opacity-100"}`}
-									onClick={(e) => {
-										e.stopPropagation();
-										handleToggleVisibility(slide.id);
-									}}
-									aria-label="Toggle visibility"
-								>
-									<div className="flex h-15 w-15 cursor-pointer items-center justify-center rounded-full bg-primary">
-										<svg
-											width="14"
-											height="14"
-											viewBox="0 0 14 14"
-											fill="none"
-											xmlns="http://www.w3.org/2000/svg"
-										>
-											<path
-												fillRule="evenodd"
-												clipRule="evenodd"
-												d="M7.75 1C7.75 0.585786 7.41421 0.25 7 0.25C6.58579 0.25 6.25 0.585786 6.25 1V6.25H1C0.585786 6.25 0.25 6.58579 0.25 7C0.25 7.41421 0.585786 7.75 1 7.75H6.25V13C6.25 13.4142 6.58579 13.75 7 13.75C7.41421 13.75 7.75 13.4142 7.75 13V7.75H13C13.4142 7.75 13.75 7.41421 13.75 7C13.75 6.58579 13.4142 6.25 13 6.25H7.75V1Z"
-												fill="white"
-											/>
-										</svg>
-									</div>
-								</button>
-							</div>
-						</SwiperSlide>
-					))}
-				</Swiper>
-			</div>
-			{/* <div className="container_frame">
+                {/* Background overlay khi content hiển thị */}
+                <div
+                  className={`absolute inset-0 bg-primary/90 transition-opacity duration-500 ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
+                />
+                {/* Toggle button */}
+                <button
+                  type="button"
+                  className={`absolute top-1/2 left-1/2 z-10 flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/20 transition-opacity duration-300 ${visibleSlides[slide.id] ? "opacity-0" : "opacity-0 group-hover:opacity-100"}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleToggleVisibility(slide.id);
+                  }}
+                  aria-label="Toggle visibility"
+                >
+                  <div className="flex h-15 w-15 cursor-pointer items-center justify-center rounded-full bg-primary">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M7.75 1C7.75 0.585786 7.41421 0.25 7 0.25C6.58579 0.25 6.25 0.585786 6.25 1V6.25H1C0.585786 6.25 0.25 6.58579 0.25 7C0.25 7.41421 0.585786 7.75 1 7.75H6.25V13C6.25 13.4142 6.58579 13.75 7 13.75C7.41421 13.75 7.75 13.4142 7.75 13V7.75H13C13.4142 7.75 13.75 7.41421 13.75 7C13.75 6.58579 13.4142 6.25 13 6.25H7.75V1Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </div>
+                </button>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+      {/* <div className="container_frame">
         <div className="mt-6   flex justify-end  gap-3 ">
           <div
 
@@ -207,6 +210,6 @@ export const UtilytySection = memo(({ home }: Props) => {
           </div>
         </div>
       </div> */}
-		</section>
-	);
+    </section>
+  );
 });

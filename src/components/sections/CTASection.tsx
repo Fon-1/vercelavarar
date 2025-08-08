@@ -14,7 +14,7 @@ type Props = {
 
 export const CTASection = memo(({ header, locale }: Props) => {
   const path = usePathname();
-  const [currentText, setCurrentText] = useState(0);
+  const [currentText] = useState(0);
   const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
 
   const texts = [header?.cta?.title, header?.cta?.title_2];

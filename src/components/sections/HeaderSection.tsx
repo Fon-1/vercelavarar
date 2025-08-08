@@ -2,9 +2,9 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { memo, useEffect, useState } from "react";
+import { Link } from "@/libs/I18nNavigation";
 import { LocaleSwitcher } from "../LocaleSwitcher";
 
 type Props = {

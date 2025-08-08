@@ -3,9 +3,9 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { memo, useEffect, useState } from "react";
+import { Link } from "@/libs/I18nNavigation";
 
 type Props = {
   header?: any;
@@ -39,12 +39,12 @@ export const CTASection = memo(({ header, locale }: Props) => {
 
     window.addEventListener("scroll", handleScroll);
 
-    // Kiểm tra vị trí scroll ban đầu
-    handleScroll();
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+		// Kiểm tra vị trí scroll ban đầu
+		handleScroll();
+		return () => {
+			window.removeEventListener("scroll", handleScroll);
+		};
+	}, []);
 
   return (
     <>

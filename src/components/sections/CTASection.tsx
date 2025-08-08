@@ -8,36 +8,36 @@ import { usePathname } from "next/navigation";
 import React, { memo, useEffect, useState } from "react";
 
 type Props = {
-	header?: any;
-	locale: string;
+  header?: any;
+  locale: string;
 };
 
 export const CTASection = memo(({ header, locale }: Props) => {
-	const path = usePathname();
-	const [currentText, setCurrentText] = useState(0);
-	const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
+  const path = usePathname();
+  const [currentText, setCurrentText] = useState(0);
+  const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
 
-	const texts = [header?.cta?.title, header?.cta?.title_2];
+  const texts = [header?.cta?.title, header?.cta?.title_2];
 
-	useEffect(() => {
-		const interval = setInterval(() => {
-			setCurrentText((prev) => (prev + 1) % texts.length);
-		}, 2000); // Chuyển đổi mỗi 2 giây
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     setCurrentText((prev) => (prev + 1) % texts.length);
+  //   }, 2000); // Chuyển đổi mỗi 2 giây
 
-		return () => clearInterval(interval);
-	}, [texts.length]);
+  //   return () => clearInterval(interval);
+  // }, [texts.length]);
 
-	useEffect(() => {
-		const handleScroll = () => {
-			// Giả sử banner có chiều cao khoảng 100vh (viewport height)
-			// Bạn có thể điều chỉnh giá trị này tùy theo chiều cao thực tế của banner
-			const bannerHeight = window.innerHeight;
-			const scrollPosition = window.scrollY;
+  useEffect(() => {
+    const handleScroll = () => {
+      // Giả sử banner có chiều cao khoảng 100vh (viewport height)
+      // Bạn có thể điều chỉnh giá trị này tùy theo chiều cao thực tế của banner
+      const bannerHeight = window.innerHeight;
+      const scrollPosition = window.scrollY;
 
-			setIsScrolledPastBanner(scrollPosition > bannerHeight);
-		};
+      setIsScrolledPastBanner(scrollPosition > bannerHeight);
+    };
 
-		window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
     // Kiểm tra vị trí scroll ban đầu
     handleScroll();
@@ -52,7 +52,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
         <div className="group fixed right-5   bottom-10 z-50">
           {/* 1 */}
           <Link
-          	locale={locale}
+            locale={locale}
             href="/cungvietnamvuonminh"
             className={`relative z-2 transition-opacity duration-300 group-hover:opacity-100 max-md:opacity-0 ${isScrolledPastBanner ? "opacity-0" : "opacity-100"}`}
           >
@@ -67,7 +67,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
           </Link>
           {/* 2 */}
           <Link
-          	locale={locale}
+            locale={locale}
             href="/cungvietnamvuonminh"
             className="absolute right-0 bottom-0 block w-max"
           >
@@ -83,6 +83,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
                 className="h-10 w-10 object-contain"
               />
               <div
+                className="text-[8px]"
                 dangerouslySetInnerHTML={{
                   __html: header?.cta?.short_title || "",
                 }}

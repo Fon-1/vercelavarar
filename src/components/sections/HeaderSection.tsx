@@ -8,12 +8,12 @@ import React, { memo, useEffect, useState } from "react";
 import { LocaleSwitcher } from "../LocaleSwitcher";
 
 type Props = {
-	header: any;
-	locale: string;
+  header: any;
+  locale: string;
 };
 
 export const HeaderSection = memo(({ header, locale }: Props) => {
-	const path = usePathname();
+  const path = usePathname();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);

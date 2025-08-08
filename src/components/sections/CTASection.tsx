@@ -83,7 +83,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
                 className="h-10 w-10 object-contain"
               />
               <div
-                className="text-[8px]"
+                className="text-[10px]"
                 dangerouslySetInnerHTML={{
                   __html: header?.cta?.short_title || "",
                 }}

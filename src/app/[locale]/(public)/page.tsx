@@ -6,7 +6,6 @@ import { ClientWrapper } from "@/components/ClientWrapper";
 import {
 	BannerSection,
 	IntroductionSection,
-	InvestorSection,
 	OverviewSection,
 	PartnerSection,
 	SloganSection,

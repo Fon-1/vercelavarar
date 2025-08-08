@@ -55,4 +55,4 @@ export default async function Index(props: IIndexProps) {
 	);
 }
 
-export const revalidate = true;
+export const revalidate = 60;

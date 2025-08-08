@@ -43,46 +43,57 @@ const MediaElement = memo(({ item }: { item: any }) => {
 					<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
 				</div>
 			)}
-			{item.type === 'video'
-				? (
-					<video
-						src={item.url}
-						className="h-screen w-full object-cover"
-						autoPlay
-						muted
-						loop
-						playsInline
-						preload="metadata"
-						onError={handleError}
-						onLoadedData={handleLoad}
-					/>
-				)
-				: (
-					<img
-						src={item.url}
-						alt={item.alt}
-						className="h-screen w-full object-cover"
-						onError={handleError}
-						onLoad={handleLoad}
-					/>
-				)}
+			{item.type === "video"
+? (
+				<video
+					src={item.url}
+					className="h-screen w-full object-cover"
+					autoPlay
+					muted
+					loop
+					playsInline
+					preload="metadata"
+					onError={handleError}
+					onLoadedData={handleLoad}
+				/>
+			)
+: (
+				<img
+					src={item.url}
+					alt={item.alt}
+					className="h-screen w-full object-cover"
+					onError={handleError}
+					onLoad={handleLoad}
+				/>
+			)}
 		</>
 	);
 });
 
-MediaElement.displayName = 'MediaElement';
+MediaElement.displayName = "MediaElement";
 
 export const BannerSection = memo(({ home }: Props) => {
 	const swiperRef = useRef<SwiperType | null>(null);
 
 	// Helper function to detect media type
-	const getMediaType = (url: string): 'image' | 'video' => {
+	const getMediaType = (url: string): "image" | "video" => {
 		if (!url) {
-			return 'image';
+			return "image";
 		}
-		const videoExtensions = ['.mp4', '.webm', '.ogg', '.avi', '.mov', '.wmv', '.flv', '.mkv'];
+		const videoExtensions = [
+			".mp4",
+			".webm",
+			".ogg",
+			".avi",
+			".mov",
+			".wmv",
+			".flv",
+			".mkv",
+		];
 		const urlLower = url.toLowerCase();
-		return videoExtensions.some(ext => urlLower.includes(ext)) ? 'video' : 'image';
+		return videoExtensions.some((ext) => urlLower.includes(ext))
+			? "video"
+			: "image";
 	};
 
 	// Sample media - can be images or videos
@@ -93,7 +104,6 @@ export const BannerSection = memo(({ home }: Props) => {
 		alt: item?.title,
 		type: getMediaType(item?.image?.url),
 	}));
-	console.log("bannerItems", bannerItems);
 
 	return (
 		<section className="banner-section relative  w-full overflow-hidden bg-black">

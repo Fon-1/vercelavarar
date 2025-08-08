@@ -7,30 +7,28 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getNewsDetail } from "@/libs/data";
 
 type IIndexProps = {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 };
 
 export async function generateMetadata(props: IIndexProps): Promise<Metadata> {
-  const { locale } = await props.params;
-  const t = await getTranslations({
-    locale,
+	const { locale } = await props.params;
+	const t = await getTranslations({
+		locale,
+		namespace: "Index",
+	});
 
-    namespace: "Index",
-  });
-
-  return {
-    title: t("meta_title"),
-
-    description: t("meta_description"),
-  };
+	return {
+		title: t("meta_title"),
+		description: t("meta_description"),
+	};
 }
 export default async function Index(
-  props: IIndexProps & { params: { locale: string; id: string } }
+	props: IIndexProps & { params: { locale: string; id: string } }
 ) {
   const { locale, id } = props.params;
   setRequestLocale(locale);
   const news = await getNewsDetail(locale, id);
-  console.log(news, "news");
+  
   return (
     <>
       <div className="pageNewsDetail bg-white">

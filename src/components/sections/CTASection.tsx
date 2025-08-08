@@ -39,12 +39,12 @@ export const CTASection = memo(({ header, locale }: Props) => {
 
     window.addEventListener("scroll", handleScroll);
 
-		// Kiểm tra vị trí scroll ban đầu
-		handleScroll();
-		return () => {
-			window.removeEventListener("scroll", handleScroll);
-		};
-	}, []);
+    // Kiểm tra vị trí scroll ban đầu
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <>
@@ -57,7 +57,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
             className={`relative z-2 transition-opacity duration-300 group-hover:opacity-100 max-md:opacity-0 ${isScrolledPastBanner ? "opacity-0" : "opacity-100"}`}
           >
             <img
-              className="h-[80px] w-auto object-cover"
+              className="h-[80px] w-auto object-cover opacity-0 md:opacity-100"
               src="/assets/images/img-cta.png"
               alt=""
             />

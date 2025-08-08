@@ -1,42 +1,42 @@
 /* eslint-disable @next/next/no-img-element */
 type Props = {
-	home: any;
+  home: any;
 };
 
 export const BlockSection = ({ home }: Props) => {
-	return (
-		<section className="blocks-section">
-			<div className="relative  w-full">
-				<div className="md:absolute pt-10 md:pt-0 top-27 right-15 w-full md:w-5/10  ">
-					<div className="h-full">
-						<div className="flex h-full flex-col items-center justify-center">
-							<img
-								className="mb-6 h-auto md:w-28 w-18"
-								src={home?.info_banner?.logo?.url}
-								alt=""
-							/>
-							<div
-								className="mb-6 text-center text-3xl md:text-4xl leading-[1.3] font-bold text-white uppercase"
-								dangerouslySetInnerHTML={{
-									__html: home?.info_banner?.title || "",
-								}}
-							/>
+  return (
+    <section className="blocks-section">
+      <div className="relative  w-full">
+        <div className="md:absolute pt-10 md:pt-0 top-27 right-15 w-full md:w-5/10  ">
+          <div className="h-full">
+            <div className="flex h-full flex-col items-center justify-center">
+              <img
+                className="mb-6 h-auto md:w-28 w-18"
+                src={home?.info_banner?.logo?.url}
+                alt=""
+              />
+              <div
+                className="mb-6 text-center text-2xl md:text-4xl leading-[1.3] font-bold text-white uppercase"
+                dangerouslySetInnerHTML={{
+                  __html: home?.info_banner?.title || "",
+                }}
+              />
 
-							<div
-								className="mb-6 text-center text-sm md:text-lg leading-[1.4] text-white uppercase"
-								dangerouslySetInnerHTML={{
-									__html: home?.info_banner?.subtitle || "",
-								}}
-							/>
-						</div>
-					</div>
-				</div>
-				<img
-					className="h-auto w-full object-cover"
-					src={home?.info_banner?.banner?.url}
-					alt=""
-				/>
-			</div>
-		</section>
-	);
+              <div
+                className="mb-6 text-center text-sm md:text-lg leading-[1.4] text-white uppercase"
+                dangerouslySetInnerHTML={{
+                  __html: home?.info_banner?.subtitle || "",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+        <img
+          className="h-auto w-full object-cover"
+          src={home?.info_banner?.banner?.url}
+          alt=""
+        />
+      </div>
+    </section>
+  );
 };

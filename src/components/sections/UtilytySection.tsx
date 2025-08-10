@@ -98,10 +98,10 @@ export const UtilytySection = memo(({ home }: Props) => {
                 {/* Overlay gradient */}
                 <div className="pointer-events-none absolute bottom-0 left-0 z-1 h-[43%] w-full bg-[linear-gradient(0deg,_rgba(0,0,0,0.7)_0%,_rgba(0,0,0,0)_100%)]"></div>
                 {/* Content overlay - hiển thị khi click */}
-                <div className="absolute top-4 left-0 z-1 w-full p-8">
+                <div className="absolute top-4 left-0 z-1 w-full p-8 ">
                   {/* Description */}
                   <div
-                    className={`mb-8 leading-[1.5] text-white/80 transition-opacity duration-500 ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
+                    className={`mb-8 line-clamp-10 md:line-clamp-none leading-[1.5] text-white/80 transition-opacity duration-500 ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
                   >
                     {slide.hidden_content}
                   </div>

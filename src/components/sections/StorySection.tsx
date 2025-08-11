@@ -74,7 +74,16 @@ export const StorySection = memo(({ home }: Props) => {
           </button>
         </div>
       </div>
-      <img className="h-auto w-full" src={home?.introduce?.image?.url} alt="" />
+      <img
+        className="h-auto w-full hidden md:block"
+        src={home?.introduce?.image?.url}
+        alt=""
+      />
+      <img
+        className="h-auto w-full  md:hidden"
+        src={home?.introduce?.image_mobi?.url}
+        alt=""
+      />
       <ModalStory
         isOpen={isModalOpen}
         title={home?.introduce?.title}

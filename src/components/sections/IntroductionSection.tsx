@@ -134,6 +134,7 @@ export const IntroductionSection = memo(({ home }: Props) => {
                   }}
                   slidesPerView={1}
                   spaceBetween={10}
+                  autoHeight={true}
                   loop={true}
                   initialSlide={0}
                   effect="fade"
@@ -148,22 +149,47 @@ export const IntroductionSection = memo(({ home }: Props) => {
                         <div className="mb-2.5 text-center text-4xl leading-[1.3] font-medium text-white uppercase md:text-left md:text-6xl">
                           {slide.title}
                         </div>
-                        <article
-                          className="text-justify leading-[1.5] text-white md:text-left"
-                          dangerouslySetInnerHTML={{
-                            __html: slide.content.reduce(
-                              (result: string, child: any) => {
+                        <article className="text-justify leading-[1.5] text-white md:text-left">
+                          {slide.content.map(
+                            (child: any, childIndex: number) => {
+                              if (child.type === "paragraph") {
                                 return (
-                                  result +
-                                  child.children
-                                    .map((item: any) => item.text)
-                                    .join(" ")
+                                  <p key={childIndex} className="mb-4">
+                                    {child.children
+                                      .map((item: any) => item.text)
+                                      .join(" ")}
+                                  </p>
                                 );
-                              },
-                              ""
-                            ),
-                          }}
-                        />
+                              } else if (child.type === "list") {
+                                return (
+                                  <ul
+                                    key={childIndex}
+                                    className="mb-4 list-disc pl-6"
+                                  >
+                                    {child.children.map(
+                                      (listItem: any, listIndex: number) => (
+                                        <li key={listIndex} className="mb-2">
+                                          {listItem.children
+                                            .map((item: any) => item.text)
+                                            .join(" ")}
+                                        </li>
+                                      )
+                                    )}
+                                  </ul>
+                                );
+                              } else {
+                                // Fallback for other types
+                                return (
+                                  <div key={childIndex}>
+                                    {child.children
+                                      .map((item: any) => item.text)
+                                      .join(" ")}
+                                  </div>
+                                );
+                              }
+                            }
+                          )}
+                        </article>
                       </div>
                     </SwiperSlide>
                   ))}
@@ -217,7 +243,7 @@ export const IntroductionSection = memo(({ home }: Props) => {
               </div>
             </div>
 
-            <div className="relative h-full flex-1">
+            <div className="relative h-full flex-1 hidden md:block">
               {/* Overlay */}
               <div className="absolute hidden bottom-0 left-0 h-[33%] w-full bg-gradient-to-b from-[rgba(0,0,0,0)] to-[rgba(0,0,0,0.6)] md:block"></div>
               <div className="bottom-0 left-0 w-full pr-4 pl-4 md:absolute md:pr-0 md:pl-8">

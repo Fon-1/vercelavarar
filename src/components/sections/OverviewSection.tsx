@@ -94,7 +94,7 @@ export const OverviewSection = memo(({ home }: Props) => {
                   onClick={() => handleSlideClick(item.id)}
                 >
                   <img
-                    src={item.image?.url}
+                    src={item.image?.formats?.small?.url}
                     alt=""
                     className="h-full w-full object-cover"
                   />

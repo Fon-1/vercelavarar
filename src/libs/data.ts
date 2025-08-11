@@ -23,7 +23,7 @@ export async function getListLanguages() {
 
 export async function getHomePage(locale: string) {
   const { data } = await BaseXHR.$get(
-    "/api/home?populate[slider_banner][populate]=*&populate[introduce][populate]=*&populate[vision_and_mission]=1&populate[core_values][populate][list_item][populate]=image&populate[development_journey][populate][list_item][sort]=title:desc&populate[field_of_activity][populate][list_item][populate]=image&populate[operations_team][populate][list_item][populate]=image&populate[masterise_info][populate]=image&populate[partner][populate][list_logo_partner][populate]=logo",
+    "/api/home?populate[slider_banner][populate]=*&populate[introduce][populate]=*&populate[vision_and_mission]=1&populate[core_values][populate][list_item][populate]=image&populate[development_journey][populate][list_item][sort]=title:desc&populate[field_of_activity][populate][list_item][populate]=image&populate[operations_team][populate][list_item][populate]=image&populate[masterise_info][populate]=image&populate[partner][populate][list_logo_partner][populate]=logo&populate[development_journey][populate]=image",
     { locale }
   );
   return data.data;

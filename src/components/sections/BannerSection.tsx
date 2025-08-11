@@ -36,6 +36,7 @@ const MediaElement = memo(({ item }: { item: any }) => {
   // 		</div>
   // 	);
   // }
+  console.log(item, "item");
 
   return (
     <>

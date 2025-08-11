@@ -3,7 +3,7 @@
 "use client";
 
 import type { Swiper as SwiperType } from "swiper";
-import React, { memo, useRef } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -74,6 +74,9 @@ MediaElement.displayName = "MediaElement";
 export const BannerSection = memo(({ home }: Props) => {
   const swiperRef = useRef<SwiperType | null>(null);
   const currentSlideIndex = useRef<number>(0);
+  const [currentSlideType, setCurrentSlideType] = useState<"image" | "video">(
+    "image"
+  );
 
   // Helper function to detect media type
   const getMediaType = (url: string): "image" | "video" => {
@@ -110,6 +113,26 @@ export const BannerSection = memo(({ home }: Props) => {
     type: getMediaType(item?.image?.url),
   }));
 
+  // Effect to manage autoplay timing based on current slide type
+  useEffect(() => {
+    if (swiperRef.current && bannerItems?.length) {
+      const swiper = swiperRef.current;
+      const delay = getSlideDelay(currentSlideType);
+
+      if (swiper.autoplay) {
+        swiper.autoplay.stop();
+        // Update the autoplay delay
+        if (
+          swiper.params.autoplay &&
+          typeof swiper.params.autoplay === "object"
+        ) {
+          swiper.params.autoplay.delay = delay;
+        }
+        swiper.autoplay.start();
+      }
+    }
+  }, [currentSlideType, bannerItems]);
+
   return (
     <section className="banner-section relative  w-full overflow-hidden bg-black">
       {/* Background image slider using Swiper */}
@@ -132,18 +155,38 @@ export const BannerSection = memo(({ home }: Props) => {
           }}
           onSwiper={(swiper: SwiperType) => {
             swiperRef.current = swiper;
+            // Set initial slide type
+            if (bannerItems?.[0]) {
+              setCurrentSlideType(bannerItems[0].type);
+            }
           }}
-          onSlideChange={(swiper: SwiperType) => {
+          onSlideChangeTransitionEnd={(swiper: SwiperType) => {
             const realIndex = swiper.realIndex;
             currentSlideIndex.current = realIndex;
+
             if (bannerItems?.[realIndex]) {
-              const currentSlideType = bannerItems[realIndex].type;
-              const newDelay = getSlideDelay(currentSlideType);
-              if (swiper.autoplay && swiper.autoplay.running) {
+              const slideType = bannerItems[realIndex].type;
+              setCurrentSlideType(slideType);
+              const newDelay = getSlideDelay(slideType);
+
+              // Force stop and restart autoplay with new delay
+              if (swiper.autoplay) {
                 swiper.autoplay.stop();
-                // Set new delay
-                (swiper.autoplay as any).delay = newDelay;
-                swiper.autoplay.start();
+
+                // Update autoplay parameters
+                if (
+                  swiper.params.autoplay &&
+                  typeof swiper.params.autoplay === "object"
+                ) {
+                  swiper.params.autoplay.delay = newDelay;
+                }
+
+                // Force restart with a small delay to ensure it takes effect
+                setTimeout(() => {
+                  if (swiper.autoplay && !swiper.autoplay.running) {
+                    swiper.autoplay.start();
+                  }
+                }, 50);
               }
             }
           }}

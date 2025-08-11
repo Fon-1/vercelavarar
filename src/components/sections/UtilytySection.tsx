@@ -105,23 +105,27 @@ export const UtilytySection = memo(({ home }: Props) => {
                   >
                     {slide.hidden_content}
                   </div>
-                  <div
-                    className={`flex h-11 w-max items-center gap-2.5 border border-[rgba(238,246,231,0.2)] px-5 text-sm text-white uppercase backdrop-blur-[24px] ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
-                  >
-                    {slide.title_btn_show_more}
-                    <svg
-                      width="20"
-                      height="8"
-                      viewBox="0 0 20 8"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
+                  {slide.link && (
+                    <a
+                      href={slide.link}
+                      target="_blank"
+                      className={`flex h-11 w-max items-center gap-2.5 border border-[rgba(238,246,231,0.2)] px-5 text-sm text-white uppercase backdrop-blur-[24px] ${visibleSlides[slide.id] ? "opacity-100" : "opacity-0"}`}
                     >
-                      <path
-                        d="M19.5536 4.35355C19.7488 4.15829 19.7488 3.84171 19.5536 3.64645L16.3716 0.464466C16.1763 0.269204 15.8597 0.269204 15.6645 0.464466C15.4692 0.659728 15.4692 0.976311 15.6645 1.17157L18.4929 4L15.6645 6.82843C15.4692 7.02369 15.4692 7.34027 15.6645 7.53553C15.8597 7.7308 16.1763 7.7308 16.3716 7.53553L19.5536 4.35355ZM0 4L0 4.5L19.2 4.5L19.2 4L19.2 3.5L0 3.5L0 4Z"
-                        fill="white"
-                      />
-                    </svg>
-                  </div>
+                      {slide.title_btn_show_more}
+                      <svg
+                        width="20"
+                        height="8"
+                        viewBox="0 0 20 8"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M19.5536 4.35355C19.7488 4.15829 19.7488 3.84171 19.5536 3.64645L16.3716 0.464466C16.1763 0.269204 15.8597 0.269204 15.6645 0.464466C15.4692 0.659728 15.4692 0.976311 15.6645 1.17157L18.4929 4L15.6645 6.82843C15.4692 7.02369 15.4692 7.34027 15.6645 7.53553C15.8597 7.7308 16.1763 7.7308 16.3716 7.53553L19.5536 4.35355ZM0 4L0 4.5L19.2 4.5L19.2 4L19.2 3.5L0 3.5L0 4Z"
+                          fill="white"
+                        />
+                      </svg>
+                    </a>
+                  )}
                 </div>
 
                 {/* Title - luôn hiển thị */}

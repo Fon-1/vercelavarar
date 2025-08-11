@@ -10,7 +10,6 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-// eslint-disable-next-line perfectionist/sort-imports
 
 type Props = {
   home: any;
@@ -74,6 +73,7 @@ MediaElement.displayName = "MediaElement";
 
 export const BannerSection = memo(({ home }: Props) => {
   const swiperRef = useRef<SwiperType | null>(null);
+  const currentSlideIndex = useRef<number>(0);
 
   // Helper function to detect media type
   const getMediaType = (url: string): "image" | "video" => {
@@ -96,6 +96,11 @@ export const BannerSection = memo(({ home }: Props) => {
       : "image";
   };
 
+  // Helper function to get delay based on media type
+  const getSlideDelay = (type: "image" | "video"): number => {
+    return type === "video" ? 15000 : 4000; // 15 seconds for video, 4 seconds for image
+  };
+
   // Sample media - can be images or videos
   const bannerItems = home?.slider_banner?.map((item: any) => ({
     id: item?.id,
@@ -116,7 +121,8 @@ export const BannerSection = memo(({ home }: Props) => {
             crossFade: true,
           }}
           autoplay={{
-            delay: 4000,
+            delay: bannerItems?.[0] ? getSlideDelay(bannerItems[0].type) : 4000,
+            disableOnInteraction: false,
           }}
           speed={1500}
           loop={true}
@@ -126,6 +132,20 @@ export const BannerSection = memo(({ home }: Props) => {
           }}
           onSwiper={(swiper: SwiperType) => {
             swiperRef.current = swiper;
+          }}
+          onSlideChange={(swiper: SwiperType) => {
+            const realIndex = swiper.realIndex;
+            currentSlideIndex.current = realIndex;
+            if (bannerItems?.[realIndex]) {
+              const currentSlideType = bannerItems[realIndex].type;
+              const newDelay = getSlideDelay(currentSlideType);
+              if (swiper.autoplay && swiper.autoplay.running) {
+                swiper.autoplay.stop();
+                // Set new delay
+                (swiper.autoplay as any).delay = newDelay;
+                swiper.autoplay.start();
+              }
+            }
           }}
           className="swiper-wrapper"
         >

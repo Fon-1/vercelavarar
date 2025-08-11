@@ -11,84 +11,84 @@ import "swiper/css";
 import "swiper/css/navigation";
 
 type Props = {
-	home: any;
+  home: any;
 };
 
 export const GiftSection = ({ home }: Props) => {
-	const swiperRef = useRef<SwiperType | null>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
 
-	const gifts =
-		home?.gift?.list_item?.map((item: any) => ({
-			id: item?.id,
-			image: item?.image?.url,
-			name: item?.name,
-			category: item?.category,
-			title_cate: item?.title_cate,
-			title: item?.title,
-		})) || [];
+  const gifts =
+    home?.gift?.list_item?.map((item: any) => ({
+      id: item?.id,
+      image: item?.image?.url,
+      name: item?.name,
+      category: item?.category,
+      title_cate: item?.title_cate,
+      title: item?.title,
+    })) || [];
 
-	return (
-		<section className="gift-section relative pb-24">
-			<div className="container_frame">
-				<div
-					className="mb-6 md:mb-14 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase"
-					dangerouslySetInnerHTML={{
-						__html: home?.gift?.title || "",
-					}}
-				/>
+  return (
+    <section className="gift-section relative pb-24">
+      <div className="container_frame">
+        <div
+          className="mb-6 md:mb-14 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase"
+          dangerouslySetInnerHTML={{
+            __html: home?.gift?.title || "",
+          }}
+        />
 
-				<div className="swiper gift-swiper relative w-full">
-					<Swiper
-						modules={[Navigation]}
-						slidesPerView={4}
-						spaceBetween={44}
-						loop={true}
-						onSwiper={(swiper: SwiperType) => {
-							swiperRef.current = swiper;
-						}}
-						breakpoints={{
-							320: {
-								slidesPerView: 1.2,
-								spaceBetween: 20,
-							},
-							768: {
-								slidesPerView: 2,
-								spaceBetween: 30,
-							},
-							1024: {
-								slidesPerView: 3,
-								spaceBetween: 40,
-							},
-							1280: {
-								slidesPerView: 4,
-								spaceBetween: 44,
-							},
-						}}
-						className="swiper-wrapper"
-					>
-						{gifts.length > 0 &&
-						  gifts.map((gift: any) => (
-								<SwiperSlide key={gift.id} className="swiper-slide">
-									<div className="relative mb-8 aspect-[3/2] md:aspect-[293/447] bg-[#EBE7DB]">
-										<img
-											src={gift.image}
-											alt={gift.name}
-											className="h-full w-full object-contain"
-										/>
-									</div>
-									<div className="txt_gift">
-										<div className="name mb-3 text-sm md:text-base text-white uppercase">
-											{gift?.title_cate}
-										</div>
-										<div className="text-sm md:text-2xl leading-[1.3] font-medium text-white uppercase">
-											{gift.title}
-										</div>
-									</div>
-								</SwiperSlide>
-							))}
-					</Swiper>
-				</div>
-			</div>
-		</section>
-	);
+        <div className="swiper gift-swiper relative w-full">
+          <Swiper
+            modules={[Navigation]}
+            slidesPerView={4}
+            spaceBetween={44}
+            loop={true}
+            onSwiper={(swiper: SwiperType) => {
+              swiperRef.current = swiper;
+            }}
+            breakpoints={{
+              320: {
+                slidesPerView: 1.2,
+                spaceBetween: 20,
+              },
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+              },
+              1024: {
+                slidesPerView: 3,
+                spaceBetween: 40,
+              },
+              1280: {
+                slidesPerView: 4,
+                spaceBetween: 44,
+              },
+            }}
+            className="swiper-wrapper"
+          >
+            {gifts.length > 0 &&
+              gifts.map((gift: any) => (
+                <SwiperSlide key={gift.id} className="swiper-slide">
+                  <div className="relative overflow-hidden mb-8 aspect-[3/2] group md:aspect-[293/447] bg-[#EBE7DB]">
+                    <img
+                      src={gift.image}
+                      alt={gift.name}
+                      className="h-full w-full object-contain group-hover:scale-140 transition-transform duration-2000 ease-in-out"
+                    />
+                  </div>
+                  <div className="txt_gift">
+                    <div className="name mb-3 text-sm md:text-base text-white uppercase">
+                      {gift?.title_cate}
+                    </div>
+                    <div className="text-sm md:text-2xl leading-[1.3] font-medium text-white uppercase">
+                      {gift.title}
+                    </div>
+                  </div>
+                </SwiperSlide>
+              ))}
+          </Swiper>
+        </div>
+      </div>
+    </section>
+  );
 };

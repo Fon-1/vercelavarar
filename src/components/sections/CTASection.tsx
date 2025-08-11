@@ -16,6 +16,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
   const path = usePathname();
   const [currentText] = useState(0);
   const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
 
   const texts = [header?.cta?.title, header?.cta?.title_2];
 
@@ -35,6 +36,17 @@ export const CTASection = memo(({ header, locale }: Props) => {
       const scrollPosition = window.scrollY;
 
       setIsScrolledPastBanner(scrollPosition > bannerHeight);
+
+      // Kiểm tra xem footer có đang visible không
+      const footer = document.getElementById("footer");
+      if (footer) {
+        const footerRect = footer.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        // Footer được coi là visible khi nó xuất hiện trong viewport
+        // Có thể điều chỉnh threshold này (ví dụ: footerRect.top < windowHeight * 0.8)
+        setIsFooterVisible(footerRect.top < windowHeight);
+      }
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -49,7 +61,9 @@ export const CTASection = memo(({ header, locale }: Props) => {
   return (
     <>
       {path === "/" || path === "/en" ? (
-        <div className="group fixed right-0   bottom-10 z-50">
+        <div
+          className={`group fixed right-0 bottom-0 z-50 transition-opacity duration-300 ${isFooterVisible ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+        >
           {/* 1 */}
           <Link
             locale={locale}
@@ -92,7 +106,10 @@ export const CTASection = memo(({ header, locale }: Props) => {
           </Link>
         </div>
       ) : (
-        <a href="/" className="fixed right-5 cursor-pointer bottom-14 z-50">
+        <a
+          href="/"
+          className={`fixed right-5 cursor-pointer bottom-14 z-50 transition-opacity duration-300 ${isFooterVisible ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+        >
           <div className="h-18 w-18 rounded-full bg-primary flex items-center justify-center">
             <img
               className="h-10 w-10 object-contain"

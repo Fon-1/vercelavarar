@@ -17,6 +17,9 @@ const FooterSection = dynamic(() =>
     (module) => module.FooterSection
   )
 );
+// const CTASection = dynamic(() =>
+//   import("@/components/sections/CTASection").then((module) => module.CTASection)
+// );
 
 export default async function Layout(props: {
   children: React.ReactNode;

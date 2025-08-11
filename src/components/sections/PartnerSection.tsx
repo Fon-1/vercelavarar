@@ -38,7 +38,7 @@ export const PartnerSection = memo(({ home }: Props) => {
           >
             {home?.partner?.list_logo_partner.map((partner: any) => (
               <SwiperSlide key={partner.id} className="swiper-slide">
-                <div className="p-4 md:p-11">
+                <div className="p-4 md:p-11 flex items-center justify-center">
                   <img
                     className="h-15 w-auto object-contain md:h-20"
                     src={partner.logo.url}

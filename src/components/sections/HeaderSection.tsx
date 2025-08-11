@@ -263,11 +263,11 @@ export const HeaderSection = memo(({ header, locale }: Props) => {
             alt=""
           />
 
-          <img
+          {/* <img
             className="w-[13%] max-w-[200px] z-3 absolute bottom-6 left-6 h-auto"
             src={`${staticData.theme.link}/static/images/homepage/pattern-menu-1.png`}
             alt=""
-          />
+          /> */}
         </div>
 
         {/* Background overlay */}

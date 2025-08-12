@@ -4,6 +4,7 @@
 
 import { usePathname } from "next/navigation";
 import React, { memo, useEffect, useState } from "react";
+import { useMenu } from "@/contexts/MenuContext";
 import { Link } from "@/libs/I18nNavigation";
 import { LocaleSwitcher } from "../LocaleSwitcher";
 
@@ -14,8 +15,8 @@ type Props = {
 
 export const HeaderSection = memo(({ header, locale }: Props) => {
   const path = usePathname();
+  const { isMenuOpen, toggleMenu, closeMenu } = useMenu();
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const [lastScrollTop, setLastScrollTop] = useState(0);
 
@@ -29,14 +30,6 @@ export const HeaderSection = memo(({ header, locale }: Props) => {
     theme: {
       link: "",
     },
-  };
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
   };
 
   const scrollToSection = (sectionId: string) => {

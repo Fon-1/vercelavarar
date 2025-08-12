@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { ClientWrapper } from "@/components/ClientWrapper";
 import { getFooter, getHeader } from "@/libs/data";
+import { MenuProvider } from "@/contexts/MenuContext";
 
 export const revalidate = 0;
 
@@ -35,11 +36,13 @@ export default async function Layout(props: {
 
   return (
     <ClientWrapper>
-      <HeaderSection header={header} locale={_locale} />
-      {props.children}
-      {/* <CTASection header={header} locale={_locale} /> */}
-      <EffectLogo header={header} locale={_locale} />
-      <FooterSection footer={footer} />
+      <MenuProvider>
+        <HeaderSection header={header} locale={_locale} />
+        {props.children}
+        {/* <CTASection header={header} locale={_locale} /> */}
+        <EffectLogo header={header} locale={_locale} />
+        <FooterSection footer={footer} />
+      </MenuProvider>
     </ClientWrapper>
   );
 }

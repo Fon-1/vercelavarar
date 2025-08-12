@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic";
 import { ClientWrapper } from "@/components/ClientWrapper";
 import { getFooter, getHeader } from "@/libs/data";
-import { MenuProvider } from "@/contexts/MenuContext";
 
 export const revalidate = 0;
 
@@ -18,6 +17,11 @@ const FooterSection = dynamic(() =>
     (module) => module.FooterSection
   )
 );
+
+const MenuProvider = dynamic(() =>
+  import("@/contexts/MenuContext").then((module) => module.MenuProvider)
+);
+
 const EffectLogo = dynamic(() =>
   import("@/components/sections/EffectLogo").then((module) => module.EffectLogo)
 );

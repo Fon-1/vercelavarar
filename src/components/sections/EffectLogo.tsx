@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import React, { memo, useEffect, useState } from "react";
-import { useMenu } from "@/contexts/MenuContext";
+import { useMenu } from "@/contexts";
 
 type Props = {
   header: any;

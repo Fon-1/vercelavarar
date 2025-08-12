@@ -4,7 +4,7 @@
 
 import { usePathname } from "next/navigation";
 import React, { memo, useEffect, useState } from "react";
-import { useMenu } from "@/contexts/MenuContext";
+import { useMenu } from "@/contexts";
 import { Link } from "@/libs/I18nNavigation";
 import { LocaleSwitcher } from "../LocaleSwitcher";
 

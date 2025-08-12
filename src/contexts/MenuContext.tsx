@@ -1,50 +1,33 @@
 "use client";
 
-import React, {
-  createContext,
-  useContext,
-  useState,
-  type ReactNode,
-} from "react";
+import type { ReactNode } from "react";
+import React, { useCallback, useMemo, useState } from "react";
+import { MenuContext } from "./MenuContextDefinition";
 
-interface MenuContextType {
-  isMenuOpen: boolean;
-  setIsMenuOpen: (isOpen: boolean) => void;
-  toggleMenu: () => void;
-  closeMenu: () => void;
-}
-
-const MenuContext = createContext<MenuContextType | undefined>(undefined);
-
-export const useMenu = () => {
-  const context = useContext(MenuContext);
-  if (context === undefined) {
-    throw new Error("useMenu must be used within a MenuProvider");
-  }
-  return context;
-};
-
-interface MenuProviderProps {
+type MenuProviderProps = {
   children: ReactNode;
-}
+};
 
 export const MenuProvider = ({ children }: MenuProviderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const toggleMenu = () => {
+  const toggleMenu = useCallback(() => {
     setIsMenuOpen(!isMenuOpen);
-  };
+  }, [isMenuOpen]);
 
-  const closeMenu = () => {
+  const closeMenu = useCallback(() => {
     setIsMenuOpen(false);
-  };
+  }, []);
 
-  const value = {
-    isMenuOpen,
-    setIsMenuOpen,
-    toggleMenu,
-    closeMenu,
-  };
+  const value = useMemo(
+    () => ({
+      isMenuOpen,
+      setIsMenuOpen,
+      toggleMenu,
+      closeMenu,
+    }),
+    [isMenuOpen, toggleMenu, closeMenu]
+  );
 
-  return <MenuContext.Provider value={value}>{children}</MenuContext.Provider>;
+  return <MenuContext value={value}>{children}</MenuContext>;
 };

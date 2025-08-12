@@ -197,7 +197,7 @@ export const BannerSection = memo(({ home }: Props) => {
               <div className="banner-slide w-full relative">
                 <div className="pointer-events-none absolute inset-0 z-2 h-full w-full bg-black/20"></div>
                 <MediaElement item={item} />
-                {bannerItems.length && (
+                {/* {bannerItems.length && (
                   <div className="absolute top-1/2  left-1/2 z-10 flex w-8/10 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-8 text-center md:w-full">
                     <img
                       src={item?.logo}
@@ -208,7 +208,7 @@ export const BannerSection = memo(({ home }: Props) => {
                       {item?.alt}
                     </p>
                   </div>
-                )}
+                )} */}
               </div>
             </SwiperSlide>
           ))}

@@ -310,7 +310,7 @@ header.active .--headerRight .--phone {
 }
 
 /* Header logo always centered */
-.header-logo {
+/* .header-logo {
   position: fixed;
   top: 0;
   left: 0;
@@ -329,7 +329,7 @@ header.active .--headerRight .--phone {
   cursor: pointer;
   pointer-events: auto;
   transition: all 0.3s ease;
-}
+} */
 
 header .--logo {
   height: 100%;

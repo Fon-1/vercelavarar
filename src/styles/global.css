@@ -308,6 +308,29 @@ header.change .--headerRight .hotline_mobi {
 header.active .--headerRight .--phone {
   color: #fff !important;
 }
+
+/* Header logo always centered */
+.header-logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 1rem;
+  pointer-events: none;
+}
+
+.header-logo img {
+  height: 42px;
+  width: auto;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+}
+
 header .--logo {
   height: 100%;
   transition: var(--transition-all);

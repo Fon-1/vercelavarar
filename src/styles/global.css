@@ -1002,4 +1002,68 @@ header .--headerRight .hotline_mobi {
 
 .gradient-investor {
   background: linear-gradient(180deg, #765c3b 0%, #dfd0bd 100%);
+}
+
+/* Masonry Grid Styles */
+.masonry-grid {
+  display: flex;
+  margin-left: -20px; /* gutter size offset */
+  width: auto;
+}
+
+.masonry-grid_column {
+  padding-left: 20px; /* gutter size */
+  background-clip: padding-box;
+}
+
+.masonry-item {
+  margin-bottom: 20px; /* space between items */
+  break-inside: avoid;
+  display: block;
+}
+
+/* Responsive breakpoints for masonry */
+@media (max-width: 500px) {
+  .masonry-grid {
+    margin-left: -10px;
+  }
+  
+  .masonry-grid_column {
+    padding-left: 10px;
+  }
+  
+  .masonry-item {
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 501px) and (max-width: 700px) {
+  .masonry-grid {
+    margin-left: -15px;
+  }
+  
+  .masonry-grid_column {
+    padding-left: 15px;
+  }
+  
+  .masonry-item {
+    margin-bottom: 15px;
+  }
+}
+
+/* Additional utility classes for masonry items */
+.masonry-item-small {
+  height: 200px;
+}
+
+.masonry-item-medium {
+  height: 300px;
+}
+
+.masonry-item-large {
+  height: 400px;
+}
+
+.masonry-item-extra-large {
+  height: 500px;
 } /*# sourceMappingURL=style.css.map */

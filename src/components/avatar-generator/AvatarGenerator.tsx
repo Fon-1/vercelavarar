@@ -374,6 +374,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
             {uploadedImage && (
               <div className="flex gap-4 mt-8">
                 <button
+                  type="button"
                   onClick={resetImage}
                   className="px-8 py-3 bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-3 font-medium"
                 >
@@ -381,6 +382,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
                   Tạo lại
                 </button>
                 <button
+                  type="button"
                   onClick={downloadImage}
                   className="px-8 py-3 bg-[#858e36] text-white rounded-lg hover:bg-[#6b7a2b] transition-all duration-300 flex items-center gap-3 font-medium shadow-lg hover:shadow-xl"
                 >
@@ -388,6 +390,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
                   Tải ảnh về
                 </button>
                 <button
+                  type="button"
                   onClick={openShareDialog}
                   className="px-8 py-3 bg-white text-[#876c47] rounded-lg hover:bg-gray-100 transition-all duration-300 flex items-center gap-3 font-medium shadow-lg hover:shadow-xl"
                 >

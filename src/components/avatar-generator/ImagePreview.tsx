@@ -1,5 +1,6 @@
-import { forwardRef, memo } from "react";
+/* eslint-disable @next/next/no-img-element */
 import type { TextElementData } from "./TextElement";
+import { memo } from "react";
 import TextElement from "./TextElement";
 
 type ImagePreviewProps = {
@@ -52,7 +53,8 @@ const ImagePreview = memo(
         ref={ref}
         className="relative w-[460px] h-[460px] bg-gradient-to-br from-white/10 to-white/5 rounded-2xl overflow-hidden border-2 border-dashed border-white/30 shadow-2xl backdrop-blur-sm"
       >
-        {uploadedImage ? (
+        {uploadedImage
+? (
           <div
             className="absolute inset-0 w-full h-full cursor-move"
             onMouseDown={onMouseDown}
@@ -74,7 +76,8 @@ const ImagePreview = memo(
               draggable={false}
             />
           </div>
-        ) : (
+        )
+: (
           <div className="flex flex-col items-center justify-center h-full text-white/60">
             <div className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 mb-4">
               <i className="fal fa-image text-6xl text-white/40"></i>

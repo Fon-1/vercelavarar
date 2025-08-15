@@ -2,12 +2,12 @@
  * Utility functions for image export and manipulation
  */
 
-export interface ExportOptions {
+export type ExportOptions = {
 	width: number;
 	height: number;
 	quality?: number;
 	format?: "png" | "jpeg" | "webp";
-}
+};
 
 /**
  * Export the avatar frame as an image
@@ -85,12 +85,15 @@ export const exportAvatarImage = async (
 									const flipMatch =
 										transform.match(/scaleX\(([^)]+)\)/);
 
-									if (scaleMatch && scaleMatch[1])
-										scale = parseFloat(scaleMatch[1]);
-									if (rotateMatch && rotateMatch[1])
-										rotation = parseFloat(rotateMatch[1]);
-									if (flipMatch && flipMatch[1])
-										flipX = parseFloat(flipMatch[1]);
+									if (scaleMatch && scaleMatch[1]) {
+ scale = Number.parseFloat(scaleMatch[1]);
+}
+									if (rotateMatch && rotateMatch[1]) {
+ rotation = Number.parseFloat(rotateMatch[1]);
+}
+									if (flipMatch && flipMatch[1]) {
+ flipX = Number.parseFloat(flipMatch[1]);
+}
 								}
 
 								// Apply transformations
@@ -184,7 +187,7 @@ export const shareToSocial = async (
 
 			await navigator.share({
 				title: "My Avatar",
-				text: text,
+				text,
 				files: [file],
 			});
 		} catch (error) {

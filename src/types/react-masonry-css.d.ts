@@ -1,12 +1,12 @@
 declare module "react-masonry-css" {
-  import { ReactNode } from "react";
+  import type { ReactNode } from "react";
 
-  interface MasonryProps {
+  type MasonryProps = {
     breakpointCols?: number | { [key: number]: number };
     className?: string;
     columnClassName?: string;
     children?: ReactNode;
-  }
+  };
 
   const Masonry: React.FC<MasonryProps>;
   export default Masonry;

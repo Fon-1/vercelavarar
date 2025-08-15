@@ -23,7 +23,7 @@ export type TextElementData = {
   rotation: number; // Thêm thuộc tính xoay text
 };
 
-interface TextElementProps {
+type TextElementProps = {
   textElement: TextElementData;
   isSelected: boolean;
   onMouseDown: (e: React.MouseEvent, textId: string) => void;
@@ -32,7 +32,7 @@ interface TextElementProps {
   onDoubleClick: (textId: string) => void;
   onEdit: (textId: string) => void;
   onDelete: (textId: string) => void;
-}
+};
 
 const TextElement = memo(
   ({
@@ -88,12 +88,14 @@ const TextElement = memo(
         {isSelected && (
           <div className="absolute -top-8 left-0 flex gap-1">
             <button
+              type="button"
               onClick={() => onEdit(textElement.id)}
               className="px-2 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600"
             >
               <i className="fal fa-edit"></i>
             </button>
             <button
+              type="button"
               onClick={() => onDelete(textElement.id)}
               className="px-2 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600"
             >

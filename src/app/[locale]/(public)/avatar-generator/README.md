@@ -18,7 +18,7 @@ Trang tạo avatar với frame LUMIERE MIDTOWN cho social network.
 ### 🖼️ Frame thiết kế
 - **Circular Frame**: Khung tròn với viền xanh đậm
 - **Brand Text**: Logo LUMIÈRE MIDTOWN THE GLOBAL CITY
-- **Campaign Text**: 
+- **Campaign Text**:
   - Trái: "SỰ TRỞ LẠI CỦA"
   - Phải: "BIỂU TƯỢNG TINH ANH"
 

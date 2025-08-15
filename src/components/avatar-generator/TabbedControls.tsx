@@ -1,12 +1,12 @@
 /* eslint-disable react-dom/no-missing-button-type */
+import type { TextElementData } from "./TextElement";
 import { memo } from "react";
 import ImageControls from "./ImageControls";
 import TextControls from "./TextControls";
-import { TextElementData } from "./TextElement";
 
 type TabType = "image" | "text";
 
-interface TabbedControlsProps {
+type TabbedControlsProps = {
   activeTab: TabType;
   onTabChange: (tab: TabType) => void;
   imageScale: number;
@@ -23,7 +23,7 @@ interface TabbedControlsProps {
   onSelectText: (textId: string) => void;
   onDeleteText: (textId: string) => void;
   onUpdateText: (id: string, updates: Partial<TextElementData>) => void;
-}
+};
 
 const TabbedControls = memo(
   ({

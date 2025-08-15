@@ -26,7 +26,7 @@ export const GallerySection = ({ home }: Props) => {
     })) || [];
 
   return (
-    <section className="gallery-section">
+    <section className="gallery-section pb-16 md:pb-24">
       <div className="container_frame">
         <div
           className="text-3xl md:text-5xl mb-6 md:mb-14 text-white  leading-[1.3] uppercase font-bold"

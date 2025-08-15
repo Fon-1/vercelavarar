@@ -31,6 +31,8 @@ export const LocationSection = ({ home, locale }: Props) => {
 
   const locationSlides = home?.podcards?.podcarts;
   console.log(locationSlides, "locationSlides");
+  console.log(home?.podcards, "podcarts");
+  console.log(home?.exhibition, "exhibition");
   const listNews = home?.news?.posts;
 
   const handleSlideChange = (swiper: any) => {
@@ -171,7 +173,7 @@ export const LocationSection = ({ home, locale }: Props) => {
               href={item?.documentId}
               locale={locale}
               key={index}
-              className="flex gap-6"
+              className="flex gap-6 cursor-pointer"
             >
               <div className="aspect-square flex-none w-3/10">
                 <img

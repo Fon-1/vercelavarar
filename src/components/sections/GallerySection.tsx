@@ -8,14 +8,20 @@ type Props = {
 export const GallerySection = ({ home }: Props) => {
   // Convert images to masonry items
   const masonryItems =
-    home?.community_activities?.images?.map((item: any) => ({
+    home?.community_activities?.list_image?.map((item: any) => ({
       id: item.id,
       content: (
-        <img
-          src={item.url}
-          alt=""
-          className="w-full h-auto rounded-lg object-cover"
-        />
+        <div className="relative">
+          <div className="absolute inset-0 h-[34%] w-full bg-[linear-gradient(180deg,rgba(0,0,0,0.5)_0%,rgba(0,0,0,0)_100%)]"></div>
+          <div className="absolute px-4 w-full inset-0 top-4 text-white text-[10px]">
+            {item.title}
+          </div>
+          <img
+            src={item.image.url}
+            alt=""
+            className="w-full h-auto  object-cover"
+          />
+        </div>
       ),
     })) || [];
 
@@ -33,8 +39,8 @@ export const GallerySection = ({ home }: Props) => {
           breakpointCols={{
             default: 5,
             1100: 5,
-            700: 5,
-            500: 5,
+            700: 2,
+            500: 2,
           }}
           className="custom-masonry-class"
           columnClassName="custom-column-class"

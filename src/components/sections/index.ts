@@ -1,6 +1,7 @@
 export { BannerSection } from "./BannerSection";
 export { BlockSection } from "./BlockSection";
 export { CTASection } from "./CTASection";
+export { ExhibitionSection } from "./Exhibition";
 export { FooterSection } from "./FooterSection";
 export { GallerySection } from "./GallerySection";
 export { GiftSection } from "./GiftSection";

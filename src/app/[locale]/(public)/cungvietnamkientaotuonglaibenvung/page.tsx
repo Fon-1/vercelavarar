@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import {
   BlockSection,
+  ExhibitionSection,
   GallerySection,
   GiftSection,
   LocationSection,
@@ -41,6 +42,7 @@ export default async function About(props: IAboutProps) {
       <div className="emagazine-section">
         <BlockSection home={home} />
         <LocationSection home={home} locale={locale} />
+        <ExhibitionSection home={home} />
         <GiftSection home={home} />
         <GallerySection home={home} />
       </div>

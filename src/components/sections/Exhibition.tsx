@@ -5,7 +5,7 @@
 import { useRef } from "react";
 
 import type { Swiper as SwiperType } from "swiper";
-import { EffectCoverflow, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, EffectCoverflow, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 type Props = {
@@ -48,15 +48,18 @@ export const ExhibitionSection = ({ home }: Props) => {
     <section className="exhibition-section pb-24">
       <div className="container_frame !mb-6">
         <div className="text-white text-3xl font-bold uppercase text-center">
-          Triển lãm Thành tựu - Kinh tế - Xã hội
+          {home?.exhibition?.title}
         </div>
       </div>
 
       <div className="relative">
         <Swiper
-          modules={[EffectCoverflow, Pagination, Navigation]}
+          modules={[Autoplay, EffectCoverflow, Pagination, Navigation]}
           className="w-full ecosystem-swiper"
           effect="coverflow"
+          autoplay={{
+            delay: 4000,
+          }}
           grabCursor={true}
           centeredSlides={true}
           slidesPerView="auto"

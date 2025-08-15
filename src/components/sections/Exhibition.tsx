@@ -117,7 +117,7 @@ export const ExhibitionSection = ({ home }: Props) => {
               <div className="aspect-[754/460] mb-6">
                 <img
                   className="w-full h-full object-cover"
-                  src={slide.image.url}
+                  src={slide.image.formats.large.url}
                   alt=""
                 />
               </div>

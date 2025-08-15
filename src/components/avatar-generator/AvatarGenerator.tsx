@@ -178,9 +178,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 	const updateTextElement = useCallback(
 		(id: string, updates: Partial<TextElementData>) => {
 			setTextElements((prev) =>
-				prev.map((text) =>
-					text.id === id ? { ...text, ...updates } : text
-				)
+				prev.map((text) => (text.id === id ? { ...text, ...updates } : text))
 			);
 		},
 		[]
@@ -220,11 +218,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 	const handleTextDrag = useCallback(
 		(e: React.MouseEvent, textId: string) => {
 			// Chỉ cho phép drag khi text đã được select và đang trong trạng thái drag
-			if (
-				selectedTextId === textId &&
-				isDraggingText &&
-				frameRef.current
-			) {
+			if (selectedTextId === textId && isDraggingText && frameRef.current) {
 				const x = e.clientX - textDragStart.x;
 				const y = e.clientY - textDragStart.y;
 				updateTextElement(textId, { x, y });
@@ -342,9 +336,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 					<div className="flex items-center gap-3">
 						<div className="w-3 h-3 bg-[#858e36] rounded-full"></div>
 						<span>Đã tạo</span>
-						<span className="text-white font-bold text-xl">
-							1,234 Avatars
-						</span>
+						<span className="text-white font-bold text-xl">1,234 Avatars</span>
 					</div>
 				</div>
 			</div>
@@ -381,6 +373,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 						{uploadedImage && (
 							<div className="flex gap-4 mt-8">
 								<button
+									type="button"
 									onClick={resetImage}
 									className="px-8 py-3 bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-3 font-medium"
 								>
@@ -388,6 +381,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 									Tạo lại
 								</button>
 								<button
+									type="button"
 									onClick={downloadImage}
 									className="px-8 py-3 bg-[#858e36] text-white rounded-lg hover:bg-[#6b7a2b] transition-all duration-300 flex items-center gap-3 font-medium shadow-lg hover:shadow-xl"
 								>
@@ -395,6 +389,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 									Tải ảnh về
 								</button>
 								<button
+									type="button"
 									onClick={openShareDialog}
 									className="px-8 py-3 bg-white text-[#876c47] rounded-lg hover:bg-gray-100 transition-all duration-300 flex items-center gap-3 font-medium shadow-lg hover:shadow-xl"
 								>
@@ -415,9 +410,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 								onDragOver={handleDragOver}
 								onDrop={handleDrop}
 								onDragLeave={handleDragLeave}
-								onFileSelect={() =>
-									fileInputRef.current?.click()
-								}
+								onFileSelect={() => fileInputRef.current?.click()}
 							/>
 						)}
 

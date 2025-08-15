@@ -1050,11 +1050,11 @@ header .--headerRight .hotline_mobi {
   .masonry-grid {
     margin-left: -10px;
   }
-  
+
   .masonry-grid_column {
     padding-left: 10px;
   }
-  
+
   .masonry-item {
     margin-bottom: 10px;
   }
@@ -1064,11 +1064,11 @@ header .--headerRight .hotline_mobi {
   .masonry-grid {
     margin-left: -15px;
   }
-  
+
   .masonry-grid_column {
     padding-left: 15px;
   }
-  
+
   .masonry-item {
     margin-bottom: 15px;
   }
@@ -1090,5 +1090,3 @@ header .--headerRight .hotline_mobi {
 .masonry-item-extra-large {
   height: 500px;
 } /*# sourceMappingURL=style.css.map */
-
-

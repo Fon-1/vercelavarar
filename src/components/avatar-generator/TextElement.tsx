@@ -22,7 +22,7 @@ export type TextElementData = {
 	rotation: number; // Thêm thuộc tính xoay text
 };
 
-interface TextElementProps {
+type TextElementProps = {
 	textElement: TextElementData;
 	isSelected: boolean;
 	onMouseDown: (e: React.MouseEvent, textId: string) => void;
@@ -31,7 +31,7 @@ interface TextElementProps {
 	onDoubleClick: (textId: string) => void;
 	onEdit: (textId: string) => void;
 	onDelete: (textId: string) => void;
-}
+};
 
 const TextElement = memo(
 	({
@@ -63,18 +63,14 @@ const TextElement = memo(
 					? `${textElement.shadowOffsetX}px ${textElement.shadowOffsetY}px ${textElement.shadowBlur}px ${textElement.shadowColor}`
 					: undefined,
 			padding:
-				textElement.backgroundColor !== "transparent"
-					? "4px 8px"
-					: undefined,
+				textElement.backgroundColor !== "transparent" ? "4px 8px" : undefined,
 			transform: `rotate(${textElement.rotation}deg)`, // Thêm xoay text
 		};
 
 		return (
 			<div
 				className={`absolute ${
-					isSelected
-						? "cursor-move ring-2 ring-blue-500"
-						: "cursor-pointer"
+					isSelected ? "cursor-move ring-2 ring-blue-500" : "cursor-pointer"
 				}`}
 				style={{
 					left: textElement.x,
@@ -91,12 +87,14 @@ const TextElement = memo(
 				{isSelected && (
 					<div className="absolute -top-8 left-0 flex gap-1">
 						<button
+							type="button"
 							onClick={() => onEdit(textElement.id)}
 							className="px-2 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600"
 						>
 							<i className="fal fa-edit"></i>
 						</button>
 						<button
+							type="button"
 							onClick={() => onDelete(textElement.id)}
 							className="px-2 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600"
 						>

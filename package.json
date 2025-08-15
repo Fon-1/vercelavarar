@@ -30,6 +30,7 @@
     "@sentry/nextjs": "^9.40.0",
     "@t3-oss/env-nextjs": "^0.13.8",
     "@types/react-modal": "^3.16.3",
+    "antd": "^5.27.0",
     "axios": "^1.11.0",
     "daisyui": "^5.0.50",
     "next": "^15.4.2",

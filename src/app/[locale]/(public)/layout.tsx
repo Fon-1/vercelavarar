@@ -25,9 +25,9 @@ const MenuProvider = dynamic(() =>
 const EffectLogo = dynamic(() =>
   import("@/components/sections/EffectLogo").then((module) => module.EffectLogo)
 );
-const CTASection = dynamic(() =>
-  import("@/components/sections/CTASection").then((module) => module.CTASection)
-);
+// const CTASection = dynamic(() =>
+//   import("@/components/sections/CTASection").then((module) => module.CTASection)
+// );
 
 export default async function Layout(props: {
   children: React.ReactNode;
@@ -43,7 +43,7 @@ export default async function Layout(props: {
       <MenuProvider>
         <HeaderSection header={header} locale={_locale} />
         {props.children}
-        <CTASection header={header} locale={_locale} />
+        {/* <CTASection header={header} locale={_locale} /> */}
         <EffectLogo header={header} locale={_locale} />
         <FooterSection footer={footer} />
       </MenuProvider>

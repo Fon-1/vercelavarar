@@ -1090,3 +1090,12 @@ header .--headerRight .hotline_mobi {
 .masonry-item-extra-large {
   height: 500px;
 } /*# sourceMappingURL=style.css.map */
+
+/* Ẩn thanh scrollbar */
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+.scrollbar-hidden {
+  -ms-overflow-style: none; /* IE, Edge */
+  scrollbar-width: none; /* Firefox */
+}

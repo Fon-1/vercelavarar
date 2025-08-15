@@ -324,10 +324,10 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#876c47] py-8 font-svn-cera">
+    <div className="min-h-screen bg-primary py-24 font-svn-cera">
       {/* Header */}
-      <div className="text-center mb-12">
-        <div className="inline-block bg-white/10 backdrop-blur-sm text-white px-6 py-2 rounded-full text-sm font-medium mb-6 border border-white/20">
+      <div className="text-center mb-14">
+        <div className="inline-block bg-white/10 backdrop-blur-sm text-white px-4 py-2.5 rounded-[4px]  text-sm  mb-6 uppercase mb-8">
           Tạo ảnh Avatar
         </div>
         <h1 className="text-5xl font-bold text-white mb-6">

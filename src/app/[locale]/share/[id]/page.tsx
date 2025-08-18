@@ -1,15 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 // app/share/[id]/page.tsx
 
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ locale: string; id: string }> };
 
-export async function generateMetadata(props: {
-	params: { locale: string; id: string };
-}) {
-	const { locale, id } = await props.params;
-	setRequestLocale(locale);
+export async function generateMetadata(props: Props): Promise<Metadata> {
+	const { id } = await props.params;
 
 	const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/uploads/${id}.png`;
 
@@ -30,11 +28,14 @@ export async function generateMetadata(props: {
 	};
 }
 
-export default function SharePage({ params }: Props) {
+export default async function SharePage({ params }: Props) {
+	const { locale, id } = await params;
+	setRequestLocale(locale);
+
 	return (
 		<div className="flex items-center justify-center min-h-screen">
 			<img
-				src={`/uploads/${params.id}.png`}
+				src={`/uploads/${id}.png`}
 				alt="Shared avatar"
 				className="rounded-lg shadow-lg"
 			/>

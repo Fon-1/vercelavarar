@@ -5,7 +5,12 @@
 import { useRef } from "react";
 
 import type { Swiper as SwiperType } from "swiper";
-import { Autoplay, EffectCoverflow, Navigation, Pagination } from "swiper/modules";
+import {
+  Autoplay,
+  EffectCoverflow,
+  Navigation,
+  Pagination,
+} from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 type Props = {
@@ -46,9 +51,14 @@ export const ExhibitionSection = ({ home }: Props) => {
 
   return (
     <section className="exhibition-section pb-24">
-      <div className="container_frame !mb-6">
-        <div className="text-white text-3xl font-bold uppercase text-center">
-          {home?.exhibition?.title}
+      <div className="container_frame !mb-8">
+        <div className="flex justify-between gap-6 md:gap-0 md:items-end flex-col md:flex-row">
+          <div className="text-white text-3xl font-bold uppercase text-center md:text-left">
+            {home?.exhibition?.title}
+          </div>
+          <div className="w-full md:w-4/10 text-justify md:text-left text-white text-sm leading-[1.42]">
+            {home?.exhibition?.description}
+          </div>
         </div>
       </div>
 

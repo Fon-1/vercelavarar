@@ -51,7 +51,7 @@ const ImagePreview = memo(
     return (
       <div
         ref={ref}
-        className="relative w-[460px] h-[460px] bg-gradient-to-br from-white/10 to-white/5 rounded-2xl overflow-hidden border-2 border-dashed border-white/30 shadow-2xl backdrop-blur-sm"
+        className="relative w-full h-[380px] bg-gradient-to-b from-[#F5F0E9] to-[#C3AD93] rounded-[3.29px] overflow-hidden  shadow-2xl backdrop-blur-sm"
       >
         {uploadedImage
 ? (
@@ -79,12 +79,14 @@ const ImagePreview = memo(
         )
 : (
           <div className="flex flex-col items-center justify-center h-full text-white/60">
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 mb-4">
-              <i className="fal fa-image text-6xl text-white/40"></i>
+            <div className="bg-primary/10 w-14 h-14 flex items-center justify-center   p-3 rounded-[4px] border border-primary/20 mb-4">
+              <i className="fal fa-image   text-primary"></i>
             </div>
-            <p className="text-lg font-medium">Chưa có ảnh</p>
-            <p className="text-sm text-white/40 mt-2">
-              Kéo thả hoặc chọn ảnh để bắt đầu
+            <p className="text-sm font-bold text-primary">Chưa có ảnh</p>
+            <p className="text-sm text-primary text-center mt-2">
+              Kéo thả hoặc chọn ảnh
+              <br />
+               để bắt đầu
             </p>
           </div>
         )}

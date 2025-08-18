@@ -17,8 +17,29 @@ export const HeaderSection = memo(({ header, locale }: Props) => {
   const path = usePathname();
   const { isMenuOpen, toggleMenu, closeMenu } = useMenu();
 
+  // Check if current page is a news detail page
+  const isNewsDetailPage = () => {
+    // Method 1: Check for pageNewsDetail class in DOM
+    const hasNewsDetailClass =
+      typeof document !== "undefined" &&
+      document.querySelector(".pageNewsDetail");
+
+    // Method 2: Check path structure
+    const pathWithoutLocale = path.replace(/^\/[a-z]{2}/, "") || path;
+    const isDetailPageByPath =
+      /^\/[^/]+$/.test(pathWithoutLocale) &&
+      pathWithoutLocale !== "/" &&
+      pathWithoutLocale !== "" &&
+      pathWithoutLocale !== "/cungvietnamkientaotuonglaibenvung" &&
+      pathWithoutLocale !== "/avatar-generator";
+
+    // Return true if either method detects news detail page
+    return !!hasNewsDetailClass || isDetailPageByPath;
+  };
+
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const [lastScrollTop, setLastScrollTop] = useState(0);
+  const [isNewsDetail, setIsNewsDetail] = useState(false);
 
   // Static data to replace PHP variables
   const staticData = {
@@ -42,6 +63,30 @@ export const HeaderSection = memo(({ header, locale }: Props) => {
     }
     closeMenu();
   };
+
+  // Check if current page is news detail page on mount and path change
+  useEffect(() => {
+    const checkNewsDetailPage = () => {
+      const hasNewsDetailClass = document.querySelector(".pageNewsDetail");
+      const pathWithoutLocale = path.replace(/^\/[a-z]{2}/, "") || path;
+      const isDetailPageByPath =
+        /^\/[^/]+$/.test(pathWithoutLocale) &&
+        pathWithoutLocale !== "/" &&
+        pathWithoutLocale !== "" &&
+        pathWithoutLocale !== "/cungvietnamkientaotuonglaibenvung" &&
+        pathWithoutLocale !== "/avatar-generator";
+
+      const isNewsDetailResult = !!hasNewsDetailClass || isDetailPageByPath;
+
+      setIsNewsDetail(isNewsDetailResult);
+    };
+
+    // Check immediately and after a short delay for DOM to be ready
+    checkNewsDetailPage();
+    const timer = setTimeout(checkNewsDetailPage, 100);
+
+    return () => clearTimeout(timer);
+  }, [path]);
 
   // Handle scroll events for header hide/show
   useEffect(() => {
@@ -111,10 +156,23 @@ export const HeaderSection = memo(({ header, locale }: Props) => {
                     <span>Menu</span>
                   </div>
                 </button>
-              ) : (
+              ) : !isNewsDetailPage() ? (
                 <Link
                   locale={locale}
                   href={staticData.vr360_link}
+                  className="relative "
+                >
+                  <img
+                    src={header?.logo?.url}
+                    alt=""
+                    className="object-contain cursor-pointer pointer-events-auto transition-all h-11 w-auto duration-800 ease-in-out"
+                  />
+                </Link>
+              ) : null}
+              {isNewsDetail && (
+                <Link
+                  locale={locale}
+                  href="/cungvietnamkientaotuonglaibenvung"
                   className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
                 >
                   <svg
@@ -129,9 +187,6 @@ export const HeaderSection = memo(({ header, locale }: Props) => {
                       fill="white"
                     />
                   </svg>
-                  <div className="hidden md:block">
-                    {header?.title_btn_back}
-                  </div>
                 </Link>
               )}
             </div>

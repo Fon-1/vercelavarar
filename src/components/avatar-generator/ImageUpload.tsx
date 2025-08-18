@@ -18,14 +18,14 @@ const ImageUpload = memo(
 		onFileSelect,
 	}: ImageUploadProps & { ref?: React.RefObject<HTMLDivElement | null> }) => {
 		return (
-			<div className="bg-white/10 backdrop-blur-sm p-8 rounded-xl shadow-xl border border-white/20">
-				<h3 className="text-xl font-semibold mb-6 flex items-center gap-3 text-white">
-					<i className="fal fa-cloud-upload-alt text-[#858e36] text-2xl"></i>
+			<div className="bg-[#77613F] h-full flex flex-col w-[380px] backdrop-blur-[54px] px-6 py-4 rounded-[4px]">
+				<h3 className="text-base font-bold mb-6 flex items-center gap-3 text-white">
+					<i className="fal fa-cloud-upload-alt text-white text-2xl"></i>
 					Tải ảnh lên
 				</h3>
 				<div
 					ref={ref}
-					className={`border-2 border-dashed rounded-xl p-10 text-center transition-all duration-300 ${
+					className={`border-2 flex-1 flex items-center justify-center flex-col border-dashed border-white/20 rounded-xl p-10 text-center transition-all duration-300 ${
 						isDragOver
 							? "border-[#858e36] bg-[#858e36]/20 backdrop-blur-sm"
 							: "border-white/30 hover:border-white/50"
@@ -38,14 +38,15 @@ const ImageUpload = memo(
 					<p className="text-white/80 text-lg mb-4">
 						Kéo thả ảnh vào đây hoặc
 {" "}
-						<span className="text-[#858e36] font-semibold">chọn file</span>
+						<span className="text-white font-semibold">chọn file</span>
 					</p>
 					<button
 						type="button"
 						onClick={onFileSelect}
-						className="mt-6 px-8 py-4 bg-[#858e36] text-white rounded-lg hover:bg-[#6b7a2b] transition-all duration-300 flex items-center gap-3 mx-auto font-medium shadow-lg hover:shadow-xl"
+						className="h-10 flex items-center cursor-pointer hover:bg-white/80 transition-all duration-300 gap-2.5 text-primary text-sm font-bold rounded-[2px] bg-white mx-auto px-5 uppercase "
 					>
 						<i className="fal fa-folder-open text-lg"></i>
+
 						Chọn ảnh
 					</button>
 				</div>

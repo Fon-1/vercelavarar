@@ -3,7 +3,7 @@
 
 import type { Swiper as SwiperType } from "swiper";
 import React, { useRef } from "react";
-import { Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 // Import Swiper styles
@@ -39,9 +39,14 @@ export const GiftSection = ({ home }: Props) => {
 
         <div className="swiper gift-swiper relative w-full">
           <Swiper
-            modules={[Navigation]}
+            modules={[Navigation, Autoplay]}
             slidesPerView={4}
             spaceBetween={44}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+            }}
+            speed={1000}
             loop={true}
             onSwiper={(swiper: SwiperType) => {
               swiperRef.current = swiper;

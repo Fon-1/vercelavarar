@@ -10,12 +10,10 @@ import {
 	Select,
 	Slider,
 	Space,
-	Typography,
 } from "antd";
 import { memo, useState } from "react";
 
 const { Panel } = Collapse;
-const { Text } = Typography;
 
 export const FONT_FAMILIES = [
 	"Arial",
@@ -98,27 +96,27 @@ const TextControls = memo(
 		return (
 			<div className="space-y-6">
 				{/* Form thêm văn bản mới */}
-				<div className="bg-white/5 border border-white/20 rounded-lg p-4">
-					<h4 className="text-sm font-medium text-white mb-4 flex items-center gap-3">
-						<i className="fal fa-plus text-[#858e36] text-lg"></i>
+				<div className="">
+					{/* <h4 className="text-sm font-medium text-white mb-4 flex items-center gap-3 bg-white/10 backdrop-blur-[24px] px-4 py-2 rounded-[2px] border border-white/20 justify-center">
+						<i className="fal fa-plus text-white text-[9px]"></i>
 						Thêm văn bản mới
-					</h4>
+					</h4> */}
 
 					{/* Input văn bản */}
 					<div className="mb-4">
-						<Text className="text-white/70 text-xs mb-2 block">Văn bản</Text>
+						<div className="!text-white/70 text-xs mb-2 block">Văn bản đã thêm</div>
 						<Input
-							placeholder="Nhập văn bản..."
+							placeholder="Văn bản mới!..."
 							value={newTextData.text}
 							onChange={(e) => handleNewTextChange("text", e.target.value)}
-							className="bg-white/10 border-white/30 text-white placeholder-white/50"
+							className="!bg-white/10 !text-sm !border-white/20 !h-9 !rounded-[2px] !text-white !placeholder-white/50"
 						/>
 					</div>
 
 					{/* Cấu hình nhanh cho văn bản mới */}
 					<div className="grid grid-cols-2 gap-3 mb-4">
 						<div>
-							<Text className="text-white/70 text-xs mb-2 block">Cỡ chữ</Text>
+							<div className="text-white/70 text-xs mb-2 block">Cỡ chữ</div>
 							<Input
 								type="number"
 								min={8}
@@ -130,15 +128,15 @@ const TextControls = memo(
 										Number.parseInt(e.target.value, 10)
 									)
 								}
-								className="bg-white/10 border-white/30 text-white"
+								className="!bg-white/10 !border-white/30 !rounded-[2px] !text-white"
 							/>
 						</div>
 						<div>
-							<Text className="text-white/70 text-xs mb-2 block">Font</Text>
+							<div className="text-white/70 text-xs mb-2 block">Font</div>
 							<Select
 								value={newTextData.fontFamily}
 								onChange={(value) => handleNewTextChange("fontFamily", value)}
-								className="w-full"
+								className="!bg-white/10 !border-white/30 !w-full !rounded-[2px] !text-white"
 								options={FONT_FAMILIES.map((font) => ({
 									label: font,
 									value: font,
@@ -151,17 +149,21 @@ const TextControls = memo(
 					{/* Màu sắc nhanh */}
 					<div className="grid grid-cols-2 gap-3 mb-4">
 						<div>
-							<Text className="text-white/50 text-xs mb-1 block">Màu chữ</Text>
-							<ColorPicker
-								value={newTextData.color}
-								onChange={(color) =>
-									handleNewTextChange("color", color.toHexString())
-								}
-								className="w-full"
-							/>
+							<div className="text-white/50 text-xs mb-1 block">Màu chữ</div>
+							<div className="w-full flex items-center gap-2 bg-white/10 backdrop-blur-[24px]  rounded-[2px] border border-white/20">
+								<ColorPicker
+									value={newTextData.color}
+									onChange={(color) =>
+										handleNewTextChange("color", color.toHexString())
+									}
+									className="w-max !bg-transparent !border-none"
+								/>
+								<span className="text-white text-xs">{newTextData.color}</span>
+							</div>
 						</div>
 						<div>
-							<Text className="text-white/50 text-xs mb-1 block">Màu nền</Text>
+							<div className="text-white/50 text-xs mb-1 block">Màu nền</div>
+							<div className="w-full flex items-center gap-2 bg-white/10 backdrop-blur-[24px]  rounded-[2px] border border-white/20">
 							<ColorPicker
 								value={
 									newTextData.backgroundColor === "transparent"
@@ -176,8 +178,10 @@ const TextControls = memo(
 											: color.toHexString()
 									)
 								}
-								className="w-full"
+								className="w-max !bg-transparent !border-none"
 							/>
+							<span className="text-white text-xs">{newTextData.backgroundColor}</span>
+							</div>
 						</div>
 					</div>
 
@@ -186,8 +190,8 @@ const TextControls = memo(
 						type="primary"
 						onClick={handleAddText}
 						disabled={!newTextData.text.trim()}
-						className="w-full bg-[#858e36] border-[#858e36] hover:bg-[#6b7a2b] hover:border-[#6b7a2b]"
-						icon={<i className="fal fa-plus"></i>}
+						className="!text-sm font-medium !text-white !w-full flex items-center gap-3 !bg-white/10 !backdrop-blur-[24px] px-4 py-2 !rounded-[2px] border !border-white/20 justify-center"
+						icon={<i className="fal fa-plus text-[9px]"></i>}
 					>
 						Thêm văn bản
 					</Button>
@@ -238,13 +242,13 @@ const TextControls = memo(
 									// onClick={() => }
 								>
 									{/* Form cấu hình văn bản */}
-									<div className="space-y-4 pt-2">
+									<div className="space-y-4 ">
 										{/* Font Size & Family */}
 										<div className="grid grid-cols-2 gap-3">
 											<div>
-												<Text className="text-white/70 text-xs mb-2 block">
+												<div className="text-white/70 text-xs mb-2 block">
 													Cỡ chữ
-												</Text>
+												</div>
 												<Input
 													type="number"
 													min={8}
@@ -255,13 +259,13 @@ const TextControls = memo(
 															fontSize: Number.parseInt(e.target.value, 10),
 														})
 													}
-													className="bg-white/10 border-white/30 text-white"
+													className="!bg-white/10 !border-white/30 !rounded-[2px] !text-white"
 												/>
 											</div>
 											<div>
-												<Text className="text-white/70 text-xs mb-2 block">
+												<div className="text-white/70 text-xs mb-2 block">
 													Font
-												</Text>
+												</div>
 												<Select
 													value={textElement.fontFamily}
 													onChange={(value) =>
@@ -269,7 +273,7 @@ const TextControls = memo(
 															fontFamily: value,
 														})
 													}
-													className="w-full"
+													className="!bg-white/10 !w-full !border-white/30 !rounded-[2px] !text-white"
 													options={FONT_FAMILIES.map((font) => ({
 														label: font,
 														value: font,
@@ -281,9 +285,9 @@ const TextControls = memo(
 
 										{/* Text Style Buttons */}
 										<div>
-											<Text className="text-white/70 text-xs mb-2 block">
+											<div className="text-white/70 text-xs mb-2 block">
 												Kiểu chữ
-											</Text>
+											</div>
 											<Space>
 												<Button
 													type={
@@ -302,11 +306,15 @@ const TextControls = memo(
 													}
 													className={
 														textElement.fontWeight === "bold"
-															? "bg-[#858e36] border-[#858e36]"
-															: ""
+															? "!bg-transparent !p-0"
+															: "!bg-primary/70 !p-0"
 													}
 												>
-													B
+													<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M7 5H11.5C13.433 5 15 6.567 15 8.5V8.5C15 10.433 13.433 12 11.5 12H7V5Z" stroke="white" stroke-width="1.5" stroke-linejoin="round" />
+													<path d="M7 12H13.5C15.433 12 17 13.567 17 15.5V15.5C17 17.433 15.433 19 13.5 19H7V12Z" stroke="white" stroke-width="1.5" stroke-linejoin="round" />
+													</svg>
+
 												</Button>
 												<Button
 													type={
@@ -325,11 +333,16 @@ const TextControls = memo(
 													}
 													className={
 														textElement.fontStyle === "italic"
-															? "bg-[#858e36] border-[#858e36]"
-															: ""
+															? "!bg-transparent !p-0"
+															: "!bg-primary/70 !p-0"
 													}
 												>
-													I
+													<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M12 5H16" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+													<path d="M14 5L10 19" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+													<path d="M8 19H12" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+													</svg>
+
 												</Button>
 												<Button
 													type={
@@ -348,25 +361,27 @@ const TextControls = memo(
 													}
 													className={
 														textElement.textDecoration === "underline"
-															? "bg-[#858e36] border-[#858e36]"
-															: ""
+															? "!bg-transparent !p-0"
+															: "!bg-primary/70 !p-0"
 													}
 												>
-													U
+														<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M5 20H19" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+														<path d="M7 4V11C7 13.7614 9.23858 16 12 16V16C14.7614 16 17 13.7614 17 11V4" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+														</svg>
+
 												</Button>
 											</Space>
 										</div>
 
 										{/* Color Controls */}
 										<div>
-											<Text className="text-white/70 text-xs mb-2 block">
-												Màu sắc
-											</Text>
 											<div className="grid grid-cols-2 gap-3">
 												<div>
-													<Text className="text-white/50 text-xs mb-1 block">
-														Chữ
-													</Text>
+													<div className="text-white/50 text-xs mb-1 block">
+														Màu chữ
+													</div>
+													<div className="w-full flex items-center gap-2 bg-white/10 backdrop-blur-[24px]  rounded-[2px] border border-white/20">
 													<ColorPicker
 														value={textElement.color}
 														onChange={(color) =>
@@ -374,13 +389,16 @@ const TextControls = memo(
 																color: color.toHexString(),
 															})
 														}
-														className="w-full"
+														className="w-max !bg-transparent !border-none"
 													/>
+													<span className="text-white text-xs">{textElement.color}</span>
+													</div>
 												</div>
 												<div>
-													<Text className="text-white/50 text-xs mb-1 block">
-														Nền
-													</Text>
+													<div className="text-white/50 text-xs mb-1 block">
+														Màu nền
+													</div>
+													<div className="w-full flex items-center gap-2 bg-white/10 backdrop-blur-[24px]  rounded-[2px] border border-white/20">
 													<ColorPicker
 														value={
 															textElement.backgroundColor === "transparent"
@@ -395,17 +413,19 @@ const TextControls = memo(
 																		: color.toHexString(),
 															})
 														}
-														className="w-full"
+														className="w-max !bg-transparent !border-none"
 													/>
+													<span className="text-white text-xs">{textElement.backgroundColor}</span>
+													</div>
 												</div>
 											</div>
 										</div>
 
 										{/* Text Rotation Control */}
 										<div>
-											<Text className="text-white/70 text-xs mb-2 block">
+											<div className="text-white/70 text-xs mb-2 block">
 												{`Xoay văn bản: ${textElement.rotation}°`}
-											</Text>
+											</div>
 											<Slider
 												min={-180}
 												max={180}
@@ -428,14 +448,15 @@ const TextControls = memo(
 
 										{/* Text Shadow Settings */}
 										<div>
-											<Text className="text-white/70 text-xs mb-2 block">
-												Hiệu ứng bóng đổ (text-shadow)
-											</Text>
+											<div className="text-white/70 text-xs mb-2 uppercase">
+												Hiệu ứng bóng đổ
+											</div>
 											<div className="grid grid-cols-2 gap-3">
 												<div>
-													<Text className="text-white/50 text-xs mb-1 block">
+													<div className="text-white/50 text-xs mb-1 block">
 														Màu bóng
-													</Text>
+													</div>
+													<div className="w-full flex items-center gap-2 bg-white/10 backdrop-blur-[24px]  rounded-[2px] border border-white/20">
 													<ColorPicker
 														value={
 															textElement.shadowColor === "transparent"
@@ -450,13 +471,16 @@ const TextControls = memo(
 																		: color.toHexString(),
 															})
 														}
-														className="w-full"
+														className="w-max !bg-transparent !border-none"
 													/>
+													<span className="text-white text-xs">{textElement.shadowColor}</span>
+													</div>
 												</div>
 												<div>
-													<Text className="text-white/50 text-xs mb-1 block">
+													<div className="text-white/50 text-xs mb-1 block">
 														Độ mờ
-													</Text>
+													</div>
+													<div className="w-full flex items-center gap-2 bg-white/10 backdrop-blur-[24px]  rounded-[2px] border border-white/20">
 													<Input
 														type="number"
 														min={0}
@@ -468,16 +492,17 @@ const TextControls = memo(
 																shadowBlur: Number.parseInt(e.target.value, 10),
 															})
 														}
-														className="bg-white/10 border-white/30 text-white placeholder-white/50"
+														className="w-max !bg-transparent !border-none"
 													/>
+													</div>
 												</div>
 											</div>
 											{/* Shadow Offset Controls */}
 											<div className="grid grid-cols-2 gap-3 mt-3">
 												<div>
-													<Text className="text-white/50 text-xs mb-1 block">
+													<div className="text-white/50 text-xs mb-1 block">
 														Offset X
-													</Text>
+													</div>
 													<Input
 														type="number"
 														min={-50}
@@ -492,13 +517,13 @@ const TextControls = memo(
 																),
 															})
 														}
-														className="bg-white/10 border-white/30 text-white placeholder-white/50"
+														className="w-full flex items-center gap-2 !bg-white/10 backdrop-blur-[24px]  !rounded-[2px] border !border-white/20"
 													/>
 												</div>
 												<div>
-													<Text className="text-white/50 text-xs mb-1 block">
+													<div className="text-white/50 text-xs mb-1 block">
 														Offset Y
-													</Text>
+													</div>
 													<Input
 														type="number"
 														min={-50}
@@ -513,7 +538,7 @@ const TextControls = memo(
 																),
 															})
 														}
-														className="bg-white/10 border-white/30 text-white placeholder-white/50"
+														className="w-full flex items-center gap-2 !bg-white/10 backdrop-blur-[24px]  !rounded-[2px] border !border-white/20"
 													/>
 												</div>
 											</div>

@@ -45,14 +45,14 @@ const TabbedControls = memo(
     onUpdateText,
   }: TabbedControlsProps) => {
     return (
-      <div className="bg-white/10 backdrop-blur-sm rounded-xl shadow-xl overflow-hidden border border-white/20">
+      <div className="bg-[#77613F] w-[380px] rounded-[4px]  overflow-hidden border border-white/20">
         {/* Tab Navigation */}
-        <div className="flex border-b border-white/20">
+        <div className="flex ">
           <button
             onClick={() => onTabChange("image")}
-            className={`flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 ${
+            className={`flex-1 px-6 py-4 text-sm font-bold text-lg transition-all duration-300 ${
               activeTab === "image"
-                ? "text-[#858e36] border-b-2 border-[#858e36] bg-white/20"
+                ? "text-white border-b-2 border-white bg-white/20"
                 : "text-white/70 hover:text-white hover:bg-white/10"
             }`}
           >
@@ -61,9 +61,9 @@ const TabbedControls = memo(
           </button>
           <button
             onClick={() => onTabChange("text")}
-            className={`flex-1 px-6 py-4 text-sm font-medium transition-all duration-300 ${
+            className={`flex-1 px-6 py-4 text-sm font-bold text-lg transition-all duration-300 ${
               activeTab === "text"
-                ? "text-[#858e36] border-b-2 border-[#858e36] bg-white/20"
+                ? "text-white border-b-2 border-white bg-white/20"
                 : "text-white/70 hover:text-white hover:bg-white/10"
             }`}
           >

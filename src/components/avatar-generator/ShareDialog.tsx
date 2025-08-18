@@ -32,18 +32,18 @@ const ShareDialog = memo(
 		}
 
 		return (
-			<div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50">
-				<div className="bg-[#876c47] rounded-2xl w-[600px] max-h-[90vh] overflow-y-auto border border-white/20 shadow-2xl">
+			<div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50000000">
+				<div className="bg-[#836D4C]  w-[600px] max-h-[90vh] overflow-y-auto border border-white/20 shadow-2xl">
 					{/* Header */}
-					<div className="p-8 border-b border-white/20">
+					<div className="py-4 px-8 border-b border-white/20">
 						<div className="flex items-center justify-between">
-							<h3 className="text-2xl font-semibold text-white">
+							<div className="text-lg font-semibold text-white">
 								Chia sẻ Avatar
-							</h3>
+							</div>
 							<button
 								type="button"
 								onClick={onClose}
-								className="text-white/60 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg"
+								className="text-white/60 cursor-pointer hover:text-white transition-colors p-2  rounded-lg"
 							>
 								<i className="fal fa-times text-2xl"></i>
 							</button>
@@ -54,14 +54,14 @@ const ShareDialog = memo(
 					<div className="p-8 space-y-8">
 						{/* Preview Image */}
 						<div className="text-center">
-							<h4 className="text-sm font-medium text-white/80 mb-4">
+							<div className="text-base font-medium text-white/80 mb-4">
 								Ảnh preview đã tạo
-							</h4>
+							</div>
 							{imageData && (
 								<img
 									src={imageData}
 									alt="Avatar Preview"
-									className="w-56 h-56 object-cover rounded-2xl border-2 border-white/30 mx-auto shadow-xl"
+									className="w-56 h-56 object-cover bg-gradient-to-b from-[#F5F0E9] to-[#C3AD93]  border-2 border-white/30 mx-auto shadow-xl"
 								/>
 							)}
 						</div>
@@ -71,13 +71,13 @@ const ShareDialog = memo(
 							<button
 								type="button"
 								onClick={onDownloadFrame}
-								className="px-8 py-4 bg-[#858e36] text-white rounded-xl hover:bg-[#6b7a2b] transition-all duration-300 flex items-center gap-3 mx-auto font-medium shadow-lg hover:shadow-xl"
+								className="px-4 py-4 h-11 cursor-pointer text-sm  text-white rounded-[2px] hover:bg-[#6b7a2b] transition-all duration-300 flex items-center gap-3 mx-auto border border-[rgba(238,246,231,0.2)] hover:shadow-xl"
 							>
-								<i className="fal fa-download text-lg"></i>
+								<i className="fal fa-download "></i>
 								Tải về Cover Frame
 							</button>
 							<p className="text-xs text-white/60 mt-3">
-								Để họ tự tạo theo ý họ
+							Thoả sức sáng tạp cùng MG
 							</p>
 						</div>
 
@@ -92,9 +92,9 @@ const ShareDialog = memo(
 										type="button"
 										key={channel.name}
 										onClick={() => onShareToSocial(channel.name)}
-										className={`p-5 rounded-xl text-white transition-all duration-300 hover:opacity-80 hover:scale-105 ${channel.color} shadow-lg hover:shadow-xl`}
+										className={`p-5 h-10 rounded-[2px] bg-white/10 flex items-center gap-2 justify-center border border-white/20 cursor-pointer uppercase backdrop-blur-[24px] text-white transition-all duration-300 hover:opacity-80 hover:scale-105 ${channel.color} shadow-lg hover:shadow-xl`}
 									>
-										<i className={`${channel.icon} text-3xl mb-3 block`}></i>
+										<i className={`${channel.icon} block`}></i>
 										<span className="text-sm font-medium">{channel.name}</span>
 									</button>
 								))}
@@ -102,15 +102,15 @@ const ShareDialog = memo(
 						</div>
 
 						{/* Hashtags Info */}
-						<div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20">
-							<h4 className="text-sm font-medium text-white mb-3">
+						<div className="">
+							<h4 className="text-base text-white mb-2">
 								Hashtags sẽ được tự động thêm:
 							</h4>
-							<div className="flex flex-wrap gap-3">
-								<span className="px-3 py-2 bg-[#858e36]/20 text-[#858e36] text-sm rounded-lg border border-[#858e36]/30">
+							<div className="flex flex-wrap gap-2">
+								<span className="px-3 h-9 py-2 bg-white/20 text-white/60 backdrop-blur-[24px] text-sm rounded-[2px] border border-[#858e36]/30">
 									#MasteriseGroup
 								</span>
-								<span className="px-3 py-2 bg-[#858e36]/20 text-[#858e36] text-sm rounded-lg border border-[#858e36]/30">
+								<span className="px-3 h-9 py-2 bg-white/20 text-white/60 backdrop-blur-[24px] text-sm rounded-[2px] border border-[#858e36]/30">
 									#cungVietNamkientaotuonglaibenvung
 								</span>
 							</div>

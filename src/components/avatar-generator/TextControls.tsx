@@ -307,8 +307,8 @@ const TextControls = memo(
 													}
 												>
 													<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<path d="M7 5H11.5C13.433 5 15 6.567 15 8.5V8.5C15 10.433 13.433 12 11.5 12H7V5Z" stroke="white" stroke-width="1.5" stroke-linejoin="round" />
-													<path d="M7 12H13.5C15.433 12 17 13.567 17 15.5V15.5C17 17.433 15.433 19 13.5 19H7V12Z" stroke="white" stroke-width="1.5" stroke-linejoin="round" />
+													<path d="M7 5H11.5C13.433 5 15 6.567 15 8.5V8.5C15 10.433 13.433 12 11.5 12H7V5Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round" />
+													<path d="M7 12H13.5C15.433 12 17 13.567 17 15.5V15.5C17 17.433 15.433 19 13.5 19H7V12Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round" />
 													</svg>
 
 												</Button>
@@ -334,9 +334,9 @@ const TextControls = memo(
 													}
 												>
 													<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<path d="M12 5H16" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-													<path d="M14 5L10 19" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-													<path d="M8 19H12" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+													<path d="M12 5H16" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+													<path d="M14 5L10 19" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+													<path d="M8 19H12" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
 													</svg>
 
 												</Button>
@@ -362,8 +362,8 @@ const TextControls = memo(
 													}
 												>
 														<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-														<path d="M5 20H19" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-														<path d="M7 4V11C7 13.7614 9.23858 16 12 16V16C14.7614 16 17 13.7614 17 11V4" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+														<path d="M5 20H19" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+														<path d="M7 4V11C7 13.7614 9.23858 16 12 16V16C14.7614 16 17 13.7614 17 11V4" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
 														</svg>
 
 												</Button>

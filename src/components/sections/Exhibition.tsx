@@ -134,9 +134,9 @@ export const ExhibitionSection = ({ home }: Props) => {
                   alt=""
                 />
               </div>
-              <div className="text-2xl text-white font-medium uppercase text-center">
+              {/* <div className="text-2xl text-white font-medium uppercase text-center">
                 {slide.title}
-              </div>
+              </div> */}
             </SwiperSlide>
           ))}
         </Swiper>

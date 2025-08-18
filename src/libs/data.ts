@@ -37,6 +37,11 @@ export async function getHomePage2(locale2: string) {
   return data.data;
 }
 
+export async function getAvatarPage(locale3: string) {
+  const { data } = await BaseXHR.$get("/api/avatars", { locale3 });
+  return data.data;
+}
+
 export async function getNewsDetail(locale: string, id: string) {
   const { data } = await BaseXHR.$get(`/api/posts/${id}?populate=*`, {
     locale,

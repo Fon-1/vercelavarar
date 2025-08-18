@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-
 "use client";
 
 import type { TextElementData } from "./TextElement";
@@ -301,70 +300,68 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 	}, []);
 
 	return (
-		<div className="min-h-screen bg-primary py-24 font-svn-cera">
-	      {/* Header */}
-	      <div className="text-center mb-14">
-	        <div className="inline-block bg-white/10 backdrop-blur-sm text-white px-4 py-2.5 rounded-[4px]  text-sm  mb-6 uppercase mb-8">
-	          Tạo ảnh Avatar
-	        </div>
-	        <div className="flex mx-auto text-white justify-center mb-6 items-center gap-2 text-2xl md:text-4xl font-bold leading-[1.3] uppercase">
-	          một việt nam
-	          <img src="/assets/images/img-star-1.png" alt="" />
-	          triệu khát vọng
-	        </div>
-	        <div className="text-white w-full md:w-4/10 mx-auto mb-6 text-base leading-[1.3]">
-	          Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay cùng
-	          Masterise Group xây dựng Việt Nam bền vững.
-	        </div>
-	        <div className="flex justify-center items-center gap-8 text-white/80">
-	          <div className="flex items-center gap-3">
-	            <div className="w-3 h-3 flex-none bg-[#00DF38] border border-white rounded-full"></div>
-	            <span className="text-white text-base">Đã tạo:</span>
-	            <span className="text-white font-bold text-lg">1,234 Avatars</span>
-	          </div>
-	        </div>
-	      </div>
+		<div className="min-h-screen bg-[#876c47] py-8 font-svn-cera">
+			{/* Header */}
+			<div className="text-center mb-14">
+				<div className="inline-block bg-white/10 backdrop-blur-sm text-white px-4 py-2.5 rounded-[4px]  text-sm  mb-6 uppercase mb-8">
+					Tạo ảnh Avatar
+				</div>
+				<div className="flex mx-auto text-white justify-center mb-6 items-center gap-2 text-2xl md:text-4xl font-bold leading-[1.3] uppercase">
+					một việt nam
+					<img src="/assets/images/img-star-1.png" alt="" />
+					triệu khát vọng
+				</div>
+				<div className="text-white w-full md:w-4/10 mx-auto mb-6 text-base leading-[1.3]">
+					Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay cùng
+					Masterise Group xây dựng Việt Nam bền vững.
+				</div>
+				<div className="flex justify-center items-center gap-8 text-white/80">
+					<div className="flex items-center gap-3">
+						<div className="w-3 h-3 flex-none bg-[#00DF38] border border-white rounded-full"></div>
+						<span className="text-white text-base">Đã tạo:</span>
+						<span className="text-white font-bold text-lg">1,234 Avatars</span>
+					</div>
+				</div>
+			</div>
 			{/* Main Content - Two Column Layout */}
 			<div className="container_frame mx-auto px-4">
 				<div className="flex flex-col md:flex-row gap-20 mx-auto  justify-center">
-          		{/* Preview Section - Sticky */}
-          				<div className="w-full md:w-[380px] w-[460px] h-[460px] rounded-2xl overflow-hidden border-2 border-dashed border-white/30 shadow-2xl backdrop-blur-sm">
-							<ImagePreview
-								ref={frameRef}
-								uploadedImage={uploadedImage}
-								imageScale={imageScale}
-								imageRotation={imageRotation}
-								imageFlip={imageFlip}
-								imagePosition={imagePosition}
-								textElements={textElements}
-								selectedTextId={selectedTextId}
-								onMouseDown={handleMouseDown}
-								onMouseMove={handleMouseMove}
-								onMouseUp={handleMouseUp}
-								onTouchStart={handleTouchStart}
-								onTouchMove={handleTouchMove}
-								onTouchEnd={handleTouchEnd}
-								onTextMouseDown={handleTextDragStart}
-								onTextDoubleClick={startTextEditing}
-								onTextEdit={startTextEditing}
-								onTextDelete={deleteTextElement}
-								onTextUpdate={(data) => {
-									setTextElements((prev) =>
-										prev.map((item) =>
-											item.id === data.id ? { ...item, ...data } : item
-										)
-									);
-								}}
-							/>
-						</div>
+					<div className="w-full md:w-[380px]">
+						<ImagePreview
+							ref={frameRef}
+							uploadedImage={uploadedImage}
+							imageScale={imageScale}
+							imageRotation={imageRotation}
+							imageFlip={imageFlip}
+							imagePosition={imagePosition}
+							textElements={textElements}
+							selectedTextId={selectedTextId}
+							onMouseDown={handleMouseDown}
+							onMouseMove={handleMouseMove}
+							onMouseUp={handleMouseUp}
+							onTouchStart={handleTouchStart}
+							onTouchMove={handleTouchMove}
+							onTouchEnd={handleTouchEnd}
+							onTextMouseDown={handleTextDragStart}
+							onTextDoubleClick={startTextEditing}
+							onTextEdit={startTextEditing}
+							onTextDelete={deleteTextElement}
+							onTextUpdate={(data) => {
+								setTextElements((prev) =>
+									prev.map((item) =>
+										item.id === data.id ? { ...item, ...data } : item
+									)
+								);
+							}}
+						/>
 
 						{/* Action buttons below preview */}
 						{uploadedImage && (
-							<div className="flex justify-center  gap-4 mt-8">
+							<div className="flex gap-4 mt-8">
 								<button
 									type="button"
 									onClick={resetImage}
-									className="px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase h-auto"
+									className="px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase"
 								>
 									<i className="fal fa-redo text-lg"></i>
 									Tạo lại
@@ -380,7 +377,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 								<Button
 									loading={isSharing}
 									onClick={openShareDialog}
-									className="h-auto px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase"
+									className="px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase h-auto"
 								>
 									<i className="fal fa-share text-lg"></i>
 									Chia sẻ
@@ -390,7 +387,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 					</div>
 
 					{/* Controls Section */}
-					<div className="flex-1 max-w-lg space-y-6">
+					<div className="">
 						{/* Upload Section - Only show when no image */}
 						{!uploadedImage && (
 							<ImageUpload

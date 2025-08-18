@@ -97,7 +97,7 @@ const TabbedControls = memo(
 						/>
 					)}
 				</div>
-			</div>
+      </div>
 		);
 	}
 );

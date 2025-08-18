@@ -45,6 +45,7 @@ export async function POST(req: Request) {
 		const url = `/uploads/${filename}`;
 		return NextResponse.json({ success: true, url, filename });
 	} catch (error: any) {
+		console.log("error :", error);
 		return NextResponse.json({ error: error.message }, { status: 500 });
 	}
 }

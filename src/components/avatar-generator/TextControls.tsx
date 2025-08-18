@@ -15,6 +15,27 @@ import { memo, useState } from "react";
 
 const { Panel } = Collapse;
 
+const DEFAULT = {
+	text: "",
+	x: 100, // Thêm vị trí X
+	y: 100, // Thêm vị trí Y
+	fontSize: 24,
+	fontFamily: "Arial",
+	fontWeight: "normal" as const,
+	fontStyle: "normal" as const,
+	textDecoration: "none" as const,
+	textAlign: "center" as const,
+	letterSpacing: 0,
+	lineHeight: 1.2,
+	color: "#000000",
+	backgroundColor: "transparent",
+	shadowColor: "transparent",
+	shadowBlur: 0,
+	shadowOffsetX: 0,
+	shadowOffsetY: 0,
+	rotation: 0, // Thêm thuộc tính xoay
+};
+
 export const FONT_FAMILIES = [
 	"Arial",
 	"Google Sans",
@@ -48,38 +69,13 @@ const TextControls = memo(
 		onDeleteText,
 		onUpdateText,
 	}: TextControlsProps) => {
-		// const selectedText = textElements.find((t) => t.id === selectedTextId);
-
-		// State cho form thêm văn bản mới
-		const [newTextData, setNewTextData] = useState({
-			text: "",
-			x: 100, // Thêm vị trí X
-			y: 100, // Thêm vị trí Y
-			fontSize: 24,
-			fontFamily: "Arial",
-			fontWeight: "normal" as const,
-			fontStyle: "normal" as const,
-			textDecoration: "none" as const,
-			textAlign: "center" as const,
-			letterSpacing: 0,
-			lineHeight: 1.2,
-			color: "#000000",
-			backgroundColor: "transparent",
-			shadowColor: "transparent",
-			shadowBlur: 0,
-			shadowOffsetX: 0,
-			shadowOffsetY: 0,
-			rotation: 0, // Thêm thuộc tính xoay
-		});
+		const [newTextData, setNewTextData] = useState(DEFAULT);
 
 		const handleAddText = () => {
 			if (newTextData.text.trim()) {
 				onAddText(newTextData);
 				// Reset form
-				setNewTextData({
-					...newTextData,
-					text: "",
-				});
+				setNewTextData(DEFAULT);
 			}
 		};
 

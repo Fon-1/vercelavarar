@@ -7,22 +7,22 @@ import TextControls from "./TextControls";
 type TabType = "image" | "text";
 
 type TabbedControlsProps = {
-  activeTab: TabType;
-  onTabChange: (tab: TabType) => void;
-  imageScale: number;
-  imageRotation: number;
-  imageFlip: boolean;
-  textElements: TextElementData[];
-  selectedTextId: string | null;
-  onScaleChange: (scale: number) => void;
-  onRotationChange: (rotation: number) => void;
-  onFlipChange: (flip: boolean) => void;
-  onResetScale: () => void;
-  onResetRotation: () => void;
-  onAddText: () => void;
-  onSelectText: (textId: string) => void;
-  onDeleteText: (textId: string) => void;
-  onUpdateText: (id: string, updates: Partial<TextElementData>) => void;
+	activeTab: TabType;
+	onTabChange: (tab: TabType) => void;
+	imageScale: number;
+	imageRotation: number;
+	imageFlip: boolean;
+	textElements: TextElementData[];
+	selectedTextId: string | null;
+	onScaleChange: (scale: number) => void;
+	onRotationChange: (rotation: number) => void;
+	onFlipChange: (flip: boolean) => void;
+	onResetScale: () => void;
+	onResetRotation: () => void;
+	onAddText: (data: any) => void;
+	onSelectText: (textId: string) => void;
+	onDeleteText: (textId: string) => void;
+	onUpdateText: (id: string, updates: Partial<TextElementData>) => void;
 };
 
 const TabbedControls = memo(
@@ -72,34 +72,34 @@ const TabbedControls = memo(
           </button>
         </div>
 
-        {/* Tab Content */}
-        <div className="p-8">
-          {activeTab === "image" && (
-            <ImageControls
-              imageScale={imageScale}
-              imageRotation={imageRotation}
-              imageFlip={imageFlip}
-              onScaleChange={onScaleChange}
-              onRotationChange={onRotationChange}
-              onFlipChange={onFlipChange}
-              onResetScale={onResetScale}
-              onResetRotation={onResetRotation}
-            />
-          )}
-          {activeTab === "text" && (
-            <TextControls
-              textElements={textElements}
-              selectedTextId={selectedTextId}
-              onAddText={onAddText}
-              onSelectText={onSelectText}
-              onDeleteText={onDeleteText}
-              onUpdateText={onUpdateText}
-            />
-          )}
-        </div>
-      </div>
-    );
-  }
+				{/* Tab Content */}
+				<div className="p-8">
+					{activeTab === "image" && (
+						<ImageControls
+							imageScale={imageScale}
+							imageRotation={imageRotation}
+							imageFlip={imageFlip}
+							onScaleChange={onScaleChange}
+							onRotationChange={onRotationChange}
+							onFlipChange={onFlipChange}
+							onResetScale={onResetScale}
+							onResetRotation={onResetRotation}
+						/>
+					)}
+					{activeTab === "text" && (
+						<TextControls
+							textElements={textElements}
+							selectedTextId={selectedTextId}
+							onAddText={onAddText}
+							onSelectText={onSelectText}
+							onDeleteText={onDeleteText}
+							onUpdateText={onUpdateText}
+						/>
+					)}
+				</div>
+			</div>
+		);
+	}
 );
 
 TabbedControls.displayName = "TabbedControls";

@@ -1,6 +1,7 @@
 /**
  * Utility functions for image export and manipulation
  */
+import { toJpeg, toPng } from "html-to-image";
 
 export type ExportOptions = {
 	width: number;
@@ -14,142 +15,21 @@ export type ExportOptions = {
  */
 export const exportAvatarImage = async (
 	frameElement: HTMLDivElement,
-	options: ExportOptions = {
-		width: 800,
-		height: 800,
-		quality: 0.9,
-		format: "png",
-	}
+	bestQuality?: boolean
 ): Promise<string> => {
 	return new Promise((resolve, reject) => {
 		try {
-			// Create a canvas element
-			const canvas = document.createElement("canvas");
-			const ctx = canvas.getContext("2d");
-
-			if (!ctx) {
-				reject(new Error("Could not get canvas context"));
-				return;
-			}
-
-			// Set canvas dimensions
-			canvas.width = options.width;
-			canvas.height = options.height;
-
-			// Load the frame image
-			const frameImg = new Image();
-			frameImg.crossOrigin = "anonymous";
-
-			frameImg.onload = () => {
-				try {
-					// Draw the frame image
-					ctx.drawImage(
-						frameImg,
-						0,
-						0,
-						options.width,
-						options.height
-					);
-
-					// Find the uploaded image element
-					const uploadedImg = frameElement.querySelector(
-						'img[src^="data:"]'
-					) as HTMLImageElement;
-
-					if (uploadedImg) {
-						// Load the uploaded image
-						const userImg = new Image();
-						userImg.crossOrigin = "anonymous";
-
-						userImg.onload = () => {
-							try {
-								// Calculate the center position for the user image
-								const centerX = options.width / 2;
-								const centerY = options.height / 2;
-								const userImgSize =
-									Math.min(options.width, options.height) *
-									0.6; // 60% of canvas size
-
-								// Get transform values from the uploaded image
-								const transform = uploadedImg.style.transform;
-								let scale = 1;
-								let rotation = 0;
-								let flipX = 1;
-
-								// Parse transform values
-								if (transform) {
-									const scaleMatch =
-										transform.match(/scale\(([^)]+)\)/);
-									const rotateMatch =
-										transform.match(/rotate\(([^)]+)deg\)/);
-									const flipMatch =
-										transform.match(/scaleX\(([^)]+)\)/);
-
-									if (scaleMatch && scaleMatch[1]) {
- scale = Number.parseFloat(scaleMatch[1]);
-}
-									if (rotateMatch && rotateMatch[1]) {
- rotation = Number.parseFloat(rotateMatch[1]);
-}
-									if (flipMatch && flipMatch[1]) {
- flipX = Number.parseFloat(flipMatch[1]);
-}
-								}
-
-								// Apply transformations
-								ctx.save();
-								ctx.translate(centerX, centerY);
-								ctx.rotate((rotation * Math.PI) / 180);
-								ctx.scale(scale * flipX, scale);
-
-								// Draw the user image centered
-								const imgX = -userImgSize / 2;
-								const imgY = -userImgSize / 2;
-								ctx.drawImage(
-									userImg,
-									imgX,
-									imgY,
-									userImgSize,
-									userImgSize
-								);
-
-								ctx.restore();
-
-								// Convert to data URL
-								const dataUrl = canvas.toDataURL(
-									`image/${options.format}`,
-									options.quality
-								);
-
-								resolve(dataUrl);
-							} catch (error) {
-								reject(error);
-							}
-						};
-
-						userImg.onerror = () => {
-							reject(new Error("Failed to load uploaded image"));
-						};
-
-						userImg.src = uploadedImg.src;
-					} else {
-						// No uploaded image, just export the frame
-						const dataUrl = canvas.toDataURL(
-							`image/${options.format}`,
-							options.quality
-						);
-						resolve(dataUrl);
-					}
-				} catch (error) {
-					reject(error);
-				}
-			};
-
-			frameImg.onerror = () => {
-				reject(new Error("Failed to load frame image"));
-			};
-
-			frameImg.src = "/assets/images/frame.png";
+			(!bestQuality
+				? toJpeg(frameElement, { quality: 0.5 })
+				: toPng(frameElement, { quality: 0.95 })
+			)
+				.then((dataUrl) => {
+					resolve(dataUrl);
+				})
+				.catch((err) => {
+					console.error("oops, something went wrong!", err);
+					reject(err);
+				});
 		} catch (error) {
 			reject(error);
 		}

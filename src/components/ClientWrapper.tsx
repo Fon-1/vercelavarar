@@ -1,5 +1,7 @@
 "use client";
 
+import { StyleProvider } from "@ant-design/cssinjs";
+import { ConfigProvider } from "antd";
 import { useEffect, useState } from "react";
 
 type ClientWrapperProps = {
@@ -28,8 +30,12 @@ export const ClientWrapper: React.FC<ClientWrapperProps> = ({
 
 	// On client, render normally and let browser extensions add their attributes
 	return (
-		<div className={className} suppressHydrationWarning={true}>
-			{children}
-		</div>
+		<ConfigProvider theme={{ hashed: false }}>
+			<StyleProvider layer>
+				<div className={className} suppressHydrationWarning={true}>
+					{children}
+				</div>
+			</StyleProvider>
+		</ConfigProvider>
 	);
 };

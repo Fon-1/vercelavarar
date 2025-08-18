@@ -1,4 +1,3 @@
-/* eslint-disable react-dom/no-missing-button-type */
 import { memo } from "react";
 
 export type TextElementData = {

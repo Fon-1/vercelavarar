@@ -18,7 +18,7 @@ const ImageUpload = memo(
 		onFileSelect,
 	}: ImageUploadProps & { ref?: React.RefObject<HTMLDivElement | null> }) => {
 		return (
-			<div className="bg-[#77613F] h-full flex flex-col w-[380px] backdrop-blur-[54px] px-6 py-4 rounded-[4px]">
+			<div className="bg-[#77613F] h-full flex flex-col w-full md:w-[380px] backdrop-blur-[54px] px-6 py-4 rounded-[4px]">
 				<h3 className="text-base font-bold mb-6 flex items-center gap-3 text-white">
 					<i className="fal fa-cloud-upload-alt text-white text-2xl"></i>
 					Tải ảnh lên

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-/* eslint-disable react-dom/no-missing-button-type */
+
 "use client";
 
 import type { TextElementData } from "./TextElement";
@@ -331,12 +331,12 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
         <div className="inline-block bg-white/10 backdrop-blur-sm text-white px-4 py-2.5 rounded-[4px]  text-sm  mb-6 uppercase mb-8">
           Tạo ảnh Avatar
         </div>
-        <div className="flex mx-auto text-white justify-center mb-6 items-center gap-2 text-4xl font-bold leading-[1.3] uppercase">
+        <div className="flex mx-auto text-white justify-center mb-6 items-center gap-2 text-2xl md:text-4xl font-bold leading-[1.3] uppercase">
           một việt nam
           <img src="/assets/images/img-star-1.png" alt="" />
           triệu khát vọng
         </div>
-        <div className="text-white w-4/10 mx-auto mb-6 text-base leading-[1.3]">
+        <div className="text-white w-full md:w-4/10 mx-auto mb-6 text-base leading-[1.3]">
           Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay cùng
           Masterise Group xây dựng Việt Nam bền vững.
         </div>
@@ -351,9 +351,9 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 
       {/* Main Content - Two Column Layout */}
       <div className="container_frame mx-auto px-4">
-        <div className="flex gap-20 mx-auto  justify-center">
+        <div className="flex flex-col md:flex-row gap-20 mx-auto  justify-center">
           {/* Preview Section - Sticky */}
-          <div className="w-[380px]">
+          <div className="w-full md:w-[380px]">
             <ImagePreview
               ref={frameRef}
               uploadedImage={uploadedImage}
@@ -379,11 +379,11 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
 
             {/* Action buttons below preview */}
             {uploadedImage && (
-              <div className="flex gap-4 mt-8">
+              <div className="flex justify-center  gap-4 mt-8">
                 <button
                   type="button"
                   onClick={resetImage}
-                  className="px-5 h-11 cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase "
+                  className="px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase "
                 >
                   <i className="fal fa-redo "></i>
                   Tạo lại
@@ -391,7 +391,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
                 <button
                   type="button"
                   onClick={downloadImage}
-                  className="px-5 h-11 bg-white cursor-pointer backdrop-blur-sm text-primary rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase "
+                  className="px-5 h-11 text-xs md:text-sm bg-white cursor-pointer backdrop-blur-sm text-primary rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase "
                 >
                   <i className="fal fa-download "></i>
                   Tải ảnh về
@@ -399,7 +399,7 @@ const AvatarGenerator = memo((_props: AvatarGeneratorProps) => {
                 <button
                   type="button"
                   onClick={openShareDialog}
-                  className="px-5 h-11 cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase "
+                  className="px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase "
                 >
                   <i className="fal fa-share "></i>
                   Chia sẻ

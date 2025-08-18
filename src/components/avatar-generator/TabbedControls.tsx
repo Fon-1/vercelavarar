@@ -45,7 +45,7 @@ const TabbedControls = memo(
     onUpdateText,
   }: TabbedControlsProps) => {
     return (
-      <div className="bg-[#77613F] w-[380px] rounded-[4px]  overflow-hidden border border-white/20">
+      <div className="bg-[#77613F] w-full md:w-[380px] rounded-[4px]  overflow-hidden border border-white/20">
         {/* Tab Navigation */}
         <div className="flex ">
           <button

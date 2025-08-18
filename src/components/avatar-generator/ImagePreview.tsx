@@ -51,7 +51,7 @@ const ImagePreview = memo(
     return (
       <div
         ref={ref}
-        className="relative w-full h-[380px] bg-gradient-to-b from-[#F5F0E9] to-[#C3AD93] rounded-[3.29px] overflow-hidden  shadow-2xl backdrop-blur-sm"
+        className="relative w-full h-[400px] md:h-[380px] bg-gradient-to-b from-[#F5F0E9] to-[#C3AD93] rounded-[3.29px] overflow-hidden  shadow-2xl backdrop-blur-sm"
       >
         {uploadedImage
 ? (
@@ -109,7 +109,7 @@ const ImagePreview = memo(
         <img
           src="/assets/images/frame.png"
           alt="Avatar Frame"
-          className="absolute inset-0 w-full h-full object-contain z-10 pointer-events-none drop-shadow-2xl"
+          className="absolute inset-0 w-full h-full object-cover md:object-contain z-10 pointer-events-none drop-shadow-2xl"
           style={{ pointerEvents: "none" }}
         />
 

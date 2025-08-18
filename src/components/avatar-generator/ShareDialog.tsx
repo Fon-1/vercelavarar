@@ -33,7 +33,7 @@ const ShareDialog = memo(
 
 		return (
 			<div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50000000">
-				<div className="bg-[#836D4C]  w-[600px] max-h-[90vh] overflow-y-auto border border-white/20 shadow-2xl">
+				<div className="bg-[#836D4C] w-9/10  md:w-[600px] max-h-[90vh] overflow-y-auto border border-white/20 shadow-2xl">
 					{/* Header */}
 					<div className="py-4 px-8 border-b border-white/20">
 						<div className="flex items-center justify-between">

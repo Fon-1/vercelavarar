@@ -246,20 +246,33 @@ const AvatarGenerator = memo(({ avatar }: AvatarGeneratorProps) => {
     }
   }, []);
 
-  const openShareDialog = useCallback(async () => {
-    setIsSharing(true);
-    if (frameRef.current) {
-      try {
-        setSelectedTextId(null);
-        const dataUrl = await exportAvatarImage(frameRef.current, false);
-        setShareImageData(dataUrl);
-        setShowShareDialog(true);
-      } catch (error) {
-        console.warn("Lỗi khi tạo ảnh chia sẻ:", error);
-      }
-    }
-    setIsSharing(false);
-  }, []);
+	const openShareDialog = useCallback(async () => {
+		setIsSharing(true);
+		if (frameRef.current) {
+			try {
+				setSelectedTextId(null);
+				const dataUrl = await exportAvatarImage(frameRef.current, true);
+				setShareImageData(dataUrl);
+
+				const res = await fetch("/api/upload", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({
+						base64: dataUrl,
+					}),
+				});
+
+				const data = await res.json();
+				if (data.url) {
+					setShareImageData((window.location.origin + data.url) as string);
+				}
+				setShowShareDialog(true);
+			} catch (error) {
+				console.warn("Lỗi khi tạo ảnh chia sẻ:", error);
+			}
+		}
+		setIsSharing(false);
+	}, []);
 
   const downloadFrame = useCallback(() => {
     const link = document.createElement("a");
@@ -268,38 +281,67 @@ const AvatarGenerator = memo(({ avatar }: AvatarGeneratorProps) => {
     link.click();
   }, []);
 
-  const shareToSocial = useCallback((channel: string) => {
-    const hashtags = "#MasteriseGroup #cungVietNamkientaotuonglaibenvung";
-    const text = `Tôi vừa tạo avatar mới với LUMIERE MIDTOWN! 🏢✨ ${hashtags}`;
+	const shareToSocial = useCallback(
+		(channel: string) => {
+			if (shareImageData) {
+				const hashtags = [
+					"#MasteriseGroup",
+					"#cungVietNamkientaotuonglaibenvung",
+				];
+				const hashTagString = hashtags.length
+					? hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" ")
+					: "";
+				const text =
+					`Tôi vừa tạo avatar mới với LUMIERE MIDTOWN! 🏢✨ ${hashTagString}`.trim();
 
-    let shareUrl = "";
-    switch (channel.toLowerCase()) {
-      case "facebook":
-        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(text)}`;
-        break;
-      case "twitter":
-        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`;
-        break;
-      case "linkedin":
-        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`;
-        break;
-      default:
-        // Fallback to Web Share API
-        if (navigator.share) {
-          navigator.share({
-            title: "Avatar của tôi",
-            text,
-            url: window.location.href,
-          });
-          return;
-        }
-        break;
-    }
+				const id = shareImageData.split("/")?.pop()?.split(".")[0];
+				console.log("id :", id);
+				// The page that has OG tags with your image
+				const sharePageUrl = `${window.location.origin}/share/${id}`;
 
-    if (shareUrl) {
-      window.open(shareUrl, "_blank", "width=600,height=400");
-    }
-  }, []);
+				// Add hashtags (Twitter uses comma-separated, FB/LinkedIn ignore but safe to keep in text)
+				const hashTagText = hashtags ? `${hashtags}` : "";
+
+				let shareUrl = "";
+				switch (channel.toLowerCase()) {
+					case "facebook":
+						shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+							sharePageUrl
+						)}&quote=${encodeURIComponent(text + hashTagText)}`;
+						break;
+
+					case "twitter":
+						shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+							text + hashTagText
+						)}&url=${encodeURIComponent(sharePageUrl)}`;
+						break;
+
+					case "linkedin":
+						shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+							sharePageUrl
+						)}`;
+						break;
+
+					default:
+						if (navigator.share) {
+							navigator.share({
+								title: "Avatar của tôi",
+								text: text + hashTagText,
+								url: sharePageUrl,
+							});
+							return;
+						}
+						break;
+				}
+
+				if (shareUrl) {
+					console.log("shareUrl :", shareUrl);
+					window.open(shareUrl, "_blank", "width=600,height=400");
+				}
+			}
+		},
+		[shareImageData]
+	);
 
   return (
     <div className="min-h-screen bg-[#876c47] py-8 font-svn-cera">

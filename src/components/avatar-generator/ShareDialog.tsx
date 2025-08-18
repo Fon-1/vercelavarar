@@ -4,11 +4,11 @@ import { memo } from "react";
 
 export const SOCIAL_CHANNELS = [
 	{ name: "Facebook", icon: "fab fa-facebook", color: "bg-blue-600" },
-	{ name: "Instagram", icon: "fab fa-instagram", color: "bg-pink-600" },
+	// { name: "Instagram", icon: "fab fa-instagram", color: "bg-pink-600" },
 	{ name: "Twitter", icon: "fab fa-twitter", color: "bg-blue-400" },
 	{ name: "LinkedIn", icon: "fab fa-linkedin", color: "bg-blue-700" },
-	{ name: "Zalo", icon: "fas fa-comment", color: "bg-blue-500" },
-	{ name: "TikTok", icon: "fab fa-tiktok", color: "bg-black" },
+	// { name: "Zalo", icon: "fas fa-comment", color: "bg-blue-500" },
+	// { name: "TikTok", icon: "fab fa-tiktok", color: "bg-black" },
 ];
 
 type ShareDialogProps = {

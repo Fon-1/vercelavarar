@@ -1,7 +1,8 @@
 /**
  * Utility functions for image export and manipulation
  */
-import { toJpeg, toPng } from "html-to-image";
+// import { toJpeg, toPng } from "html-to-image";
+import { domToPng } from "modern-screenshot";
 
 export type ExportOptions = {
 	width: number;
@@ -14,26 +15,15 @@ export type ExportOptions = {
  * Export the avatar frame as an image
  */
 export const exportAvatarImage = async (
-	frameElement: HTMLDivElement,
-	bestQuality?: boolean
+	frameElement: HTMLDivElement
 ): Promise<string> => {
-	return new Promise((resolve, reject) => {
-		try {
-			(!bestQuality
-				? toJpeg(frameElement, { quality: 0.5 })
-				: toPng(frameElement, { quality: 0.95 })
-			)
-				.then((dataUrl) => {
-					resolve(dataUrl);
-				})
-				.catch((err) => {
-					console.error("oops, something went wrong!", err);
-					reject(err);
-				});
-		} catch (error) {
-			reject(error);
-		}
-	});
+	try {
+		const canvas = await domToPng(frameElement);
+		return canvas;
+	} catch (error) {
+		console.log(error);
+	}
+	return "";
 };
 
 /**

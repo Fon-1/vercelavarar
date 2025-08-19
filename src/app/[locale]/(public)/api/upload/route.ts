@@ -1,6 +1,9 @@
+/* eslint-disable node/prefer-global/buffer */
 import crypto from "node:crypto";
-import { promises as fs } from "node:fs";
-import path from "node:path";
+// import { promises as fs } from "node:fs";
+// import path from "node:path";
+// import { NextResponse } from "next/server";
+import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
@@ -14,7 +17,6 @@ export async function POST(req: Request) {
 			);
 		}
 
-		// Remove prefix like data:image/png;base64,
 		const matches = base64.match(/^data:(image\/\w+);base64,(.+)$/);
 		if (!matches) {
 			return NextResponse.json(
@@ -23,28 +25,28 @@ export async function POST(req: Request) {
 			);
 		}
 
-		const mimeType = matches[1]; // e.g. "image/png"
-		const ext = mimeType.split("/")[1]; // png, jpg, etc
+		const mimeType = matches[1];
+		const ext = mimeType.split("/")[1];
 		const data = matches[2];
 
-		// eslint-disable-next-line node/prefer-global/buffer
 		const buffer = Buffer.from(data, "base64");
 
-		// Generate unique filename
-		const uniqueName = crypto.randomBytes(16).toString("hex"); // 32-char random string
-		const filename = `${uniqueName}.${ext}`;
+		const uniqueName = `${crypto.randomBytes(16).toString("hex")}.${ext}`;
 
-		// Save to /public/uploads
-		const uploadDir = path.join(process.cwd(), "public", "uploads");
-		await fs.mkdir(uploadDir, { recursive: true });
+		console.log(process.env.BLOB_READ_WRITE_TOKEN);
+		// Upload to Vercel Blob storage
+		const blob = await put(`uploads/${uniqueName}`, buffer, {
+			access: "public",
+			contentType: mimeType,
+		});
 
-		const filePath = path.join(uploadDir, filename);
-		await fs.writeFile(filePath, buffer);
-
-		// Return public URL
-		const url = `/uploads/${filename}`;
-		return NextResponse.json({ success: true, url, filename });
+		return NextResponse.json({
+			success: true,
+			url: blob.url,
+			filename: uniqueName,
+		});
 	} catch (error: any) {
+		console.error("error :", error);
 		return NextResponse.json({ error: error.message }, { status: 500 });
 	}
 }

@@ -231,29 +231,29 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
     setEditingText("");
   }, []);
 
-	const downloadImage = useCallback(async () => {
-		if (frameRef.current) {
-			try {
-				setIsDownloading(true);
-				const dataUrl = await exportAvatarImage(frameRef.current);
-				const link = document.createElement("a");
-				link.href = dataUrl;
-				link.download = "avatar.png";
-				link.click();
-				setIsDownloading(false);
-			} catch (error) {
-				console.warn("Lỗi khi tải ảnh:", error);
-			}
-		}
-	}, []);
+  const downloadImage = useCallback(async () => {
+    if (frameRef.current) {
+      try {
+        setIsDownloading(true);
+        const dataUrl = await exportAvatarImage(frameRef.current);
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = "avatar.png";
+        link.click();
+        setIsDownloading(false);
+      } catch (error) {
+        console.warn("Lỗi khi tải ảnh:", error);
+      }
+    }
+  }, []);
 
-	const openShareDialog = useCallback(async () => {
-		setIsSharing(true);
-		if (frameRef.current) {
-			try {
-				setSelectedTextId(null);
-				const dataUrl = await exportAvatarImage(frameRef.current);
-				setShareImageData(dataUrl);
+  const openShareDialog = useCallback(async () => {
+    setIsSharing(true);
+    if (frameRef.current) {
+      try {
+        setSelectedTextId(null);
+        const dataUrl = await exportAvatarImage(frameRef.current);
+        setShareImageData(dataUrl);
 
         const res = await fetch("/api/upload", {
           method: "POST",
@@ -293,7 +293,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
           ? hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" ")
           : "";
         const text =
-          `Tôi vừa tạo avatar mới với LUMIERE MIDTOWN! 🏢✨ ${hashTagString}`.trim();
+          `Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay cùng Masterise Group xây dựng Việt Nam bền vững 🏢✨ ${hashTagString}`.trim();
 
         // const id = shareImageData.split("/")?.pop()?.split(".")[0];
         // console.log("id :", id);

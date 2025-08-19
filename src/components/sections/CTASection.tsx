@@ -5,14 +5,19 @@
 
 import { usePathname } from "next/navigation";
 import React, { memo, useEffect, useState } from "react";
+import { Autoplay, EffectFade } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "@/libs/I18nNavigation";
+import "swiper/css";
+import "swiper/css/effect-fade";
 
 type Props = {
   header?: any;
   locale: string;
+  cta: any;
 };
 
-export const CTASection = memo(({ header, locale }: Props) => {
+export const CTASection = memo(({ header, locale, cta }: Props) => {
   const path = usePathname();
   const [currentText] = useState(0);
   const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
@@ -80,6 +85,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
               src="/assets/images/img-cta.png"
               alt=""
             />
+
             <div className="absolute right-0 bottom-[8px] w-6/10  font-bold text-white uppercase transition-opacity duration-300">
               {texts[currentText]}
             </div>
@@ -113,7 +119,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
         path === "/en/cungvietnamkientaotuonglaibenvung" ? (
         // 2 - Hiển thị cho trang /cungvietnamkientaotuonglaibenvung
         <div
-          className={`${isCtaVisible ? "py-3 pr-15 pl-[130px]" : "p-2 "} flex gap-8 items-center fixed right-5 cursor-pointer bottom-14 z-50`}
+          className={`${isCtaVisible ? "py-3 pr-15 pl-5 md:pl-[130px]" : "p-2 "} flex gap-8 items-center fixed right-5 cursor-pointer bottom-14 z-50`}
           style={{
             backgroundImage: "url('/assets/images/bg-cta-1.png')",
             backgroundSize: "cover",
@@ -123,11 +129,28 @@ export const CTASection = memo(({ header, locale }: Props) => {
         >
           {/* avatar */}
           {isCtaVisible && (
-            <img
-              src="/assets/images/img-customer.png"
-              alt=""
-              className="h-30 w-30 object-cover absolute bottom-0 left-0"
-            />
+            <div className="absolute bottom-0 left-0 h-30 w-30 hidden md:block">
+              <Swiper
+                modules={[Autoplay, EffectFade]}
+                effect="fade"
+                autoplay={{
+                  delay: 3000,
+                  disableOnInteraction: false,
+                }}
+                loop={true}
+                className="h-full w-full"
+              >
+                {cta?.image?.map((item: any) => (
+                  <SwiperSlide key={item.id}>
+                    <img
+                      src={item.url}
+                      alt={item.alt}
+                      className="h-30 w-30 object-cover"
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
           )}
           {/* button close */}
           <div
@@ -152,16 +175,13 @@ export const CTASection = memo(({ header, locale }: Props) => {
           </div>
           {/* content */}
           {isCtaVisible && (
-            <div>
+            <div className="hidden md:block">
               <div className="flex mx-auto text-white justify-center mb-3 items-center gap-2 text-xl font-bold leading-[1.3] uppercase">
-                một việt nam
+                {cta?.title}
                 <img src="/assets/images/img-star-1.png" alt="" />
-                triệu khát vọng
+                {cta?.subtitle}
               </div>
-              <div className="text-white text-xs w-90">
-                Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay
-                cùng Masterise Group xây dựng Việt Nam bền vững.
-              </div>
+              <div className="text-white text-xs w-90">{cta?.description}</div>
             </div>
           )}
           {/* button create avatar */}
@@ -170,7 +190,7 @@ export const CTASection = memo(({ header, locale }: Props) => {
               href="/avatar-generator"
               className="text-xs px-4 py-2.5 font-bold text-primary bg-white rounded-[2px] cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
             >
-              Tạo Avatar
+              {cta?.link}
             </Link>
           )}
         </div>

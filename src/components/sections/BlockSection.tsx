@@ -37,7 +37,7 @@ export const BlockSection = ({ home }: Props) => {
           alt=""
         />
         <img
-          src="/assets/images/bg-mobile.jpg"
+          src={home?.info_banner?.bannerMobi?.formats?.large?.url}
           alt=""
           className="w-full md:hidden h-auto object-cover"
         />

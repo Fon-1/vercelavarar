@@ -13,9 +13,10 @@ import TextEditor from "./TextEditor";
 
 type AvatarGeneratorProps = {
   avatar: any;
+  avatarInfo: any;
 };
 
-const AvatarGenerator = memo(({ avatar }: AvatarGeneratorProps) => {
+const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
   const [isSharing, setIsSharing] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -347,21 +348,22 @@ const AvatarGenerator = memo(({ avatar }: AvatarGeneratorProps) => {
       {/* Header */}
       <div className="text-center mb-14">
         <div className="inline-block bg-white/10 backdrop-blur-sm text-white px-4 py-2.5 rounded-[4px]  text-sm  mb-6 uppercase mb-8">
-          Tạo ảnh Avatar
+          {avatarInfo?.title_page}
         </div>
         <div className="flex mx-auto text-white justify-center mb-6 items-center gap-2 text-2xl md:text-4xl font-bold leading-[1.3] uppercase">
-          một việt nam
+          {avatarInfo?.header?.title}
           <img src="/assets/images/img-star-1.png" alt="" />
-          triệu khát vọng
+          {avatarInfo?.header?.subtitle}
         </div>
         <div className="text-white w-full md:w-4/10 mx-auto mb-6 text-base leading-[1.3]">
-          Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay cùng
-          Masterise Group xây dựng Việt Nam bền vững.
+          {avatarInfo?.header?.description}
         </div>
         <div className="flex justify-center items-center gap-8 text-white/80">
           <div className="flex items-center gap-3">
             <div className="w-3 h-3 flex-none bg-[#00DF38] border border-white rounded-full"></div>
-            <span className="text-white text-base">Đã tạo:</span>
+            <span className="text-white text-base">
+              {`${avatarInfo?.header?.created_item_title}:`}
+            </span>
             <span className="text-white font-bold text-lg">
               {avatar[0]?.total_created}
             </span>
@@ -398,6 +400,7 @@ const AvatarGenerator = memo(({ avatar }: AvatarGeneratorProps) => {
                   )
                 );
               }}
+              avatarInfo={avatarInfo}
             />
 
             {/* Action buttons below preview */}
@@ -442,6 +445,7 @@ const AvatarGenerator = memo(({ avatar }: AvatarGeneratorProps) => {
                 onDrop={handleDrop}
                 onDragLeave={handleDragLeave}
                 onFileSelect={() => fileInputRef.current?.click()}
+                avatarInfo={avatarInfo}
               />
             )}
 

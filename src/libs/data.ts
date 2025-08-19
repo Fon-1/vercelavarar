@@ -42,6 +42,14 @@ export async function getAvatarPage(locale3: string) {
   return data.data;
 }
 
+export async function getAvatarInfo(locale: string) {
+  const { data } = await BaseXHR.$get(
+    "/api/create-avatar?populate[header][populate]=*&populate[content][populate][photo_section][populate]=*&populate[content][populate][adjust_photo][populate]=*&populate[content][populate][add_text][populate]=*&populate[share_avatar][populate]=*&populate[content][populate]=cover_frame",
+    { locale }
+  );
+  return data.data;
+}
+
 export async function getNewsDetail(locale: string, id: string) {
   const { data } = await BaseXHR.$get(`/api/posts/${id}?populate=*`, {
     locale,

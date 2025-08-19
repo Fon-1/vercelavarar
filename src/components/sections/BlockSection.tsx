@@ -32,7 +32,7 @@ export const BlockSection = ({ home }: Props) => {
           </div>
         </div>
         <div className="absolute md:hidden  md:pt-0 h-max bottom-4 right-0  w-full   ">
-          <div className="h-full">
+          <div className="md:h-full">
             <div className="flex h-full flex-col items-center justify-center">
               <img
                 className="mb-6 h-auto md:w-28 w-18"

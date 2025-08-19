@@ -119,7 +119,7 @@ export const CTASection = memo(({ header, locale, cta }: Props) => {
         path === "/en/cungvietnamkientaotuonglaibenvung" ? (
         // 2 - Hiển thị cho trang /cungvietnamkientaotuonglaibenvung
         <div
-          className={`${isCtaVisible ? "py-3 pr-15 pl-5 md:pl-[130px]" : "p-2 "} flex gap-8 items-center fixed right-5 cursor-pointer bottom-14 z-50`}
+          className={`${isCtaVisible ? "py-3 pr-15 pl-[80px] md:pl-[130px]" : "p-2 "} flex gap-8 items-center fixed right-5 cursor-pointer bottom-14 z-50`}
           style={{
             backgroundImage: "url('/assets/images/bg-cta-1.png')",
             backgroundSize: "cover",
@@ -129,7 +129,7 @@ export const CTASection = memo(({ header, locale, cta }: Props) => {
         >
           {/* avatar */}
           {isCtaVisible && (
-            <div className="absolute bottom-0 left-0 h-30 w-30 hidden md:block">
+            <div className="absolute bottom-0 left-0 md:h-30 h-20  md:w-30 w-20">
               <Swiper
                 modules={[Autoplay, EffectFade]}
                 effect="fade"
@@ -152,6 +152,27 @@ export const CTASection = memo(({ header, locale, cta }: Props) => {
               </Swiper>
             </div>
           )}
+
+          {/* content */}
+          {isCtaVisible && (
+            <div className="hidden md:block">
+              <div className="flex mx-auto text-white justify-center mb-3 items-center gap-2 text-xl font-bold leading-[1.3] uppercase">
+                {cta?.title}
+                <img src="/assets/images/img-star-1.png" alt="" />
+                {cta?.subtitle}
+              </div>
+              <div className="text-white text-xs w-90">{cta?.description}</div>
+            </div>
+          )}
+          {/* button create avatar */}
+
+          <Link
+            href="/avatar-generator"
+            className="text-xs px-4 py-2.5 font-bold text-primary bg-white rounded-[2px] cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
+          >
+            {cta?.link}
+          </Link>
+
           {/* button close */}
           <div
             onClick={handleToggleCta}
@@ -173,26 +194,6 @@ export const CTASection = memo(({ header, locale, cta }: Props) => {
               />
             </svg>
           </div>
-          {/* content */}
-          {isCtaVisible && (
-            <div className="hidden md:block">
-              <div className="flex mx-auto text-white justify-center mb-3 items-center gap-2 text-xl font-bold leading-[1.3] uppercase">
-                {cta?.title}
-                <img src="/assets/images/img-star-1.png" alt="" />
-                {cta?.subtitle}
-              </div>
-              <div className="text-white text-xs w-90">{cta?.description}</div>
-            </div>
-          )}
-          {/* button create avatar */}
-          {isCtaVisible && (
-            <Link
-              href="/avatar-generator"
-              className="text-xs px-4 py-2.5 font-bold text-primary bg-white rounded-[2px] cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
-            >
-              {cta?.link}
-            </Link>
-          )}
         </div>
       ) : (
         // {/* 3 */} - Hiển thị cho các trang còn lại

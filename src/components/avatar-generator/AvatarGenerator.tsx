@@ -231,29 +231,29 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
     setEditingText("");
   }, []);
 
-  const downloadImage = useCallback(async () => {
-    if (frameRef.current) {
-      try {
-        setIsDownloading(true);
-        const dataUrl = await exportAvatarImage(frameRef.current, true);
-        const link = document.createElement("a");
-        link.href = dataUrl;
-        link.download = "avatar.png";
-        link.click();
-        setIsDownloading(false);
-      } catch (error) {
-        console.warn("Lỗi khi tải ảnh:", error);
-      }
-    }
-  }, []);
+	const downloadImage = useCallback(async () => {
+		if (frameRef.current) {
+			try {
+				setIsDownloading(true);
+				const dataUrl = await exportAvatarImage(frameRef.current);
+				const link = document.createElement("a");
+				link.href = dataUrl;
+				link.download = "avatar.png";
+				link.click();
+				setIsDownloading(false);
+			} catch (error) {
+				console.warn("Lỗi khi tải ảnh:", error);
+			}
+		}
+	}, []);
 
-  const openShareDialog = useCallback(async () => {
-    setIsSharing(true);
-    if (frameRef.current) {
-      try {
-        setSelectedTextId(null);
-        const dataUrl = await exportAvatarImage(frameRef.current, true);
-        setShareImageData(dataUrl);
+	const openShareDialog = useCallback(async () => {
+		setIsSharing(true);
+		if (frameRef.current) {
+			try {
+				setSelectedTextId(null);
+				const dataUrl = await exportAvatarImage(frameRef.current);
+				setShareImageData(dataUrl);
 
         const res = await fetch("/api/upload", {
           method: "POST",

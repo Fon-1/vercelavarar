@@ -2,7 +2,8 @@ import dynamic from "next/dynamic";
 import { ClientWrapper } from "@/components/ClientWrapper";
 import { getFooter, getHeader, getHomePage2 } from "@/libs/data";
 
-export const revalidate = 0;
+export const fetchCache = "force-no-store";
+export const revalidate = 0; // seconds
 
 const HeaderSection = dynamic(() =>
   import("@/components/sections/HeaderSection").then(

@@ -36,7 +36,7 @@
     "crypto": "^1.0.1",
     "daisyui": "^5.0.50",
     "fs": "^0.0.1-security",
-    "html-to-image": "^1.11.13",
+    "modern-screenshot": "^4.6.5",
     "next": "^15.4.2",
     "next-intl": "^4.3.4",
     "path": "^0.12.7",

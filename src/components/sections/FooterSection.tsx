@@ -19,7 +19,7 @@ export const FooterSection = memo(({ footer }: Props) => {
             />
           </div>
           {footer?.headquarters?.[0] && (
-            <div className="w-full md:w-[28%]">
+            <div className="w-full md:w-[28%] mb-6 md:mb-0">
               <div className="mb-6 text-xl font-medium text-white uppercase">
                 {footer.headquarters[0].title}
               </div>
@@ -35,6 +35,10 @@ export const FooterSection = memo(({ footer }: Props) => {
                     </div>
                   </div>
                 )}
+
+                <div className=" text-xl md:hidden font-medium text-white uppercase">
+                  {footer.headquarters[1].title}
+                </div>
 
                 {footer.headquarters[1].info_details?.[0] && (
                   <div className="flex flex-col gap-1 md:hidden">
@@ -71,7 +75,7 @@ export const FooterSection = memo(({ footer }: Props) => {
           )}
           {footer?.headquarters?.[1] && (
             <div className="w-full md:w-[28%]">
-              <div className="mb-6 text-xl font-medium text-white uppercase">
+              <div className="mb-6 hidden md:block text-xl font-medium text-white uppercase">
                 {footer.headquarters[1].title}
               </div>
 

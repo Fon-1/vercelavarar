@@ -17,8 +17,13 @@ export const CTASection = memo(({ header, locale }: Props) => {
   const [currentText] = useState(0);
   const [isScrolledPastBanner, setIsScrolledPastBanner] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
+  const [isCtaVisible, setIsCtaVisible] = useState(true);
 
   const texts = [header?.cta?.title, header?.cta?.title_2];
+
+  const handleToggleCta = () => {
+    setIsCtaVisible(!isCtaVisible);
+  };
 
   // useEffect(() => {
   //   const interval = setInterval(() => {
@@ -61,10 +66,10 @@ export const CTASection = memo(({ header, locale }: Props) => {
   return (
     <>
       {path === "/" || path === "/en" ? (
+        // {/* 1 */} - Hiển thị cho trang chủ
         <div
           className={`group fixed right-0 bottom-0 z-50 transition-opacity duration-300 ${isFooterVisible ? "opacity-0 pointer-events-none" : "opacity-100"}`}
         >
-          {/* 1 */}
           <Link
             locale={locale}
             href="/cungvietnamkientaotuonglaibenvung"
@@ -79,7 +84,6 @@ export const CTASection = memo(({ header, locale }: Props) => {
               {texts[currentText]}
             </div>
           </Link>
-          {/* 2 */}
           <Link
             locale={locale}
             href="/cungvietnamkientaotuonglaibenvung"
@@ -105,7 +109,73 @@ export const CTASection = memo(({ header, locale }: Props) => {
             </div>
           </Link>
         </div>
+      ) : path === "/cungvietnamkientaotuonglaibenvung" ||
+        path === "/en/cungvietnamkientaotuonglaibenvung" ? (
+        // 2 - Hiển thị cho trang /cungvietnamkientaotuonglaibenvung
+        <div
+          className={`${isCtaVisible ? "py-3 pr-15 pl-[130px]" : "p-2 "} flex gap-8 items-center fixed right-5 cursor-pointer bottom-14 z-50`}
+          style={{
+            backgroundImage: "url('/assets/images/bg-cta-1.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          {/* avatar */}
+          {isCtaVisible && (
+            <img
+              src="/assets/images/img-customer.png"
+              alt=""
+              className="h-30 w-30 object-cover absolute bottom-0 left-0"
+            />
+          )}
+          {/* button close */}
+          <div
+            onClick={handleToggleCta}
+            className={`w-6 h-6 bg-white/10 backdrop-blur-[4px] flex items-center justify-center border border-white/10 rounded-[4px] ${isCtaVisible ? "absolute top-1 right-4" : "relative"} cursor-pointer hover:bg-white/20 transition-all duration-200`}
+          >
+            <svg
+              width="9"
+              height="8"
+              viewBox="0 0 9 8"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8.29036 0.500043L0.707031 7.5M8.29036 7.49996L0.707031 0.5"
+                stroke="white"
+                stroke-width="0.665"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          {/* content */}
+          {isCtaVisible && (
+            <div>
+              <div className="flex mx-auto text-white justify-center mb-3 items-center gap-2 text-xl font-bold leading-[1.3] uppercase">
+                một việt nam
+                <img src="/assets/images/img-star-1.png" alt="" />
+                triệu khát vọng
+              </div>
+              <div className="text-white text-xs w-90">
+                Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay
+                cùng Masterise Group xây dựng Việt Nam bền vững.
+              </div>
+            </div>
+          )}
+          {/* button create avatar */}
+          {isCtaVisible && (
+            <Link
+              href="/avatar-generator"
+              className="text-xs px-4 py-2.5 font-bold text-primary bg-white rounded-[2px] cursor-pointer hover:bg-primary hover:text-white transition-all duration-300"
+            >
+              Tạo Avatar
+            </Link>
+          )}
+        </div>
       ) : (
+        // {/* 3 */} - Hiển thị cho các trang còn lại
         <a
           href="/"
           className={`fixed right-5 cursor-pointer bottom-14 z-50 transition-opacity duration-300 ${isFooterVisible ? "opacity-0 pointer-events-none" : "opacity-100"}`}

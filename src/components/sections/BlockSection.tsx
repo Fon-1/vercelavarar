@@ -7,7 +7,7 @@ export const BlockSection = ({ home }: Props) => {
   return (
     <section className="blocks-section">
       <div className="relative  w-full">
-        <div className="md:absolute pt-10 md:pt-0 top-27 right-15 w-full md:w-5/10  ">
+        <div className="absolute pt-10 md:pt-0 h-max bottom-4 md:bottom-unset md:top-27 right-0 md:right-15 w-full md:w-5/10  ">
           <div className="h-full">
             <div className="flex h-full flex-col items-center justify-center">
               <img
@@ -32,9 +32,14 @@ export const BlockSection = ({ home }: Props) => {
           </div>
         </div>
         <img
-          className="h-auto w-full object-cover"
+          className="h-auto w-full hidden md:block object-cover"
           src={home?.info_banner?.banner?.url}
           alt=""
+        />
+        <img
+          src="/assets/images/bg-mobile.jpg"
+          alt=""
+          className="w-full md:hidden h-auto object-cover"
         />
       </div>
     </section>

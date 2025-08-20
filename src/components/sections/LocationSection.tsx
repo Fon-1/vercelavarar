@@ -173,7 +173,7 @@ export const LocationSection = ({ home, locale }: Props) => {
               key={index}
               className="flex gap-6 cursor-pointer"
             >
-              <div className="aspect-square flex-none w-3/10">
+              <div className="aspect-[3/2] flex-none w-4/10">
                 <img
                   className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
                   src={item?.image?.url}

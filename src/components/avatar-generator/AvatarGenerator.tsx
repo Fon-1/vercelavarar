@@ -411,7 +411,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
                   onClick={resetImage}
                   className="px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase"
                 >
-                  <i className="fal fa-redo text-lg"></i>
+                  <i className="fal fa-redo text-sm md:text-lg"></i>
                   Tạo lại
                 </button>
                 <Button
@@ -419,7 +419,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
                   onClick={downloadImage}
                   className="px-5 h-11 text-xs md:text-sm bg-white cursor-pointer backdrop-blur-sm text-primary rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase h-auto"
                 >
-                  <i className="fal fa-download text-lg"></i>
+                  <i className="fal fa-download text-sm md:text-lg"></i>
                   Tải ảnh về
                 </Button>
                 <Button
@@ -427,7 +427,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
                   onClick={openShareDialog}
                   className="px-5 h-11 text-xs md:text-sm cursor-pointer bg-white/10 backdrop-blur-sm text-white rounded-lg hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 flex items-center gap-2 text-sm uppercase h-auto"
                 >
-                  <i className="fal fa-share text-lg"></i>
+                  <i className="fal fa-share text-sm md:text-lg"></i>
                   Chia sẻ
                 </Button>
               </div>

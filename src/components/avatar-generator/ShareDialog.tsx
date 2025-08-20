@@ -97,7 +97,9 @@ const ShareDialog = memo(
                     className={`p-5 h-10 rounded-[2px] bg-white/10 flex items-center gap-2 justify-center border border-white/20 cursor-pointer uppercase backdrop-blur-[24px] text-white transition-all duration-300 hover:opacity-80 hover:scale-105 ${channel.color} shadow-lg hover:shadow-xl`}
                   >
                     <i className={`${channel.icon} block`}></i>
-                    <span className="text-sm font-medium">{channel.name}</span>
+                    <span className="text-[10px] md:text-sm font-medium">
+                      {channel.name}
+                    </span>
                   </button>
                 ))}
               </div>

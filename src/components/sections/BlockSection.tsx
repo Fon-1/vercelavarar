@@ -63,7 +63,7 @@ export const BlockSection = ({ home }: Props) => {
         <img
           src={home?.info_banner?.bannerMobi?.formats?.large?.url}
           alt=""
-          className="w-full md:hidden h-screen object-cover"
+          className="w-full md:hidden h-auto object-cover"
         />
       </div>
     </section>

@@ -108,7 +108,7 @@ const ImagePreview = memo(
         ))}
 
         <img
-          src="/assets/images/bg-avatar-1.png"
+          src="/assets/images/bg-avatar-2.png"
           alt="Avatar Frame"
           className="absolute inset-0 w-full h-full object-cover md:object-contain z-10 pointer-events-none drop-shadow-2xl"
           style={{ pointerEvents: "none" }}

@@ -31,14 +31,14 @@ export async function getHomePage(locale: string) {
 
 export async function getHomePage2(locale2: string) {
   const { data } = await BaseXHR.$get(
-    "/api/home-detail?populate[community_activities][populate][list_image][populate]=*&populate[gift][populate][list_item][populate]=*&populate[info_banner][populate]=*&populate[news][populate][posts][populate]=*&populate[news][populate][posts][sort][0]=date:desc&populate[podcards][populate][podcarts][populate]=*&populate[podcards][populate][podcarts][sort][0]=order:asc&locale=vi&populate[cta][populate]=*&populate[exhibition][populate][list_exhibition][populate]=*",
-    { locale2 }
+    "/api/home-detail?populate[community_activities][populate][list_image][populate]=*&populate[gift][populate][list_item][populate]=*&populate[info_banner][populate]=*&populate[news][populate][posts][populate]=*&populate[news][populate][posts][sort][0]=date:desc&populate[podcards][populate][podcarts][populate]=*&populate[podcards][populate][podcarts][sort][0]=order:asc&populate[cta][populate]=*&populate[exhibition][populate][list_exhibition][populate]=*",
+    { locale: locale2 }
   );
   return data.data;
 }
 
 export async function getAvatarPage(locale3: string) {
-  const { data } = await BaseXHR.$get("/api/avatars", { locale3 });
+  const { data } = await BaseXHR.$get("/api/avatars", { locale: locale3 });
   return data.data;
 }
 

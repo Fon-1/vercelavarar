@@ -31,11 +31,16 @@ export const GiftSection = ({ home }: Props) => {
     <section className="gift-section relative pb-24">
       <div className="container_frame">
         <div
-          className="mb-6 md:mb-14 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase"
+          className="mb-6 text-center text-3xl md:text-5xl leading-[1.3] font-bold text-white uppercase"
           dangerouslySetInnerHTML={{
             __html: home?.gift?.title || "",
           }}
         />
+
+        <div className="mb-6 md:mb-14 text-center text-white">
+          Dành tặng riêng cho cư dân Masterise Homes, Quý cư dân vui lòng liên
+          hệ Ban Quản Lý Cư Dân để nhận quà.
+        </div>
 
         <div className="swiper gift-swiper relative w-full">
           <Swiper

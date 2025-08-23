@@ -112,10 +112,19 @@ const ShareDialog = memo(
               </h4>
               <div className="flex flex-wrap gap-2">
                 <span className="px-3 h-9 py-2 bg-white/20 text-white/60 backdrop-blur-[24px] text-sm rounded-[2px] border border-[#858e36]/30">
+                  #FandomYeuNuoc
+                </span>
+                <span className="px-3 h-9 py-2 bg-white/20 text-white/60 backdrop-blur-[24px] text-sm rounded-[2px] border border-[#858e36]/30">
+                  #TuHaoVietNam
+                </span>
+                <span className="px-3 h-9 py-2 bg-white/20 text-white/60 backdrop-blur-[24px] text-sm rounded-[2px] border border-[#858e36]/30">
+                  #80DepLam
+                </span>
+                <span className="px-3 h-9 py-2 bg-white/20 text-white/60 backdrop-blur-[24px] text-sm rounded-[2px] border border-[#858e36]/30">
                   #MasteriseGroup
                 </span>
                 <span className="px-3 h-9 py-2 bg-white/20 text-white/60 backdrop-blur-[24px] text-sm rounded-[2px] border border-[#858e36]/30">
-                  #cungVietNamkientaotuonglaibenvung
+                  #LifeatMasterise
                 </span>
               </div>
             </div>

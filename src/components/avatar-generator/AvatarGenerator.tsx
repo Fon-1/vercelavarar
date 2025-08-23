@@ -286,8 +286,11 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
     (channel: string) => {
       if (shareImageData) {
         const hashtags = [
+          "#FandomYeuNuoc",
+          "#TuHaoVietNam",
+          "#80DepLam",
           "#MasteriseGroup",
-          "#cungVietNamkientaotuonglaibenvung",
+          "#LifeatMasterise",
         ];
         const hashTagString = hashtags.length
           ? hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" ")

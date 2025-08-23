@@ -1,7 +1,5 @@
 /* eslint-disable style/multiline-ternary */
 /* eslint-disable @next/next/no-img-element */
-// app/share/page.tsx   <-- use query params, not [id]
-
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
@@ -13,15 +11,16 @@ const hashtags = [
 	"#LifeatMasterise",
 ];
 
-type Props = {
-	params: { locale: string };
-	searchParams: { url?: string };
+type PageProps = {
+	params: Promise<{ locale: string }>;
+	searchParams: Promise<{ url: string }>;
 };
 
 export async function generateMetadata({
 	searchParams,
-}: Props): Promise<Metadata> {
-	const imageUrl = searchParams.url || "";
+}: PageProps): Promise<Metadata> {
+	const searchP = await searchParams;
+	const imageUrl = await searchP.url;
 
 	const hashTagString = hashtags.length
 		? hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" ")
@@ -47,9 +46,10 @@ export async function generateMetadata({
 	};
 }
 
-export default async function SharePage({ params, searchParams }: Props) {
-	const { locale } = params;
-	const imageUrl = searchParams.url;
+export default async function SharePage({ params, searchParams }: PageProps) {
+	const { locale } = await params;
+	const searchP = await searchParams;
+	const imageUrl = await searchP.url;
 
 	setRequestLocale(locale);
 

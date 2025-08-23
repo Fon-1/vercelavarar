@@ -18,7 +18,12 @@ export const exportAvatarImage = async (
 	frameElement: HTMLDivElement
 ): Promise<string> => {
 	try {
-		const canvas = await domToPng(frameElement);
+		const canvas = await domToPng(frameElement, {
+			quality: 1,
+			scale: 2.5,
+			// width: 400,
+			// height: 400,
+		});
 		return canvas;
 	} catch (error) {
 		console.log(error);

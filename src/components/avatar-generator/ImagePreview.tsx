@@ -54,7 +54,7 @@ const ImagePreview = memo(
     return (
       <div
         ref={ref}
-        className="relative w-full h-[400px] md:h-[380px] bg-gradient-to-b from-[#F5F0E9] to-[#C3AD93] rounded-[3.29px] overflow-hidden  shadow-2xl backdrop-blur-sm"
+        className="relative w-full h-full"
       >
         {uploadedImage ? (
           <div

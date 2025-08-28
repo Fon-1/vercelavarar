@@ -69,9 +69,9 @@ export const ModalStory: React.FC<ModalStoryProps> = ({
             <path
               d="M14 1.00007L1 13M14 12.9999L1 1"
               stroke="#876C47"
-              stroke-width="1.14"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="1.14"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
         </button>

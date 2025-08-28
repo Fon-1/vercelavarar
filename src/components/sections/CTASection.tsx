@@ -195,9 +195,9 @@ export const CTASection = memo(({ header, locale, cta }: Props) => {
               <path
                 d="M8.29036 0.500043L0.707031 7.5M8.29036 7.49996L0.707031 0.5"
                 stroke="white"
-                stroke-width="0.665"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="0.665"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </svg>
           </div>

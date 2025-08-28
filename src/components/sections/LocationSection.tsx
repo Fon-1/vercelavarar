@@ -1,12 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-// import type { Swiper as SwiperType } from "swiper";
+import type { Swiper as SwiperType } from "swiper";
 import { Fancybox } from "@fancyapps/ui";
-import { useEffect } from "react";
-// import { Navigation } from "swiper/modules";
-// import { Swiper, SwiperSlide } from "swiper/react";
+import { useEffect, useRef } from "react";
+import { Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "@/libs/I18nNavigation";
+import { convertYouTubeToEmbed } from "@/utils/Helpers";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -17,45 +18,59 @@ type Props = {
 };
 
 export const LocationSection = ({ home, locale }: Props) => {
-  // const swiperRef = useRef<SwiperType | null>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
 
   useEffect(() => {
-    Fancybox.bind("[data-fancybox]", {
-      // Options for video
+    // Pre-process data to convert YouTube URLs before binding
+    const processedData = document.querySelectorAll("[data-fancybox]");
+    processedData.forEach((element) => {
+      const href = element.getAttribute("href");
+      if (href) {
+        const convertedUrl = convertYouTubeToEmbed(href);
+        element.setAttribute("href", convertedUrl);
+      }
     });
+
+    Fancybox.bind("[data-fancybox]", {
+      // Configure for iframe content (YouTube videos)
+      Iframe: {
+        preload: false,
+      },
+    } as any);
 
     return () => {
       Fancybox.destroy();
     };
   }, []);
 
-  // const locationSlides = home?.podcards?.podcarts;
+  const locationSlides = home?.podcards?.podcarts;
+  console.log(locationSlides, "locationSlides");
   const listNews = home?.news?.posts;
   console.log(listNews, "listNews");
 
-  // const handleSlideChange = (swiper: any) => {
-  //   // Get the real index (considering loop)
-  //   const realIndex = swiper.realIndex;
+  const handleSlideChange = (swiper: any) => {
+    // Get the real index (considering loop)
+    const realIndex = swiper.realIndex;
 
-  //   const podcastSections = document.querySelectorAll(".podcast-section");
-  //   podcastSections.forEach((section) => {
-  //     section.classList.add("hidden");
-  //   });
+    const podcastSections = document.querySelectorAll(".podcast-section");
+    podcastSections.forEach((section) => {
+      section.classList.add("hidden");
+    });
 
-  //   // Show the corresponding podcast section
-  //   const activeSection = document.querySelector(
-  //     `[data-podcast="${realIndex}"]`
-  //   );
-  //   if (activeSection) {
-  //     activeSection.classList.remove("hidden");
-  //   }
-  // };
+    // Show the corresponding podcast section
+    const activeSection = document.querySelector(
+      `[data-podcast="${realIndex}"]`
+    );
+    if (activeSection) {
+      activeSection.classList.remove("hidden");
+    }
+  };
 
   return (
     <section className="location-section py-16 md:py-24">
       {/* Location section content will go here */}
       <div className="container_frame">
-        {/* <div
+        <div
           className="text-3xl md:text-5xl mb-6 md:mb-14 text-white text-center leading-[1.3] uppercase font-bold"
           dangerouslySetInnerHTML={{ __html: home?.podcards?.title || "" }}
         />
@@ -159,7 +174,7 @@ export const LocationSection = ({ home, locale }: Props) => {
               </svg>
             </div>
           </div>
-        </div> */}
+        </div>
 
         {/* Podcast Sections - Rendered from Array */}
         <div className="mb-3 text-2xl font-bold text-white">

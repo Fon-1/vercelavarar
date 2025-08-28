@@ -42,6 +42,13 @@ export async function getAvatarPage(locale3: string) {
   return data.data;
 }
 
+// export async function updateAvatarPage(locale3: string) {
+//   const { data } = await BaseXHR.$put("/api/avatars/e9ywjakdxsjxckqappl7si79", {
+//     locale: locale3,
+//   });
+//   return data.data;
+// }
+
 export async function getAvatarInfo(locale: string) {
   const { data } = await BaseXHR.$get(
     "/api/create-avatar?populate[header][populate]=*&populate[content][populate][photo_section][populate]=*&populate[content][populate][adjust_photo][populate]=*&populate[content][populate][add_text][populate]=*&populate[share_avatar][populate]=*&populate[content][populate]=cover_frame",

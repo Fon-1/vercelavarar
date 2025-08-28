@@ -5,73 +5,73 @@
 import { domToPng } from "modern-screenshot";
 
 export type ExportOptions = {
-	width: number;
-	height: number;
-	quality?: number;
-	format?: "png" | "jpeg" | "webp";
+  width: number;
+  height: number;
+  quality?: number;
+  format?: "png" | "jpeg" | "webp";
 };
 
 /**
  * Export the avatar frame as an image
  */
 export const exportAvatarImage = async (
-	frameElement: HTMLDivElement
+  frameElement: HTMLDivElement
 ): Promise<string> => {
-	try {
-		const canvas = await domToPng(frameElement, {
-			quality: 1,
-			scale: 2.5,
-			// width: 400,
-			// height: 400,
-		});
-		return canvas;
-	} catch (error) {
-		console.log(error);
-	}
-	return "";
+  try {
+    const canvas = await domToPng(frameElement, {
+      quality: 1,
+      scale: 2.5,
+      // width: 400,
+      // height: 400,
+    });
+    return canvas;
+  } catch (error) {
+    console.log(error);
+  }
+  return "";
 };
 
 /**
  * Download the exported image
  */
 export const downloadImage = (
-	dataUrl: string,
-	filename: string = "avatar.png"
+  dataUrl: string,
+  filename: string = "avatar.png"
 ): void => {
-	const link = document.createElement("a");
-	link.href = dataUrl;
-	link.download = filename;
-	document.body.appendChild(link);
-	link.click();
-	document.body.removeChild(link);
+  const link = document.createElement("a");
+  link.href = dataUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 };
 
 /**
  * Share image to social media (basic implementation)
  */
 export const shareToSocial = async (
-	dataUrl: string,
-	text: string = "Check out my new avatar!"
+  dataUrl: string,
+  text: string = "Check out my new avatar!"
 ): Promise<void> => {
-	if (navigator.share) {
-		try {
-			// Convert data URL to blob for sharing
-			const response = await fetch(dataUrl);
-			const blob = await response.blob();
-			const file = new File([blob], "avatar.png", { type: "image/png" });
+  if (navigator.share) {
+    try {
+      // Convert data URL to blob for sharing
+      const response = await fetch(dataUrl);
+      const blob = await response.blob();
+      const file = new File([blob], "avatar.png", { type: "image/png" });
 
-			await navigator.share({
-				title: "My Avatar",
-				text,
-				files: [file],
-			});
-		} catch (error) {
-			console.error("Error sharing:", error);
-			// Fallback to download
-			downloadImage(dataUrl);
-		}
-	} else {
-		// Fallback for browsers that don't support Web Share API
-		downloadImage(dataUrl);
-	}
+      await navigator.share({
+        title: "My Avatar",
+        text,
+        files: [file],
+      });
+    } catch (error) {
+      console.error("Error sharing:", error);
+      // Fallback to download
+      downloadImage(dataUrl);
+    }
+  } else {
+    // Fallback for browsers that don't support Web Share API
+    downloadImage(dataUrl);
+  }
 };

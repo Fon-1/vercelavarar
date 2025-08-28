@@ -39,6 +39,8 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
 
+  // console.log(updateAvatar, "updateAvatar");
+
   const handleFileUpload = useCallback((file: File) => {
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -234,6 +236,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
   const downloadImage = useCallback(async () => {
     if (frameRef.current) {
       try {
+        setSelectedTextId(null);
         setIsDownloading(true);
         const dataUrl = await exportAvatarImage(frameRef.current);
         const link = document.createElement("a");
@@ -363,7 +366,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
         <div className="text-white w-full md:w-4/10 mx-auto mb-6 text-base leading-[1.3]">
           {avatarInfo?.header?.description}
         </div>
-        <div className="flex justify-center items-center gap-8 text-white/80">
+        <div className="flex justify-center items-center gap-8 text-white/80 hidden">
           <div className="flex items-center gap-3">
             <div className="w-3 h-3 flex-none bg-[#00DF38] border border-white rounded-full"></div>
             <span className="text-white text-base">

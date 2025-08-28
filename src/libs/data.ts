@@ -42,10 +42,19 @@ export async function getAvatarPage(locale3: string) {
   return data.data;
 }
 
-// export async function updateAvatarPage(locale3: string) {
-//   const { data } = await BaseXHR.$put("/api/avatars/e9ywjakdxsjxckqappl7si79", {
-//     locale: locale3,
+// export async function updateAvatarPage(
+//   id: string,
+//   payload: {
+//     total_created?: string;
+//     total_downloads?: string;
+//     total_shared?: string;
+//     locale?: string;
+//   }
+// ) {
+//   const { data } = await BaseXHR.$put(`/api/avatars/${id}`, {
+//     data: payload, // <-- truyền nguyên object vào
 //   });
+
 //   return data.data;
 // }
 

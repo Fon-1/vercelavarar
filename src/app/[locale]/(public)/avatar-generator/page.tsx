@@ -9,6 +9,7 @@ export default async function Index(props: any) {
 
   const avatar = await getAvatarPage(locale);
   const avatarInfo = await getAvatarInfo(locale);
+
   console.log(avatar, "avatar");
   console.log(avatarInfo, "avatarInfo");
 

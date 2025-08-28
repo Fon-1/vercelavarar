@@ -1,4 +1,4 @@
-import { routing } from '@/libs/I18nRouting';
+import { routing } from "@/libs/I18nRouting";
 
 export const getBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_APP_URL) {
@@ -6,8 +6,8 @@ export const getBaseUrl = () => {
   }
 
   if (
-    process.env.VERCEL_ENV === 'production'
-    && process.env.VERCEL_PROJECT_PRODUCTION_URL
+    process.env.VERCEL_ENV === "production" &&
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
   ) {
     return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   }
@@ -16,7 +16,7 @@ export const getBaseUrl = () => {
     return `https://${process.env.VERCEL_URL}`;
   }
 
-  return 'http://localhost:3000';
+  return "http://localhost:3000";
 };
 
 export const getI18nPath = (url: string, locale: string) => {
@@ -28,7 +28,7 @@ export const getI18nPath = (url: string, locale: string) => {
 };
 
 export const isServer = () => {
-  return typeof window === 'undefined';
+  return typeof window === "undefined";
 };
 
 /**
@@ -36,36 +36,33 @@ export const isServer = () => {
  * Supports various YouTube URL formats including live streams
  */
 export const convertYouTubeToEmbed = (url: string): string => {
-  if (!url || !url.includes('youtube.com') && !url.includes('youtu.be')) {
+  if (!url || (!url.includes("youtube.com") && !url.includes("youtu.be"))) {
     return url;
   }
 
-  let videoId = '';
+  let videoId = "";
 
   try {
     // Handle live stream URLs: https://www.youtube.com/live/VIDEO_ID
-    if (url.includes('/live/')) {
-      const match = url.match(/\/live\/([a-zA-Z0-9_-]+)/);
-      if (match) {
+    if (url.includes("/live/")) {
+      const match = url.match(/\/live\/([\w-]+)/);
+      if (match?.[1]) {
         videoId = match[1];
       }
-    }
-    // Handle watch URLs: https://www.youtube.com/watch?v=VIDEO_ID
-    else if (url.includes('watch?v=')) {
-      const match = url.match(/watch\?v=([a-zA-Z0-9_-]+)/);
-      if (match) {
+    } else if (url.includes("watch?v=")) {
+      // Handle watch URLs: https://www.youtube.com/watch?v=VIDEO_ID
+      const match = url.match(/watch\?v=([\w-]+)/);
+      if (match?.[1]) {
         videoId = match[1];
       }
-    }
-    // Handle youtu.be URLs: https://youtu.be/VIDEO_ID
-    else if (url.includes('youtu.be/')) {
-      const match = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
-      if (match) {
+    } else if (url.includes("youtu.be/")) {
+      // Handle youtu.be URLs: https://youtu.be/VIDEO_ID
+      const match = url.match(/youtu\.be\/([\w-]+)/);
+      if (match?.[1]) {
         videoId = match[1];
       }
-    }
-    // Handle embed URLs (already in correct format)
-    else if (url.includes('/embed/')) {
+    } else if (url.includes("/embed/")) {
+      // Handle embed URLs (already in correct format)
       return url;
     }
 
@@ -73,7 +70,7 @@ export const convertYouTubeToEmbed = (url: string): string => {
       return `https://www.youtube.com/embed/${videoId}`;
     }
   } catch (error) {
-    console.error('Error converting YouTube URL:', error);
+    console.error("Error converting YouTube URL:", error);
   }
 
   return url;

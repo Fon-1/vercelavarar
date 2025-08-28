@@ -11,27 +11,24 @@ function convertYouTubeToEmbed(url) {
   try {
     // Handle live stream URLs: https://www.youtube.com/live/VIDEO_ID
     if (url.includes('/live/')) {
-      const match = url.match(/\/live\/([a-zA-Z0-9_-]+)/);
+      const match = url.match(/\/live\/([\w-]+)/);
       if (match) {
         videoId = match[1];
       }
-    }
+    } else if (url.includes('watch?v=')) {
     // Handle watch URLs: https://www.youtube.com/watch?v=VIDEO_ID
-    else if (url.includes('watch?v=')) {
-      const match = url.match(/watch\?v=([a-zA-Z0-9_-]+)/);
+      const match = url.match(/watch\?v=([\w-]+)/);
       if (match) {
         videoId = match[1];
       }
-    }
+    } else if (url.includes('youtu.be/')) {
     // Handle youtu.be URLs: https://youtu.be/VIDEO_ID
-    else if (url.includes('youtu.be/')) {
-      const match = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+      const match = url.match(/youtu\.be\/([\w-]+)/);
       if (match) {
         videoId = match[1];
       }
-    }
+    } else if (url.includes('/embed/')) {
     // Handle embed URLs (already in correct format)
-    else if (url.includes('/embed/')) {
       return url;
     }
 

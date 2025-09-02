@@ -23,7 +23,7 @@ export const GallerySection = ({ home }: Props) => {
               {item.title}
             </div>
             <img
-              src={item.image.url}
+              src={item.image.formats.small.url}
               alt=""
               className="w-full h-auto  object-cover"
             />

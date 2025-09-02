@@ -20,7 +20,7 @@ export const GiftSection = ({ home }: Props) => {
   const gifts =
     home?.gift?.list_item?.map((item: any) => ({
       id: item?.id,
-      image: item?.image?.url,
+      image: item?.image?.formats?.small?.url,
       name: item?.name,
       category: item?.category,
       title_cate: item?.title_cate,

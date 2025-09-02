@@ -120,13 +120,13 @@ export const LocationSection = ({ home, locale }: Props) => {
                     <img
                       src={
                         slide?.released === null || slide?.released === false
-                          ? slide?.image_comming?.url
+                          ? slide?.image_comming?.formats?.thumbnail?.url
                           : slide?.image &&
                               // eslint-disable-next-line style/indent-binary-ops
                               slide?.image?.length > 0 &&
-                              slide?.image[0]?.url
-                            ? slide?.image[0]?.url
-                            : slide?.image_comming?.url
+                              slide?.image[0]?.formats?.small?.url
+                            ? slide?.image[0]?.formats?.small?.url
+                            : slide?.image_comming?.formats?.thumbnail?.url
                       }
                       alt=""
                       className="h-full w-full object-cover group-hover:scale-140 transition-transform duration-2000 ease-in-out"
@@ -191,7 +191,7 @@ export const LocationSection = ({ home, locale }: Props) => {
               <div className="aspect-[3/2] flex-none w-4/10">
                 <img
                   className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-                  src={item?.image?.url}
+                  src={item?.image?.formats?.small?.url}
                   alt=""
                 />
               </div>

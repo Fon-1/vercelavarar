@@ -35,7 +35,7 @@ export default async function Index(
       <div className="pageNewsDetail bg-white">
         <div className="">
           <img
-            className="w-full h-[80vh] object-cover"
+            className="w-full h-auto object-cover"
             src={news?.image?.url}
             alt={news?.title}
           />

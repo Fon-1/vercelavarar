@@ -118,9 +118,7 @@ export const OverviewSection = memo(({ home }: Props) => {
                     </div>
                   </div>
 
-                  <div className="absolute h-[76px] bottom-0 left-0 z-1 w-full px-4 pb-4 text-lg text-white uppercase md:px-8 md:pb-8 md:text-2xl">
-                    {item.title}
-                  </div>
+                  <div className="absolute h-[76px] bottom-0 left-0 z-1 w-full px-4 pb-4 text-lg text-white uppercase md:px-8 md:pb-8 md:text-2xl" dangerouslySetInnerHTML={{ __html: item.title }} />
                   {/* 3 */}
                   <div
                     className={`absolute inset-0 bg-primary/90 transition-opacity duration-500 ${visibleSlides[item.id] ? "opacity-100" : "opacity-0"}`}

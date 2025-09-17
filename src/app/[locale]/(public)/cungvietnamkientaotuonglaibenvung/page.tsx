@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { redirect } from 'next/navigation';
 import {
   BlockSection,
   ExhibitionSection,
@@ -9,10 +8,7 @@ import {
   GiftSection,
   LocationSection,
 } from "@/components/sections";
-
 import { getHomePage2 } from "@/libs/data";
-
-redirect('/');
 
 type IAboutProps = {
   params: Promise<{ locale: string }>;

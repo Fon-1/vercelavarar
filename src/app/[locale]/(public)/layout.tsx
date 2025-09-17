@@ -10,9 +10,9 @@ const HeaderSection = dynamic(() =>
     (module) => module.HeaderSection
   )
 );
-const CTASection = dynamic(() =>
-  import("@/components/sections/CTASection").then((module) => module.CTASection)
-);
+// const CTASection = dynamic(() =>
+//   import("@/components/sections/CTASection").then((module) => module.CTASection)
+// );
 const FooterSection = dynamic(() =>
   import("@/components/sections/FooterSection").then(
     (module) => module.FooterSection
@@ -45,7 +45,7 @@ export default async function Layout(props: {
       <MenuProvider>
         <HeaderSection header={header} locale={_locale} />
         {props.children}
-        <CTASection header={header} locale={_locale} cta={cta} />
+        {/* <CTASection header={header} locale={_locale} cta={cta} /> */}
         <EffectLogo header={header} locale={_locale} />
         <FooterSection footer={footer} />
       </MenuProvider>

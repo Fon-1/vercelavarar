@@ -41,7 +41,7 @@ export default async function About(props: IAboutProps) {
     <>
       <div className="emagazine-section">
         <BlockSection home={home} />
-        <LocationSection home={home} locale={locale} />
+        <LocationSection home={home} />
         <ExhibitionSection home={home} />
         <GiftSection home={home} />
         <GallerySection home={home} />

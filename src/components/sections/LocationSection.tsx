@@ -6,7 +6,6 @@ import { Fancybox } from "@fancyapps/ui";
 import { useEffect, useRef } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Link } from "@/libs/I18nNavigation";
 import { convertYouTubeToEmbed } from "@/utils/Helpers";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import "swiper/css";
@@ -14,10 +13,9 @@ import "swiper/css/navigation";
 
 type Props = {
   home: any;
-  locale: string;
 };
 
-export const LocationSection = ({ home, locale }: Props) => {
+export const LocationSection = ({ home }: Props) => {
   const swiperRef = useRef<SwiperType | null>(null);
 
   useEffect(() => {
@@ -45,8 +43,6 @@ export const LocationSection = ({ home, locale }: Props) => {
 
   const locationSlides = home?.podcards?.podcarts;
   console.log(locationSlides, "locationSlides");
-  const listNews = home?.news?.posts;
-  console.log(listNews, "listNews");
 
   const handleSlideChange = (swiper: any) => {
     // Get the real index (considering loop)
@@ -176,39 +172,6 @@ export const LocationSection = ({ home, locale }: Props) => {
           </div>
         </div>
 
-        {/* Podcast Sections - Rendered from Array */}
-        <div className="mb-3 text-2xl font-bold text-white">
-          {home?.news?.title}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {listNews?.map((item: any, index: number) => (
-            <Link
-              href={item?.documentId}
-              locale={locale}
-              key={index}
-              className="flex gap-6 cursor-pointer"
-            >
-              <div className="aspect-[3/2] flex-none w-4/10">
-                <img
-                  className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-                  src={item?.image?.formats?.small?.url}
-                  alt=""
-                />
-              </div>
-              <div>
-                {/* <div className="mb-1 flex items-center gap-2">
-                  <div className="text-xs uppercase text-white/60">hhh</div>
-                  <div className="h-1 w-1 bg-[rgba(217,217,217,0.6)]"></div>
-                  <div className="text-xs uppercase text-white/60">hhh</div>
-                </div> */}
-                <div className="mb-4 text-white hover:text-primary line-clamp-2">
-                  {item?.name}
-                </div>
-                <div className="text-xs text-white/60">{item?.date}</div>
-              </div>
-            </Link>
-          ))}
-        </div>
       </div>
     </section>
   );

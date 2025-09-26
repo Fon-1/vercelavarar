@@ -172,7 +172,7 @@ export const HeaderSection = memo(({ header, locale }: Props) => {
               {isNewsDetail && (
                 <Link
                   locale={locale}
-                  href="/cungvietnamkientaotuonglaibenvung"
+                  href="/"
                   className="relative flex h-11 w-max cursor-pointer items-center justify-center gap-2.5 rounded-[2px] border border-[rgba(238,246,231,0.2)] px-5 text-accent uppercase backdrop-blur-[24px]"
                 >
                   <svg

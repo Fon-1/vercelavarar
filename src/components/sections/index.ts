@@ -9,6 +9,7 @@ export { HeaderSection } from "./HeaderSection";
 export { IntroductionSection } from "./IntroductionSection";
 export { InvestorSection } from "./InvestorSection";
 export { LocationSection } from "./LocationSection";
+export { NewsSection } from "./NewsSection";
 export { OverviewSection } from "./OverviewSection";
 export { PartnerSection } from "./PartnerSection";
 export { SloganSection } from "./SloganSection";

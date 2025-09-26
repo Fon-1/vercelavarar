@@ -6,13 +6,14 @@ import { ClientWrapper } from "@/components/ClientWrapper";
 import {
   BannerSection,
   IntroductionSection,
+  NewsSection,
   OverviewSection,
   PartnerSection,
   SloganSection,
   StorySection,
   UtilytySection,
 } from "@/components/sections";
-import { getHomePage } from "@/libs/data";
+import { getHomePage, getHomePage2 } from "@/libs/data";
 
 type IIndexProps = {
   params: Promise<{ locale: string }>;
@@ -36,6 +37,9 @@ export default async function Index(props: IIndexProps) {
   setRequestLocale(locale);
 
   const home = await getHomePage(locale);
+  const home2 = await getHomePage2(locale);
+
+  console.log(home2, "home2");
 
   return (
     <>
@@ -46,8 +50,10 @@ export default async function Index(props: IIndexProps) {
         <IntroductionSection home={home} />
         <UtilytySection home={home} />
         {/* <InvestorSection home={home} /> */}
+
         <SloganSection home={home} />
         <PartnerSection home={home} />
+        <NewsSection home2={home2} locale={locale} />
       </ClientWrapper>
     </>
   );

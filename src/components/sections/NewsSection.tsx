@@ -13,7 +13,7 @@ export const NewsSection = ({ home2, locale }: Props) => {
   console.log(listNews, "listNews");
 
   return (
-    <section className="news-section bg-accent pb-16 md:pb-24">
+    <section className="news-section bg-accent pt-16 md:pt-24">
       <div className="container_frame">
         {/* News Section Title */}
         <div className="mb-10 text-center text-3xl leading-[1.3] font-bold text-primary uppercase md:text-5xl ">

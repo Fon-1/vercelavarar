@@ -52,8 +52,9 @@ export default async function Index(props: IIndexProps) {
         {/* <InvestorSection home={home} /> */}
 
         <SloganSection home={home} />
-        <PartnerSection home={home} />
         <NewsSection home2={home2} locale={locale} />
+        <PartnerSection home={home} />
+
       </ClientWrapper>
     </>
   );

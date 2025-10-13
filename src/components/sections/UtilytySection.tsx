@@ -91,7 +91,7 @@ export const UtilytySection = memo(({ home }: Props) => {
                 tabIndex={0}
               >
                 <img
-                  src={slide.image?.url}
+                  src={`${process.env.NEXT_PUBLIC_APP_URL}${slide.image?.url}`}
                   alt={slide.title}
                   className="h-full w-full object-cover transition-transform duration-2000 ease-in-out group-hover:scale-140"
                 />

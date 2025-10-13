@@ -74,12 +74,12 @@ export const StorySection = memo(({ home }: Props) => {
 			</div>
 			<img
 				className="h-auto w-full hidden md:block"
-				src={home?.introduce?.image?.url}
+				src={`${process.env.NEXT_PUBLIC_APP_URL}${home?.introduce?.image?.url}`}
 				alt=""
 			/>
 			<img
 				className="h-auto w-full  md:hidden"
-				src={home?.introduce?.image_mobi?.url}
+				src={`${process.env.NEXT_PUBLIC_APP_URL}${home?.introduce?.image_mobi?.url}`}
 				alt=""
 			/>
 			<ModalStory

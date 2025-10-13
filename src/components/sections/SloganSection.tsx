@@ -37,7 +37,7 @@ export const SloganSection = memo(({ home }: Props) => {
 			</div>
 			<img
 				className="mt-4 h-auto w-full md:mt-[-30px]"
-				src={home?.masterise_info?.image?.url}
+				src={`${process.env.NEXT_PUBLIC_APP_URL}${home?.masterise_info?.image?.url}`}
 				alt=""
 			/>
 		</section>

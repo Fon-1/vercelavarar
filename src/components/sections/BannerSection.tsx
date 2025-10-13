@@ -46,7 +46,7 @@ const MediaElement = memo(({ item }: { item: any }) => {
 			)} */}
       {item.type === "video" ? (
         <video
-          src={item.url}
+          src={`${process.env.NEXT_PUBLIC_APP_URL}${item.url}`}
           className="h-screen w-full object-cover"
           autoPlay={true}
           muted
@@ -58,7 +58,7 @@ const MediaElement = memo(({ item }: { item: any }) => {
         />
       ) : (
         <img
-          src={item.url}
+          src={`${process.env.NEXT_PUBLIC_APP_URL}${item.url}`}
           alt={item.alt}
           className="h-screen w-full object-cover"
           // onError={handleError}

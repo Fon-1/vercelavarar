@@ -36,7 +36,7 @@ export default async function Index(
         <div className="">
           <img
             className="w-full h-[80vh] object-cover"
-            src={news?.image?.url}
+            src={`${process.env.NEXT_PUBLIC_APP_URL}${news?.image?.url}`}
             alt={news?.title}
           />
         </div>

@@ -32,7 +32,7 @@ export const NewsSection = ({ home2, locale }: Props) => {
               <div className="aspect-[3/2] flex-none w-4/10">
                 <img
                   className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-                  src={item?.image?.formats?.small?.url}
+                  src={`${process.env.NEXT_PUBLIC_APP_URL}${item?.image?.formats?.small?.url}`}
                   alt=""
                 />
               </div>

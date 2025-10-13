@@ -284,7 +284,7 @@ export const IntroductionSection = memo(({ home }: Props) => {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={
-              home?.development_journey?.image?.url ||
+              `${process.env.NEXT_PUBLIC_APP_URL}${home?.development_journey?.image?.url}` ||
               "/assets/images/introduce.jpg"
             }
             alt=""

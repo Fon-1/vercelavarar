@@ -44,8 +44,7 @@ export const PartnerSection = memo(({ home }: Props) => {
                     <img
                       className="h-15 w-auto object-contain md:h-20"
                       src={
-                        partner?.logo?.formats?.thumbnail?.url ||
-                        partner?.logo?.url
+                        `${process.env.NEXT_PUBLIC_APP_URL}${partner?.logo?.url}`
                       }
                       alt={partner.id}
                     />

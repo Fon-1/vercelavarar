@@ -46,7 +46,7 @@ export const EffectLogo = memo(({ header, locale }: Props) => {
 				>
 					<Link locale={locale} href="/">
 						<img
-							src={header?.logo?.url}
+							src={`${process.env.NEXT_PUBLIC_APP_URL}${header?.logo?.url}`}
 							alt=""
 							className={`object-contain cursor-pointer pointer-events-auto transition-all translate-y-[40vh] duration-800 ease-in-out ${
 								isAtStorySection

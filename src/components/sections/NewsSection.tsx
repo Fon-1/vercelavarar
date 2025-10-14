@@ -29,6 +29,7 @@ export const NewsSection = ({ home2, locale }: Props) => {
               key={index}
               className="flex gap-6 cursor-pointer"
             >
+              {/* {JSON.stringify(item)} */}
               <div className="aspect-[3/2] flex-none w-4/10">
                 <img
                   className="h-full w-full object-cover cursor-pointer hover:opacity-80 transition-opacity"

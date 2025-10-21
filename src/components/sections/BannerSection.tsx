@@ -113,7 +113,7 @@ export const BannerSection = memo(({ home }: Props) => {
     type: getMediaType(item?.image?.url),
   }));
 
-  // Effect to manage autoplay timing based on current slide type
+  // Effect to manage autoplay timing based on current slide type""
   useEffect(() => {
     if (swiperRef.current && bannerItems?.length) {
       const swiper = swiperRef.current;

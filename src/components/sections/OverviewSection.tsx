@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React, { memo, useState } from "react";
+import { memo, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 // eslint-disable-next-line perfectionist/sort-imports
 import { Autoplay } from "swiper/modules";

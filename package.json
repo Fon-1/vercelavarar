@@ -1,14 +1,14 @@
 {
   "name": "solar",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "dev:spotlight": "npx @spotlightjs/spotlight",
     "dev:next": "next dev --turbopack -p 3001",
     "dev": "run-p dev:*",
     "build:next": "next build",
-    "build": "run-p build:* --race",
+    "build": "next build",
     "start": "next start",
     "build-stats": "cross-env ANALYZE=true npm run build",
     "clean": "rimraf .next out coverage",

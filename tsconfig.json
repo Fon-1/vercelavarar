@@ -1,5 +1,5 @@
 /* eslint-disable jsonc/sort-keys */{
-  // eslint-disable-next-line jsonc/indent
+
   "compilerOptions": {
     // ======================================================================
     // Language & Environment

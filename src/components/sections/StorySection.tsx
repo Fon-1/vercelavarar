@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React, { memo, useState } from "react";
+import { memo, useState } from "react";
 import { ModalStory } from "../ModalStory";
 
 type Props = {

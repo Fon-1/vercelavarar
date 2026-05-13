@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import type { TextElementData } from "./TextElement";
@@ -14,9 +13,27 @@ import TextEditor from "./TextEditor";
 type AvatarGeneratorProps = {
   avatar: any;
   avatarInfo: any;
+  locale: string;
 };
 
-const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
+const headerInfo = {
+  en: {
+    title: "BRANDED LIVING",
+    subtitle: "by Masterise Homes",
+    description:
+      "Let your avatar express a branded living statement, defining your standard and lifestyle.",
+  },
+  vi: {
+    title: "BRANDED LIVING",
+    subtitle: "by Masterise Homes",
+    description:
+      "Hãy để avatar của bạn thể hiện tuyên ngôn sống hàng hiệu, khẳng định đẳng cấp và phong cách Branded Living.",
+  },
+};
+
+const AvatarGenerator = memo(({ avatar, avatarInfo, locale }: AvatarGeneratorProps) => {
+  const header = headerInfo[locale as keyof typeof headerInfo] ?? headerInfo.vi;
+
   const [isSharing, setIsSharing] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -299,7 +316,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
           ? hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`)).join(" ")
           : "";
         const text =
-          `Hãy để avatar của bạn nói thay trái tim yêu nước và chung tay cùng Masterise Group xây dựng Việt Nam bền vững 🏢✨ ${hashTagString}`.trim();
+          `${header.description} 🏢✨ ${hashTagString}`.trim();
 
         // const id = shareImageData.split("/")?.pop()?.split(".")[0];
         // console.log("id :", id);
@@ -348,7 +365,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
         }
       }
     },
-    [shareImageData]
+    [shareImageData, header.description]
   );
 
   return (
@@ -358,13 +375,16 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
         <div className="inline-block bg-white/10 backdrop-blur-sm text-white px-4 py-2.5 rounded-[4px]  text-sm  mb-6 uppercase mb-8">
           {avatarInfo?.title_page}
         </div>
-        <div className="flex mx-auto text-white justify-center mb-6 items-center gap-2 text-2xl md:text-4xl font-bold leading-[1.3] uppercase">
-          {avatarInfo?.header?.title}
-          <img src="/assets/images/img-star-1.png" alt="" />
-          {avatarInfo?.header?.subtitle}
+        <div className="mx-auto mb-5 flex max-w-4xl flex-col items-center justify-center gap-2 text-white">
+          <h1 className="text-[32px] font-bold leading-none tracking-normal md:text-[48px]">
+            {header.title}
+          </h1>
+          <span className="text-lg font-medium leading-none tracking-normal md:text-[24px]">
+            {header.subtitle}
+          </span>
         </div>
-        <div className="text-white w-full md:w-4/10 mx-auto mb-6 text-base leading-[1.3]">
-          {avatarInfo?.header?.description}
+        <div className="mx-auto mb-6 max-w-3xl px-4 text-center text-sm font-medium leading-[1.45] text-white md:text-base">
+          {header.description}
         </div>
         <div className="flex justify-center items-center gap-8 text-white/80 hidden">
           <div className="flex items-center gap-3">
@@ -410,6 +430,7 @@ const AvatarGenerator = memo(({ avatar, avatarInfo }: AvatarGeneratorProps) => {
                   );
                 }}
                 avatarInfo={avatarInfo}
+                locale={locale}
               />
 
               {/* Action buttons below preview */}

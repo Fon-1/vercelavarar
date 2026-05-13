@@ -26,6 +26,30 @@ type ImagePreviewProps = {
   onTextUpdate?: (data: any) => void;
   onTextDelete?: (textId: string) => void;
   avatarInfo: any;
+  locale: string;
+};
+
+const emptyPreviewCopy = {
+  en: {
+    title: "No photo yet",
+    description: (
+      <>
+        Drag and drop or select a photo
+        <br />
+        to get started
+      </>
+    ),
+  },
+  vi: {
+    title: "Chưa có ảnh",
+    description: (
+      <>
+        Kéo thả hoặc chọn ảnh
+        <br />
+        để bắt đầu
+      </>
+    ),
+  },
 };
 
 const ImagePreview = memo(
@@ -50,7 +74,12 @@ const ImagePreview = memo(
     onTextUpdate,
     onTextDelete,
     disabled,
+    locale,
   }: ImagePreviewProps & { ref?: React.RefObject<HTMLDivElement | null> }) => {
+    const emptyCopy =
+      emptyPreviewCopy[locale as keyof typeof emptyPreviewCopy] ??
+      emptyPreviewCopy.vi;
+
     return (
       <div
         ref={ref}
@@ -83,11 +112,9 @@ const ImagePreview = memo(
             <div className="bg-primary/10 w-14 h-14 flex items-center justify-center   p-3 rounded-[4px] border border-primary/20 mb-4">
               <i className="fal fa-image   text-primary"></i>
             </div>
-            <p className="text-sm font-bold text-primary">Chưa có ảnh</p>
+            <p className="text-sm font-bold text-primary">{emptyCopy.title}</p>
             <p className="text-sm text-primary text-center mt-2">
-              Kéo thả hoặc chọn ảnh
-              <br />
-              để bắt đầu
+              {emptyCopy.description}
             </p>
           </div>
         )}
@@ -108,7 +135,7 @@ const ImagePreview = memo(
         ))}
 
         <img
-          src="/assets/images/bg-avatar-4.png"
+          src="/assets/images/backgravatar.png"
           alt="Avatar Frame"
           className="absolute inset-0 w-full h-full object-cover md:object-contain z-10 pointer-events-none drop-shadow-2xl"
           style={{ pointerEvents: "none" }}

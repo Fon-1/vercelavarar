@@ -10,6 +10,8 @@ import {
 } from "@/components/sections";
 import { getHomePage2 } from "@/libs/data";
 
+export const dynamic = "force-dynamic";
+
 type IAboutProps = {
   params: Promise<{ locale: string }>;
 };
@@ -35,7 +37,6 @@ export default async function About(props: IAboutProps) {
   //   namespace: 'About',
   // });
   const home = await getHomePage2(locale);
-  console.log(home, "home");
 
   return (
     <>

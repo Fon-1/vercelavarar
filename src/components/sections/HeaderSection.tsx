@@ -3,7 +3,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import React, { memo, useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useMenu } from "@/contexts";
 import { Link } from "@/libs/I18nNavigation";
 import { LocaleSwitcher } from "../LocaleSwitcher";

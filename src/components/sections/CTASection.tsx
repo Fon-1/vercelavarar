@@ -4,7 +4,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import React, { memo, useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "@/libs/I18nNavigation";

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { memo } from "react";
+import { memo } from "react";
 
 type Props = {
 	home?: any;

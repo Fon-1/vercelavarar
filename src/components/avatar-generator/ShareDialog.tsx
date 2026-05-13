@@ -73,7 +73,7 @@ const ShareDialog = memo(
               <button
                 type="button"
                 onClick={onDownloadFrame}
-                className="px-4 py-4 h-11 cursor-pointer text-sm  text-white rounded-[2px] hover:bg-[#6b7a2b] transition-all duration-300 flex items-center gap-3 mx-auto border border-[rgba(238,246,231,0.2)] hover:shadow-xl"
+                className="px-4 py-4 h-11 cursor-pointer text-sm  text-white rounded-[2px] hover:bg-white hover:text-[#836d4c] transition-all duration-300 flex items-center gap-3 mx-auto border border-[rgba(238,246,231,0.2)] hover:shadow-xl"
               >
                 <i className="fal fa-download "></i>
                 Tải về Cover Frame

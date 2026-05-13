@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import React, { memo } from "react";
+import { memo } from "react";
 
 type Props = {
   footer: any;
@@ -14,8 +14,8 @@ export const FooterSection = memo(({ footer }: Props) => {
           <div className="w-full md:w-max">
             <img
               className="mx-auto mb-6 h-20 w-auto object-contain md:mx-0 md:mb-0 md:h-34"
-              src={footer?.logo?.url}
-              alt=""
+              src="/assets/images/logohome.svg"
+              alt="Masterise Group"
             />
           </div>
           {footer?.headquarters?.[0] && (
